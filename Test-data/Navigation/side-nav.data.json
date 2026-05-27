@@ -1,0 +1,223 @@
+{
+  "sections": {
+    "local": [
+      {
+        "name": "PLAN",
+        "items": [
+          { "label": "Home",        "href": "/" },
+          { "label": "Portfolios",  "href": "/portfolios" },
+          { "label": "Projects",    "href": "/projects" },
+          { "label": "EPS",         "href": "/eps" },
+          { "label": "Dashboards",  "href": "/dashboards" }
+        ]
+      },
+      {
+        "name": "EXECUTE",
+        "items": [
+          { "label": "Calendars",   "href": "/admin/calendars" }
+        ]
+      },
+      {
+        "name": "CONTROL",
+        "items": [
+          { "label": "Reports",     "href": "/reports" },
+          { "label": "OBS",         "href": "/obs" },
+          { "label": "Analytics",   "href": "/analytics" }
+        ]
+      },
+      {
+        "name": "HSE & PERMITS",
+        "items": [
+          { "label": "Permits",             "href": "/permits" },
+          { "label": "Workflow Reference",  "href": "/permits/workflow" }
+        ]
+      },
+      {
+        "name": "RESOURCES",
+        "items": [
+          { "label": "Resource Types",  "href": "/admin/resource-types" },
+          { "label": "Resource Roles",  "href": "/admin/resource-roles" },
+          { "label": "Resources",       "href": "/resources" },
+          { "label": "Labour Master",   "href": "/labour-master" }
+        ]
+      },
+      {
+        "name": "MASTER DATA",
+        "items": [
+          { "label": "Categories",          "href": "/admin/manpower-categories" },
+          { "label": "Employment Types",    "href": "/admin/employment-types" },
+          { "label": "Skills",              "href": "/admin/skills" },
+          { "label": "Skill Levels",        "href": "/admin/skill-levels" },
+          { "label": "Risk Library",        "href": "/admin/risk-library" },
+          { "label": "Risk Categories",     "href": "/admin/risk-categories" },
+          { "label": "Work Activities",     "href": "/admin/work-activities" },
+          { "label": "Productivity Norms",  "href": "/admin/productivity-norms" },
+          { "label": "Project Categories",  "href": "/admin/project-categories" },
+          { "label": "Formulas",            "href": "/admin/formulas" }
+        ]
+      },
+      {
+        "name": "ADMIN",
+        "items": [
+          { "label": "Users",                "href": "/admin/users" },
+          { "label": "Profiles",             "href": "/admin/profiles" },
+          { "label": "Organisations",        "href": "/admin/organisations" },
+          { "label": "User Access",          "href": "/admin/user-access" },
+          { "label": "Risk Scoring Matrix",  "href": "/admin/risk-scoring-matrix" },
+          { "label": "WBS Templates",        "href": "/admin/wbs-templates" },
+          { "label": "Unit Rate Master",     "href": "/admin/unit-rate-master" },
+          { "label": "Cost Accounts",        "href": "/admin/cost-accounts" },
+          { "label": "Integrations",         "href": "/admin/integrations" },
+          { "label": "User Defined Fields",  "href": "/admin/udf" },
+          { "label": "Settings",             "href": "/admin/settings" }
+        ]
+      }
+    ],
+    "staging": [
+      {
+        "name": "PLAN",
+        "items": [
+          { "label": "Home",        "href": "/" },
+          { "label": "Portfolios",  "href": "/portfolios" },
+          { "label": "Projects",    "href": "/projects" },
+          { "label": "EPS",         "href": "/eps" },
+          { "label": "Dashboards",  "href": "/dashboards" }
+        ]
+      },
+      {
+        "name": "EXECUTE",
+        "items": [
+          { "label": "Calendars",   "href": "/admin/calendars" }
+        ]
+      },
+      {
+        "name": "CONTROL",
+        "items": [
+          { "label": "Reports",     "href": "/reports" },
+          { "label": "OBS",         "href": "/obs" },
+          { "label": "Analytics",   "href": "/analytics" }
+        ]
+      },
+      {
+        "name": "HSE & PERMITS",
+        "items": [
+          { "label": "Permits",             "href": "/permits" },
+          { "label": "Workflow Reference",  "href": "/permits/workflow" }
+        ]
+      },
+      {
+        "name": "RESOURCES",
+        "items": [
+          { "label": "Resource Types",  "href": "/admin/resource-types" },
+          { "label": "Resource Roles",  "href": "/admin/resource-roles" },
+          { "label": "Resources",       "href": "/resources" },
+          { "label": "Labour Master",   "href": "/labour-master" }
+        ]
+      },
+      {
+        "name": "MASTER DATA",
+        "items": [
+          { "label": "Categories",          "href": "/admin/manpower-categories" },
+          { "label": "Employment Types",    "href": "/admin/employment-types" },
+          { "label": "Skills",              "href": "/admin/skills" },
+          { "label": "Skill Levels",        "href": "/admin/skill-levels" },
+          { "label": "Risk Library",        "href": "/admin/risk-library" },
+          { "label": "Risk Categories",     "href": "/admin/risk-categories" },
+          { "label": "Work Activities",     "href": "/admin/work-activities" },
+          { "label": "Productivity Norms",  "href": "/admin/productivity-norms" },
+          { "label": "Project Categories",  "href": "/admin/project-categories" },
+          { "label": "Formulas",            "href": "/admin/formulas" }
+        ]
+      },
+      {
+        "name": "ADMIN",
+        "items": [
+          { "label": "Users",                "href": "/admin/users" },
+          { "label": "Profiles",             "href": "/admin/profiles" },
+          { "label": "Organisations",        "href": "/admin/organisations" },
+          { "label": "User Access",          "href": "/admin/user-access" },
+          { "label": "Risk Scoring Matrix",  "href": "/admin/risk-scoring-matrix" },
+          { "label": "WBS Templates",        "href": "/admin/wbs-templates" },
+          { "label": "Unit Rate Master",     "href": "/admin/unit-rate-master" },
+          { "label": "Cost Accounts",        "href": "/admin/cost-accounts" },
+          { "label": "Integrations",         "href": "/admin/integrations" },
+          { "label": "User Defined Fields",  "href": "/admin/udf" },
+          { "label": "Settings",             "href": "/admin/settings" }
+        ]
+      }
+    ],
+    "production": [
+      {
+        "name": "PLAN",
+        "items": [
+          { "label": "Home",        "href": "/" },
+          { "label": "Portfolios",  "href": "/portfolios" },
+          { "label": "Projects",    "href": "/projects" },
+          { "label": "EPS",         "href": "/eps" },
+          { "label": "Dashboards",  "href": "/dashboards" }
+        ]
+      },
+      {
+        "name": "EXECUTE",
+        "items": [
+          { "label": "Calendars",   "href": "/admin/calendars" }
+        ]
+      },
+      {
+        "name": "CONTROL",
+        "items": [
+          { "label": "Reports",     "href": "/reports" },
+          { "label": "OBS",         "href": "/obs" },
+          { "label": "Analytics",   "href": "/analytics" }
+        ]
+      },
+      {
+        "name": "HSE & PERMITS",
+        "items": [
+          { "label": "Permits",             "href": "/permits" },
+          { "label": "Workflow Reference",  "href": "/permits/workflow" }
+        ]
+      },
+      {
+        "name": "RESOURCES",
+        "items": [
+          { "label": "Resource Types",  "href": "/admin/resource-types" },
+          { "label": "Resource Roles",  "href": "/admin/resource-roles" },
+          { "label": "Resources",       "href": "/resources" },
+          { "label": "Labour Master",   "href": "/labour-master" }
+        ]
+      },
+      {
+        "name": "MASTER DATA",
+        "items": [
+          { "label": "Categories",          "href": "/admin/manpower-categories" },
+          { "label": "Employment Types",    "href": "/admin/employment-types" },
+          { "label": "Skills",              "href": "/admin/skills" },
+          { "label": "Skill Levels",        "href": "/admin/skill-levels" },
+          { "label": "Risk Library",        "href": "/admin/risk-library" },
+          { "label": "Risk Categories",     "href": "/admin/risk-categories" },
+          { "label": "Work Activities",     "href": "/admin/work-activities" },
+          { "label": "Productivity Norms",  "href": "/admin/productivity-norms" },
+          { "label": "Project Categories",  "href": "/admin/project-categories" },
+          { "label": "Formulas",            "href": "/admin/formulas" }
+        ]
+      },
+      {
+        "name": "ADMIN",
+        "items": [
+          { "label": "Users",                "href": "/admin/users" },
+          { "label": "Profiles",             "href": "/admin/profiles" },
+          { "label": "Organisations",        "href": "/admin/organisations" },
+          { "label": "User Access",          "href": "/admin/user-access" },
+          { "label": "Risk Scoring Matrix",  "href": "/admin/risk-scoring-matrix" },
+          { "label": "WBS Templates",        "href": "/admin/wbs-templates" },
+          { "label": "Unit Rate Master",     "href": "/admin/unit-rate-master" },
+          { "label": "Cost Accounts",        "href": "/admin/cost-accounts" },
+          { "label": "Integrations",         "href": "/admin/integrations" },
+          { "label": "User Defined Fields",  "href": "/admin/udf" },
+          { "label": "Settings",             "href": "/admin/settings" }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "local": {
+    "expectedHeading": "Project Categories",
+    "expectedSubtitle": "Manage configurable project category master data",
+    "newCategory": {
+      "code": "AUTO-CAT",
+      "name": "Automation Category",
+      "updatedName": "Automation Category Updated",
+      "description": "Category created by automated test",
+      "sortOrder": 99
+    }
+  },
+  "staging": {
+    "expectedHeading": "Project Categories",
+    "expectedSubtitle": "Manage configurable project category master data",
+    "newCategory": {
+      "code": "AUTO-CAT",
+      "name": "Automation Category",
+      "updatedName": "Automation Category Updated",
+      "description": "Category created by automated test",
+      "sortOrder": 99
+    }
+  },
+  "production": {
+    "expectedHeading": "Project Categories",
+    "expectedSubtitle": "Manage configurable project category master data",
+    "newCategory": {
+      "code": "AUTO-CAT",
+      "name": "Automation Category",
+      "updatedName": "Automation Category Updated",
+      "description": "Category created by automated test",
+      "sortOrder": 99
+    }
+  }
+}

@@ -1,0 +1,746 @@
+{
+  "global": {
+    "local": {
+      "suggestions": [
+        "What is the overall portfolio health?",
+        "Which projects are over budget?",
+        "What are the top risks across all projects?",
+        "Which projects are behind schedule?",
+        "Give me an executive programme summary"
+      ],
+      "questions": [
+        { "id": "G001", "question": "What is the overall portfolio health status?", "description": "Portfolio health overview", "expectedKeywords": ["portfolio", "health"], "category": "general" },
+        { "id": "G002", "question": "Which projects are over budget across the portfolio?", "description": "Portfolio-level cost overrun", "expectedKeywords": ["budget", "project"], "category": "cost" },
+        { "id": "G003", "question": "What are the top 3 risks across all active projects?", "description": "Portfolio risk summary", "expectedKeywords": ["risk", "project"], "category": "risk" },
+        { "id": "G004", "question": "Which projects are currently behind schedule?", "description": "Schedule delay across portfolio", "expectedKeywords": ["schedule", "project"], "category": "schedule" },
+        { "id": "G005", "question": "Give me an executive summary of the programme", "description": "High-level programme summary", "expectedKeywords": ["programme", "project"], "category": "general" }
+      ]
+    },
+    "staging": {
+      "suggestions": [
+        "What is the overall portfolio health?",
+        "Which projects are over budget?",
+        "What are the top risks across all projects?",
+        "Which projects are behind schedule?",
+        "Give me an executive programme summary"
+      ],
+      "questions": [
+        { "id": "G001", "question": "What is the overall portfolio health status?", "description": "Portfolio health overview", "expectedKeywords": ["portfolio", "health"], "category": "general" },
+        { "id": "G002", "question": "Which projects are over budget across the portfolio?", "description": "Portfolio-level cost overrun", "expectedKeywords": ["budget", "project"], "category": "cost" },
+        { "id": "G003", "question": "What are the top 3 risks across all active projects?", "description": "Portfolio risk summary", "expectedKeywords": ["risk", "project"], "category": "risk" },
+        { "id": "G004", "question": "Which projects are currently behind schedule?", "description": "Schedule delay across portfolio", "expectedKeywords": ["schedule", "project"], "category": "schedule" },
+        { "id": "G005", "question": "Give me an executive summary of the programme", "description": "High-level programme summary", "expectedKeywords": ["programme", "project"], "category": "general" }
+      ]
+    },
+    "production": {
+      "suggestions": [
+        "What is the overall portfolio health?",
+        "Which projects are over budget?",
+        "What are the top risks across all projects?",
+        "Which projects are behind schedule?",
+        "Give me an executive programme summary"
+      ],
+      "questions": [
+        { "id": "G001", "question": "What is the overall portfolio health status?", "description": "Portfolio health overview", "expectedKeywords": ["portfolio", "health"], "category": "general" },
+        { "id": "G002", "question": "Which projects are over budget across the portfolio?", "description": "Portfolio-level cost overrun", "expectedKeywords": ["budget", "project"], "category": "cost" },
+        { "id": "G003", "question": "What are the top 3 risks across all active projects?", "description": "Portfolio risk summary", "expectedKeywords": ["risk", "project"], "category": "risk" },
+        { "id": "G004", "question": "Which projects are currently behind schedule?", "description": "Schedule delay across portfolio", "expectedKeywords": ["schedule", "project"], "category": "schedule" },
+        { "id": "G005", "question": "Give me an executive summary of the programme", "description": "High-level programme summary", "expectedKeywords": ["programme", "project"], "category": "general" }
+      ]
+    }
+  },
+
+  "pages": [
+      {
+        "name": "Plan — Home",
+        "module": "PLAN",
+        "url": "/",
+        "suggestions": [
+          "What should I focus on today?",
+          "Show me recent project activity",
+          "What is the programme dashboard status?",
+          "Which items need my immediate attention?"
+        ],
+        "questions": [
+          { "id": "Q001", "question": "What should I focus on today from a programme perspective?", "description": "Daily priorities from home dashboard", "expectedKeywords": ["programme", "project"], "category": "general" },
+          { "id": "Q002", "question": "What recent changes have been made across my projects?", "description": "Recent activity summary", "expectedKeywords": ["project", "recent"], "category": "general" },
+          { "id": "Q003", "question": "Summarize the key metrics visible on the programme dashboard", "description": "Home dashboard KPI summary", "expectedKeywords": ["dashboard", "project"], "category": "general" }
+        ]
+      },
+      {
+        "name": "Plan — Portfolios",
+        "module": "PLAN",
+        "url": "/portfolios",
+        "suggestions": [
+          "Which portfolio has the best performance?",
+          "Compare budget across all portfolios",
+          "Which portfolios have at-risk projects?",
+          "Show portfolio health by status"
+        ],
+        "questions": [
+          { "id": "Q001", "question": "Which portfolio is performing best based on schedule and cost?", "description": "Portfolio performance comparison", "expectedKeywords": ["portfolio", "performance"], "category": "general" },
+          { "id": "Q002", "question": "What is the total budget committed across all portfolios?", "description": "Aggregate portfolio budget", "expectedKeywords": ["portfolio", "budget"], "category": "cost" },
+          { "id": "Q003", "question": "Which portfolios contain projects currently at risk?", "description": "At-risk projects per portfolio", "expectedKeywords": ["portfolio", "risk"], "category": "risk" }
+        ]
+      },
+      {
+        "name": "Plan — Projects",
+        "module": "PLAN",
+        "url": "/projects",
+        "suggestions": [
+          "Which projects are on track?",
+          "Show projects by priority",
+          "List projects nearing completion",
+          "Which projects are most delayed?",
+          "How many ACTIVE projects exist?"
+        ],
+        "questions": [
+          { "id": "Q001", "question": "How many projects are currently ACTIVE in the portfolio?", "description": "Active project count", "expectedKeywords": ["active", "project"], "category": "general" },
+          { "id": "Q002", "question": "Which projects have high priority and are behind schedule?", "description": "High-priority delayed projects", "expectedKeywords": ["priority", "schedule"], "category": "schedule" },
+          { "id": "Q003", "question": "List projects that are nearing their planned completion date", "description": "Projects close to finish", "expectedKeywords": ["project", "completion"], "category": "schedule" }
+        ]
+      },
+      {
+        "name": "Plan — EPS",
+        "module": "PLAN",
+        "url": "/eps",
+        "suggestions": [
+          "Explain the EPS hierarchy",
+          "Which EPS node has the most projects?",
+          "Show project distribution across EPS nodes",
+          "What is the EPS structure?"
+        ],
+        "questions": [
+          { "id": "Q001", "question": "Explain the enterprise project structure hierarchy", "description": "EPS hierarchy overview", "expectedKeywords": ["EPS", "hierarchy"], "category": "general" },
+          { "id": "Q002", "question": "Which EPS nodes have the most active projects?", "description": "Project distribution across EPS", "expectedKeywords": ["EPS", "project"], "category": "general" },
+          { "id": "Q003", "question": "How are projects distributed across the top-level EPS nodes?", "description": "Top-level EPS distribution", "expectedKeywords": ["EPS", "project"], "category": "general" }
+        ]
+      },
+      {
+        "name": "Plan — Dashboards",
+        "module": "PLAN",
+        "url": "/dashboards",
+        "suggestions": [
+          "Show programme KPI summary",
+          "What does the RAG status mix show?",
+          "Explain the schedule pressure lens",
+          "Which KPI cards show critical alerts?"
+        ],
+        "questions": [
+          { "id": "Q001", "question": "What does the programme dashboard show for schedule performance?", "description": "Dashboard schedule lens", "expectedKeywords": ["schedule", "performance"], "category": "schedule" },
+          { "id": "Q002", "question": "Explain the RAG mix shown across all projects in the dashboards", "description": "RAG status breakdown", "expectedKeywords": ["RAG", "project"], "category": "general" },
+          { "id": "Q003", "question": "Which KPI metrics are currently showing critical or warning status?", "description": "Critical KPI alerts", "expectedKeywords": ["KPI", "project"], "category": "general" }
+        ]
+      },
+      {
+        "name": "Project — Overview",
+        "module": "PLAN",
+        "url": "/projects/22c2a490-c9d1-4980-bc91-46ebe2b8f563/overview",
+        "suggestions": [
+          "What is the current status of this project?",
+          "Is this project on track?",
+          "Show the project health score",
+          "What is the project's data date?"
+        ],
+        "questions": [
+          { "id": "Q001", "question": "What is the current status and priority of this project?", "description": "Project status and priority from overview", "expectedKeywords": ["status", "project"], "category": "general" },
+          { "id": "Q002", "question": "Is this project on track based on its health score?", "description": "Project health assessment", "expectedKeywords": ["health", "project"], "category": "general" },
+          { "id": "Q003", "question": "When is this project's planned finish date?", "description": "Project finish date from overview", "expectedKeywords": ["finish", "project"], "category": "schedule" }
+        ]
+      },
+      {
+        "name": "Project — WBS",
+        "module": "PLAN",
+        "url": "/projects/22c2a490-c9d1-4980-bc91-46ebe2b8f563/wbs",
+        "suggestions": [
+          "Show the WBS structure for this project",
+          "Which WBS elements are incomplete?",
+          "What is the progress of each WBS level?",
+          "Are there WBS elements without activities?"
+        ],
+        "questions": [
+          { "id": "Q001", "question": "Describe the work breakdown structure for this project", "description": "WBS structure overview", "expectedKeywords": ["WBS", "project"], "category": "general" },
+          { "id": "Q002", "question": "Which WBS elements have the most incomplete activities?", "description": "Incomplete WBS elements", "expectedKeywords": ["WBS", "activity"], "category": "schedule" },
+          { "id": "Q003", "question": "Are there any WBS elements with no assigned resources?", "description": "WBS resource gaps", "expectedKeywords": ["WBS", "resource"], "category": "resource" }
+        ]
+      },
+      {
+        "name": "Project — Activities",
+        "module": "PLAN",
+        "url": "/projects/22c2a490-c9d1-4980-bc91-46ebe2b8f563/activities",
+        "suggestions": [
+          "How many activities are behind schedule?",
+          "What are the critical path activities?",
+          "Show overdue activities",
+          "Which activities have no assigned resources?"
+        ],
+        "questions": [
+          { "id": "Q001", "question": "How many activities are currently behind schedule?", "description": "Delayed activity count", "expectedKeywords": ["activity", "schedule"], "category": "schedule" },
+          { "id": "Q002", "question": "What are the critical path activities for this project?", "description": "Critical path activities", "expectedKeywords": ["critical", "activity"], "category": "schedule" },
+          { "id": "Q003", "question": "Which activities are overdue and still have no completion recorded?", "description": "Overdue incomplete activities", "expectedKeywords": ["activity", "overdue"], "category": "schedule" }
+        ]
+      },
+      {
+        "name": "Project — Resources",
+        "module": "PLAN",
+        "url": "/projects/22c2a490-c9d1-4980-bc91-46ebe2b8f563/resources",
+        "suggestions": [
+          "Which resources are over-allocated?",
+          "Show resource utilization summary",
+          "Are there underutilized resources?",
+          "Which activities lack resource assignments?"
+        ],
+        "questions": [
+          { "id": "Q001", "question": "Which resources are over-allocated on this project?", "description": "Over-allocated resources", "expectedKeywords": ["resource", "allocated"], "category": "resource" },
+          { "id": "Q002", "question": "What is the current resource utilization rate on this project?", "description": "Resource utilization summary", "expectedKeywords": ["resource", "utilization"], "category": "resource" },
+          { "id": "Q003", "question": "Which project activities have no assigned resources?", "description": "Activities missing resource assignments", "expectedKeywords": ["resource", "activity"], "category": "resource" }
+        ]
+      },
+      {
+        "name": "Project — Gantt",
+        "module": "PLAN",
+        "url": "/projects/22c2a490-c9d1-4980-bc91-46ebe2b8f563/gantt",
+        "suggestions": [
+          "What tasks are on the critical path?",
+          "Show activities due this month",
+          "Which activities have float time?",
+          "Are there any scheduling conflicts?"
+        ],
+        "questions": [
+          { "id": "Q001", "question": "Which tasks in the Gantt are on the critical path?", "description": "Critical path from Gantt view", "expectedKeywords": ["critical", "task"], "category": "schedule" },
+          { "id": "Q002", "question": "Show me activities scheduled to complete this month", "description": "Activities due this month", "expectedKeywords": ["activity", "schedule"], "category": "schedule" },
+          { "id": "Q003", "question": "Are there any scheduling conflicts or overlaps in the Gantt?", "description": "Gantt schedule conflicts", "expectedKeywords": ["schedule", "activity"], "category": "schedule" }
+        ]
+      },
+      {
+        "name": "Project — Network",
+        "module": "PLAN",
+        "url": "/projects/22c2a490-c9d1-4980-bc91-46ebe2b8f563/network",
+        "suggestions": [
+          "Show the critical path through the network",
+          "Which activities have the most dependencies?",
+          "Identify bottleneck activities",
+          "What is the longest path in the network?"
+        ],
+        "questions": [
+          { "id": "Q001", "question": "What is the critical path shown in the network diagram?", "description": "Critical path from network view", "expectedKeywords": ["critical", "path"], "category": "schedule" },
+          { "id": "Q002", "question": "Which activities have the most predecessor dependencies?", "description": "Activities with most dependencies", "expectedKeywords": ["dependency", "activity"], "category": "schedule" },
+          { "id": "Q003", "question": "Which activities could cause schedule delays if they slip?", "description": "Schedule-sensitive activities", "expectedKeywords": ["delay", "activity"], "category": "schedule" }
+        ]
+      },
+      {
+        "name": "Project — Baselines",
+        "module": "PLAN",
+        "url": "/projects/22c2a490-c9d1-4980-bc91-46ebe2b8f563/baselines",
+        "suggestions": [
+          "How does current plan compare to baseline?",
+          "What is the schedule variance from baseline?",
+          "Which activities deviated most from baseline?",
+          "What changed since the last approved baseline?"
+        ],
+        "questions": [
+          { "id": "Q001", "question": "How does the current schedule compare to the approved baseline?", "description": "Baseline vs. current schedule", "expectedKeywords": ["baseline", "schedule"], "category": "schedule" },
+          { "id": "Q002", "question": "What is the cost variance between the current plan and the baseline?", "description": "Baseline cost variance", "expectedKeywords": ["baseline", "variance"], "category": "cost" },
+          { "id": "Q003", "question": "Which activities have deviated the most from the baseline?", "description": "Most deviated activities", "expectedKeywords": ["baseline", "activity"], "category": "schedule" }
+        ]
+      },
+      {
+        "name": "Execute — Calendars",
+        "module": "EXECUTE",
+        "url": "/admin/calendars",
+        "suggestions": [
+          "Which calendar is used most across projects?",
+          "Show global vs. project-specific calendars",
+          "Are there any calendar conflicts?",
+          "What are the configured working hours?"
+        ],
+        "questions": [
+          { "id": "Q001", "question": "Which calendar is assigned to the most projects?", "description": "Most-used calendar", "expectedKeywords": ["calendar", "project"], "category": "general" },
+          { "id": "Q002", "question": "What are the configured working hours per day across calendars?", "description": "Working hours configuration", "expectedKeywords": ["calendar", "hours"], "category": "general" },
+          { "id": "Q003", "question": "Are there any project-specific calendar exceptions configured?", "description": "Calendar exceptions", "expectedKeywords": ["calendar", "exception"], "category": "general" }
+        ]
+      },
+      {
+        "name": "Control — Reports",
+        "module": "CONTROL",
+        "url": "/reports",
+        "suggestions": [
+          "What report types are available?",
+          "Generate a project performance report",
+          "Show the monthly progress summary",
+          "What is included in executive reports?"
+        ],
+        "questions": [
+          { "id": "Q001", "question": "What types of project reports are available in this module?", "description": "Available report types", "expectedKeywords": ["report", "project"], "category": "general" },
+          { "id": "Q002", "question": "How do I generate a standard monthly progress report?", "description": "Monthly report generation", "expectedKeywords": ["report", "monthly"], "category": "general" },
+          { "id": "Q003", "question": "What data is included in the executive project report?", "description": "Executive report contents", "expectedKeywords": ["report", "project"], "category": "general" }
+        ]
+      },
+      {
+        "name": "Control — OBS",
+        "module": "CONTROL",
+        "url": "/obs",
+        "suggestions": [
+          "Show the organizational hierarchy",
+          "Which departments have the most projects?",
+          "What is the OBS structure?",
+          "How does OBS relate to project assignments?"
+        ],
+        "questions": [
+          { "id": "Q001", "question": "Describe the organizational breakdown structure configured here", "description": "OBS hierarchy overview", "expectedKeywords": ["OBS", "organization"], "category": "general" },
+          { "id": "Q002", "question": "Which department or organizational unit has the most active projects?", "description": "Busiest OBS department", "expectedKeywords": ["department", "project"], "category": "general" },
+          { "id": "Q003", "question": "How does the OBS relate to project team assignments?", "description": "OBS-project relationship", "expectedKeywords": ["OBS", "project"], "category": "general" }
+        ]
+      },
+      {
+        "name": "Control — Analytics",
+        "module": "CONTROL",
+        "url": "/analytics",
+        "suggestions": [
+          "What is the cost overrun risk?",
+          "Which projects are delayed?",
+          "Show schedule summary",
+          "What are the top risks?",
+          "How are resources allocated?"
+        ],
+        "questions": [
+          { "id": "Q001", "question": "What is the current cost overrun risk across the portfolio?", "description": "Portfolio cost overrun analysis", "expectedKeywords": ["cost", "overrun"], "category": "cost" },
+          { "id": "Q002", "question": "Which projects show the worst schedule performance index?", "description": "Worst SPI projects", "expectedKeywords": ["schedule", "performance"], "category": "schedule" },
+          { "id": "Q003", "question": "Provide a risk summary for all active projects", "description": "Active project risk summary", "expectedKeywords": ["risk", "project"], "category": "risk" }
+        ]
+      },
+      {
+        "name": "HSE — Permits",
+        "module": "HSE & PERMITS",
+        "url": "/permits",
+        "suggestions": [
+          "How many permits are active today?",
+          "Are there any expired permits?",
+          "Which permits are pending approval?",
+          "Show worker safety status"
+        ],
+        "questions": [
+          { "id": "Q001", "question": "How many work permits are currently active on site?", "description": "Active permit count", "expectedKeywords": ["permit", "active"], "category": "general" },
+          { "id": "Q002", "question": "Are there any permits that have expired or are nearing expiry?", "description": "Expired or expiring permits", "expectedKeywords": ["permit", "expired"], "category": "general" },
+          { "id": "Q003", "question": "Which permits are currently pending approval?", "description": "Pending permit approvals", "expectedKeywords": ["permit", "approval"], "category": "general" }
+        ]
+      },
+      {
+        "name": "HSE — Workflow Reference",
+        "module": "HSE & PERMITS",
+        "url": "/permits/workflow",
+        "suggestions": [
+          "What are the workflow stages for permits?",
+          "Which workflows are currently active?",
+          "Show the permit approval process steps",
+          "How many steps are in a standard workflow?"
+        ],
+        "questions": [
+          { "id": "Q001", "question": "What are the stages in the permit approval workflow?", "description": "Workflow stage listing", "expectedKeywords": ["workflow", "stage"], "category": "general" },
+          { "id": "Q002", "question": "Which permit workflow is most commonly used on site?", "description": "Most-used workflow", "expectedKeywords": ["workflow", "permit"], "category": "general" },
+          { "id": "Q003", "question": "How many approval steps are in the standard permit workflow?", "description": "Workflow step count", "expectedKeywords": ["workflow", "permit"], "category": "general" }
+        ]
+      },
+      {
+        "name": "Resources — Resource Types",
+        "module": "RESOURCES",
+        "url": "/admin/resource-types",
+        "suggestions": [
+          "What resource types are configured?",
+          "Which types are system-defined vs. custom?",
+          "How many active resource types exist?",
+          "Show resource types by category"
+        ],
+        "questions": [
+          { "id": "Q001", "question": "What resource types are currently configured in the system?", "description": "Configured resource types", "expectedKeywords": ["resource", "type"], "category": "general" },
+          { "id": "Q002", "question": "Which resource types are system-defined versus custom-created?", "description": "System vs custom types", "expectedKeywords": ["resource", "system"], "category": "general" },
+          { "id": "Q003", "question": "How many active resource types are available for project assignment?", "description": "Active resource type count", "expectedKeywords": ["resource", "active"], "category": "general" }
+        ]
+      },
+      {
+        "name": "Resources — Resource Roles",
+        "module": "RESOURCES",
+        "url": "/admin/resource-roles",
+        "suggestions": [
+          "What roles are available for manpower?",
+          "Show roles by type",
+          "Which resource role is most commonly assigned?",
+          "Show equipment vs. manpower roles"
+        ],
+        "questions": [
+          { "id": "Q001", "question": "What resource roles are defined for manpower resources?", "description": "Manpower role listing", "expectedKeywords": ["role", "manpower"], "category": "resource" },
+          { "id": "Q002", "question": "Which resource roles have productivity units configured?", "description": "Roles with productivity", "expectedKeywords": ["role", "productivity"], "category": "resource" },
+          { "id": "Q003", "question": "How are resource roles categorized by type — manpower, equipment, material?", "description": "Role type breakdown", "expectedKeywords": ["role", "type"], "category": "general" }
+        ]
+      },
+      {
+        "name": "Resources — Resources",
+        "module": "RESOURCES",
+        "url": "/resources",
+        "suggestions": [
+          "Which resources are over-allocated?",
+          "What is the overall resource utilization?",
+          "Which resources have availability for new work?",
+          "List resources by type"
+        ],
+        "questions": [
+          { "id": "Q001", "question": "Which resources are currently over-allocated across all projects?", "description": "Over-allocated resources globally", "expectedKeywords": ["resource", "allocated"], "category": "resource" },
+          { "id": "Q002", "question": "What is the overall resource pool utilization percentage?", "description": "Resource pool utilization", "expectedKeywords": ["resource", "utilization"], "category": "resource" },
+          { "id": "Q003", "question": "Which resources have availability for new project assignments?", "description": "Available resources", "expectedKeywords": ["resource", "availability"], "category": "resource" }
+        ]
+      },
+      {
+        "name": "Resources — Labour Master",
+        "module": "RESOURCES",
+        "url": "/labour-master",
+        "suggestions": [
+          "Show all available labour resources",
+          "Which labour skills are most in demand?",
+          "How many labour resources are active?",
+          "Show labour resources by category"
+        ],
+        "questions": [
+          { "id": "Q001", "question": "How many active labour resources are in the master list?", "description": "Active labour resource count", "expectedKeywords": ["labour", "active"], "category": "resource" },
+          { "id": "Q002", "question": "Which labour skill categories have the highest project demand?", "description": "High-demand labour skills", "expectedKeywords": ["labour", "skill"], "category": "resource" },
+          { "id": "Q003", "question": "Show labour resources grouped by employment type", "description": "Labour by employment type", "expectedKeywords": ["labour", "employment"], "category": "resource" }
+        ]
+      },
+      {
+        "name": "Master Data — Categories",
+        "module": "MASTER DATA",
+        "url": "/admin/manpower-categories",
+        "suggestions": [
+          "What manpower categories are configured?",
+          "Which category has the most resources?",
+          "Show active vs. inactive categories",
+          "Are there sub-categories defined?"
+        ],
+        "questions": [
+          { "id": "Q001", "question": "What manpower categories are currently configured in the system?", "description": "Manpower category listing", "expectedKeywords": ["category", "manpower"], "category": "general" },
+          { "id": "Q002", "question": "Which manpower categories are most frequently assigned to projects?", "description": "Most-used categories", "expectedKeywords": ["category", "project"], "category": "general" },
+          { "id": "Q003", "question": "Are there any inactive manpower categories that should be reviewed?", "description": "Inactive category review", "expectedKeywords": ["category", "inactive"], "category": "general" }
+        ]
+      },
+      {
+        "name": "Master Data — Employment Types",
+        "module": "MASTER DATA",
+        "url": "/admin/employment-types",
+        "suggestions": [
+          "What employment types are available?",
+          "Which employment type is most common?",
+          "Show employment type breakdown",
+          "Are there custom employment types?"
+        ],
+        "questions": [
+          { "id": "Q001", "question": "What employment types are defined in the master data?", "description": "Employment type listing", "expectedKeywords": ["employment", "type"], "category": "general" },
+          { "id": "Q002", "question": "Which employment type is most commonly assigned to resources?", "description": "Most-used employment type", "expectedKeywords": ["employment", "resource"], "category": "general" },
+          { "id": "Q003", "question": "Are there any employment types that are no longer active?", "description": "Inactive employment types", "expectedKeywords": ["employment", "active"], "category": "general" }
+        ]
+      },
+      {
+        "name": "Master Data — Skills",
+        "module": "MASTER DATA",
+        "url": "/admin/skills",
+        "suggestions": [
+          "What skills are configured?",
+          "Which skills are most in demand across projects?",
+          "Show skills with no assigned resources",
+          "How many skills are currently active?"
+        ],
+        "questions": [
+          { "id": "Q001", "question": "What skills are currently configured in the master data?", "description": "Skill catalogue listing", "expectedKeywords": ["skill", "configured"], "category": "general" },
+          { "id": "Q002", "question": "Which skills are most frequently required across all projects?", "description": "High-demand skills", "expectedKeywords": ["skill", "project"], "category": "general" },
+          { "id": "Q003", "question": "Are there any configured skills with no resources assigned?", "description": "Unassigned skills", "expectedKeywords": ["skill", "resource"], "category": "resource" }
+        ]
+      },
+      {
+        "name": "Master Data — Skill Levels",
+        "module": "MASTER DATA",
+        "url": "/admin/skill-levels",
+        "suggestions": [
+          "What skill levels are defined?",
+          "Show the skill level hierarchy",
+          "Which skill level has the most resources?",
+          "How many skill levels are configured?"
+        ],
+        "questions": [
+          { "id": "Q001", "question": "What skill levels are defined in the system?", "description": "Skill level definitions", "expectedKeywords": ["skill", "level"], "category": "general" },
+          { "id": "Q002", "question": "How is the skill level hierarchy structured from entry to expert?", "description": "Skill level hierarchy", "expectedKeywords": ["skill", "level"], "category": "general" },
+          { "id": "Q003", "question": "Which skill level has the most resources assigned to it?", "description": "Most common skill level", "expectedKeywords": ["skill", "resource"], "category": "general" }
+        ]
+      },
+      {
+        "name": "Master Data — Risk Library",
+        "module": "MASTER DATA",
+        "url": "/admin/risk-library",
+        "suggestions": [
+          "What risks are in the library?",
+          "Show risks by category",
+          "Which library risks are most commonly used?",
+          "Are there critical risks in the library?"
+        ],
+        "questions": [
+          { "id": "Q001", "question": "What risks are available in the risk library?", "description": "Risk library contents", "expectedKeywords": ["risk", "library"], "category": "risk" },
+          { "id": "Q002", "question": "Which risk categories have the most entries in the library?", "description": "Risk category distribution", "expectedKeywords": ["risk", "category"], "category": "risk" },
+          { "id": "Q003", "question": "Which library risks are most frequently applied to active projects?", "description": "Most-used library risks", "expectedKeywords": ["risk", "project"], "category": "risk" }
+        ]
+      },
+      {
+        "name": "Master Data — Risk Categories",
+        "module": "MASTER DATA",
+        "url": "/admin/risk-categories",
+        "suggestions": [
+          "What risk categories exist?",
+          "How are project risks categorized?",
+          "Which category has the most risks?",
+          "Show active risk categories"
+        ],
+        "questions": [
+          { "id": "Q001", "question": "What risk categories are configured in the system?", "description": "Risk category listing", "expectedKeywords": ["risk", "category"], "category": "risk" },
+          { "id": "Q002", "question": "How are project risks organized by these categories?", "description": "Risk categorization structure", "expectedKeywords": ["risk", "project"], "category": "risk" },
+          { "id": "Q003", "question": "Which risk category has the highest frequency of occurrence in projects?", "description": "Most frequent risk category", "expectedKeywords": ["risk", "frequency"], "category": "risk" }
+        ]
+      },
+      {
+        "name": "Master Data — Work Activities",
+        "module": "MASTER DATA",
+        "url": "/admin/work-activities",
+        "suggestions": [
+          "What work activities are defined?",
+          "Show activities by discipline",
+          "Which activities are most commonly used?",
+          "What units are used for work activities?"
+        ],
+        "questions": [
+          { "id": "Q001", "question": "What work activities are defined in the master data?", "description": "Work activity catalogue", "expectedKeywords": ["activity", "work"], "category": "general" },
+          { "id": "Q002", "question": "Which work activities are most commonly assigned to project WBS elements?", "description": "Most-used work activities", "expectedKeywords": ["activity", "project"], "category": "general" },
+          { "id": "Q003", "question": "Show work activities grouped by their discipline", "description": "Activities by discipline", "expectedKeywords": ["activity", "discipline"], "category": "general" }
+        ]
+      },
+      {
+        "name": "Master Data — Productivity Norms",
+        "module": "MASTER DATA",
+        "url": "/admin/productivity-norms",
+        "suggestions": [
+          "What are the standard productivity rates?",
+          "Show manpower vs. equipment norms",
+          "Which activities have the highest crew output?",
+          "Are norms based on actual performance data?"
+        ],
+        "questions": [
+          { "id": "Q001", "question": "What are the configured productivity norms for manpower activities?", "description": "Manpower productivity norms", "expectedKeywords": ["productivity", "manpower"], "category": "resource" },
+          { "id": "Q002", "question": "How do current project outputs compare to the configured productivity norms?", "description": "Norms vs. actuals comparison", "expectedKeywords": ["productivity", "norm"], "category": "resource" },
+          { "id": "Q003", "question": "Which activities show the highest gang output per day in the norms?", "description": "Highest productivity activities", "expectedKeywords": ["productivity", "output"], "category": "resource" }
+        ]
+      },
+      {
+        "name": "Master Data — Project Categories",
+        "module": "MASTER DATA",
+        "url": "/admin/project-categories",
+        "suggestions": [
+          "How are projects categorized?",
+          "Which category has the most projects?",
+          "Show active project categories",
+          "How do categories relate to EPS?"
+        ],
+        "questions": [
+          { "id": "Q001", "question": "What project categories are configured in the system?", "description": "Project category listing", "expectedKeywords": ["project", "category"], "category": "general" },
+          { "id": "Q002", "question": "Which project category contains the most active projects?", "description": "Busiest project category", "expectedKeywords": ["category", "project"], "category": "general" },
+          { "id": "Q003", "question": "How do project categories relate to the EPS structure?", "description": "Category–EPS relationship", "expectedKeywords": ["category", "EPS"], "category": "general" }
+        ]
+      },
+      {
+        "name": "Master Data — Formulas",
+        "module": "MASTER DATA",
+        "url": "/admin/formulas",
+        "suggestions": [
+          "What is the CPI formula?",
+          "Show all EVM formulas",
+          "Which formulas are used for cost calculation?",
+          "What formula calculates the EAC?",
+          "Show custom formula overrides"
+        ],
+        "questions": [
+          { "id": "Q001", "question": "What formula is used to calculate the Cost Performance Index (CPI)?", "description": "CPI formula definition", "expectedKeywords": ["CPI", "formula"], "category": "cost" },
+          { "id": "Q002", "question": "Show all EVM-related formulas configured in the system", "description": "EVM formula catalogue", "expectedKeywords": ["EVM", "formula"], "category": "cost" },
+          { "id": "Q003", "question": "What formula calculates the Estimate at Completion (EAC)?", "description": "EAC formula definition", "expectedKeywords": ["EAC", "formula"], "category": "cost" }
+        ]
+      },
+      {
+        "name": "Admin — Users",
+        "module": "ADMIN",
+        "url": "/admin/users",
+        "suggestions": [
+          "How many active users are there?",
+          "Which users have admin access?",
+          "Show recently added users",
+          "Are there any inactive accounts?"
+        ],
+        "questions": [
+          { "id": "Q001", "question": "How many users are currently active in the system?", "description": "Active user count", "expectedKeywords": ["user", "active"], "category": "general" },
+          { "id": "Q002", "question": "Which users have administrator-level access privileges?", "description": "Admin users", "expectedKeywords": ["user", "admin"], "category": "general" },
+          { "id": "Q003", "question": "Are there any inactive user accounts that should be reviewed?", "description": "Inactive account review", "expectedKeywords": ["user", "inactive"], "category": "general" }
+        ]
+      },
+      {
+        "name": "Admin — Profiles",
+        "module": "ADMIN",
+        "url": "/admin/profiles",
+        "suggestions": [
+          "What user profiles are available?",
+          "Which profile has the most users?",
+          "Show profile permissions",
+          "Are there any custom profiles?"
+        ],
+        "questions": [
+          { "id": "Q001", "question": "What user profiles are currently configured in the system?", "description": "Profile listing", "expectedKeywords": ["profile", "user"], "category": "general" },
+          { "id": "Q002", "question": "Which profile has the highest number of assigned users?", "description": "Most-used profile", "expectedKeywords": ["profile", "user"], "category": "general" },
+          { "id": "Q003", "question": "What permissions are associated with each user profile?", "description": "Profile permission summary", "expectedKeywords": ["profile", "permission"], "category": "general" }
+        ]
+      },
+      {
+        "name": "Admin — Organisations",
+        "module": "ADMIN",
+        "url": "/admin/organisations",
+        "suggestions": [
+          "How many organisations are registered?",
+          "Which contractors are active?",
+          "Show organisations by type",
+          "Are there any suspended organisations?"
+        ],
+        "questions": [
+          { "id": "Q001", "question": "How many contractor organisations are currently active?", "description": "Active contractor count", "expectedKeywords": ["organisation", "active"], "category": "general" },
+          { "id": "Q002", "question": "Which organisations are most frequently engaged in active projects?", "description": "Most-engaged organisations", "expectedKeywords": ["organisation", "project"], "category": "general" },
+          { "id": "Q003", "question": "Are there any organisations with suspended status?", "description": "Suspended organisations", "expectedKeywords": ["organisation", "suspended"], "category": "general" }
+        ]
+      },
+      {
+        "name": "Admin — User Access",
+        "module": "ADMIN",
+        "url": "/admin/user-access",
+        "suggestions": [
+          "Who has access to all projects?",
+          "Show users with elevated permissions",
+          "Are there any access conflicts?",
+          "Which users have cross-project access?"
+        ],
+        "questions": [
+          { "id": "Q001", "question": "Which users have access to all active projects in the system?", "description": "Full-access users", "expectedKeywords": ["user", "access"], "category": "general" },
+          { "id": "Q002", "question": "Are there any users with elevated permissions that need a review?", "description": "Elevated permission review", "expectedKeywords": ["permission", "user"], "category": "general" },
+          { "id": "Q003", "question": "Show the user access matrix for the current organisation", "description": "Access matrix overview", "expectedKeywords": ["access", "user"], "category": "general" }
+        ]
+      },
+      {
+        "name": "Admin — Risk Scoring Matrix",
+        "module": "ADMIN",
+        "url": "/admin/risk-scoring-matrix",
+        "suggestions": [
+          "How is risk severity scored?",
+          "What is the risk scoring methodology?",
+          "Show the risk matrix configuration",
+          "What threshold marks a critical risk?"
+        ],
+        "questions": [
+          { "id": "Q001", "question": "How is the risk severity scoring matrix configured?", "description": "Risk matrix configuration", "expectedKeywords": ["risk", "scoring"], "category": "risk" },
+          { "id": "Q002", "question": "What likelihood and impact scores define a critical-level risk?", "description": "Critical risk thresholds", "expectedKeywords": ["risk", "critical"], "category": "risk" },
+          { "id": "Q003", "question": "How does the current scoring matrix compare to standard risk frameworks?", "description": "Risk matrix benchmarking", "expectedKeywords": ["risk", "matrix"], "category": "risk" }
+        ]
+      },
+      {
+        "name": "Admin — WBS Templates",
+        "module": "ADMIN",
+        "url": "/admin/wbs-templates",
+        "suggestions": [
+          "What WBS templates are available?",
+          "Which template is most commonly used?",
+          "Show templates by asset class",
+          "Are there construction-specific templates?"
+        ],
+        "questions": [
+          { "id": "Q001", "question": "What WBS templates are currently available in the system?", "description": "WBS template listing", "expectedKeywords": ["WBS", "template"], "category": "general" },
+          { "id": "Q002", "question": "Which WBS template is most commonly applied when creating new projects?", "description": "Most-used WBS template", "expectedKeywords": ["WBS", "project"], "category": "general" },
+          { "id": "Q003", "question": "Which WBS templates are categorized under the construction asset class?", "description": "Construction WBS templates", "expectedKeywords": ["WBS", "construction"], "category": "general" }
+        ]
+      },
+      {
+        "name": "Admin — Unit Rate Master",
+        "module": "ADMIN",
+        "url": "/admin/unit-rate-master",
+        "suggestions": [
+          "What are the current manpower rates?",
+          "Show equipment vs. material rates",
+          "Which rates show the highest variance?",
+          "What units are used for costing?"
+        ],
+        "questions": [
+          { "id": "Q001", "question": "What are the current budgeted rates for manpower categories?", "description": "Manpower rate schedule", "expectedKeywords": ["rate", "manpower"], "category": "cost" },
+          { "id": "Q002", "question": "Which unit rate categories show the highest variance from actuals?", "description": "Rate variance analysis", "expectedKeywords": ["rate", "variance"], "category": "cost" },
+          { "id": "Q003", "question": "Show the equipment rate schedule and compare to budgeted values", "description": "Equipment rate comparison", "expectedKeywords": ["rate", "equipment"], "category": "cost" }
+        ]
+      },
+      {
+        "name": "Admin — Cost Accounts",
+        "module": "ADMIN",
+        "url": "/admin/cost-accounts",
+        "suggestions": [
+          "What cost accounts are configured?",
+          "Show accounts by category",
+          "Which accounts are active?",
+          "How are cost accounts mapped to projects?"
+        ],
+        "questions": [
+          { "id": "Q001", "question": "What cost accounts are configured in the system?", "description": "Cost account listing", "expectedKeywords": ["cost", "account"], "category": "cost" },
+          { "id": "Q002", "question": "How are cost accounts mapped to project activities?", "description": "Account-activity mapping", "expectedKeywords": ["cost", "activity"], "category": "cost" },
+          { "id": "Q003", "question": "Which cost accounts have the highest current spend across all projects?", "description": "Highest-spend accounts", "expectedKeywords": ["cost", "account"], "category": "cost" }
+        ]
+      },
+      {
+        "name": "Admin — Integrations",
+        "module": "ADMIN",
+        "url": "/admin/integrations",
+        "suggestions": [
+          "Which integrations are currently active?",
+          "Is the government API synchronized?",
+          "Show integration sync status",
+          "Are there any failed integrations?"
+        ],
+        "questions": [
+          { "id": "Q001", "question": "Which integrations are currently active and connected?", "description": "Active integrations", "expectedKeywords": ["integration", "active"], "category": "general" },
+          { "id": "Q002", "question": "When was the last successful synchronization for each integration?", "description": "Integration sync timestamps", "expectedKeywords": ["integration", "sync"], "category": "general" },
+          { "id": "Q003", "question": "Are there any integration failures that need immediate attention?", "description": "Integration failure alerts", "expectedKeywords": ["integration", "failure"], "category": "general" }
+        ]
+      },
+      {
+        "name": "Admin — User Defined Fields",
+        "module": "ADMIN",
+        "url": "/admin/udf",
+        "suggestions": [
+          "What custom fields are configured?",
+          "Show UDFs by entity type",
+          "Which UDFs apply to activities?",
+          "Are there global or project-specific UDFs?"
+        ],
+        "questions": [
+          { "id": "Q001", "question": "What user-defined fields are configured for activity entities?", "description": "UDFs for activities", "expectedKeywords": ["UDF", "activity"], "category": "general" },
+          { "id": "Q002", "question": "Are there any global UDFs that apply across all projects organization-wide?", "description": "Global UDFs", "expectedKeywords": ["UDF", "global"], "category": "general" },
+          { "id": "Q003", "question": "How many custom fields are defined for the WBS entity?", "description": "WBS UDF count", "expectedKeywords": ["UDF", "WBS"], "category": "general" }
+        ]
+      },
+      {
+        "name": "Admin — Settings",
+        "module": "ADMIN",
+        "url": "/admin/settings",
+        "suggestions": [
+          "What is the base currency configured?",
+          "Which AI provider is active?",
+          "Show all global settings",
+          "What currencies are supported?"
+        ],
+        "questions": [
+          { "id": "Q001", "question": "What base currency is configured in the global settings?", "description": "Base currency setting", "expectedKeywords": ["currency", "settings"], "category": "general" },
+          { "id": "Q002", "question": "Which AI provider is currently configured for the Ask AI feature?", "description": "AI provider configuration", "expectedKeywords": ["AI", "provider"], "category": "general" },
+          { "id": "Q003", "question": "What are the global settings configured for project defaults?", "description": "Project default settings", "expectedKeywords": ["settings", "global"], "category": "general" }
+        ]
+      }
+  ]
+}

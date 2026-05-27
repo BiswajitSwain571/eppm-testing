@@ -1,0 +1,47 @@
+{
+  "local": {
+    "expectedHeading": "Resource Types",
+    "tableHeaders": ["Code", "Name", "Description", "Sort Order", "System", "Status", "Actions"],
+    "systemTypes": ["LABOR", "EQUIPMENT", "MATERIAL"],
+    "systemTypesCount": 3,
+    "lockedBadgeText": "Locked",
+    "systemBadgeText": "system",
+    "sortOrders": { "LABOR": 10, "EQUIPMENT": 20, "MATERIAL": 30 },
+    "newResourceType": {
+      "code": "AUTO-TYPE",
+      "name": "Automation Test Type",
+      "description": "Created by automated test",
+      "sortOrder": 99
+    }
+  },
+  "staging": {
+    "expectedHeading": "Resource Types",
+    "tableHeaders": ["Code", "Name", "Description", "Sort Order", "System", "Status", "Actions"],
+    "systemTypes": ["LABOR", "EQUIPMENT", "MATERIAL"],
+    "systemTypesCount": 3,
+    "lockedBadgeText": "Locked",
+    "systemBadgeText": "system",
+    "sortOrders": { "LABOR": 10, "EQUIPMENT": 20, "MATERIAL": 30 },
+    "newResourceType": {
+      "code": "AUTO-TYPE",
+      "name": "Automation Test Type",
+      "description": "Created by automated test",
+      "sortOrder": 99
+    }
+  },
+  "production": {
+    "expectedHeading": "Resource Types",
+    "tableHeaders": ["Code", "Name", "Description", "Sort Order", "System", "Status", "Actions"],
+    "systemTypes": ["LABOR", "EQUIPMENT", "MATERIAL"],
+    "systemTypesCount": 3,
+    "lockedBadgeText": "Locked",
+    "systemBadgeText": "system",
+    "sortOrders": { "LABOR": 10, "EQUIPMENT": 20, "MATERIAL": 30 },
+    "newResourceType": {
+      "code": "AUTO-TYPE",
+      "name": "Automation Test Type",
+      "description": "Created by automated test",
+      "sortOrder": 99
+    }
+  }
+}

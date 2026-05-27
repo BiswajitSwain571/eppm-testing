@@ -1,0 +1,14 @@
+{
+  "local": {
+    "baseURL": "https://demo.unitysphere.site:4001/",
+    "apiURL":  "https://demo.unitysphere.site:4001/api"
+  },
+  "staging": {
+    "baseURL": "https://demo.unitysphere.site:4001/",
+    "apiURL":  "https://demo.unitysphere.site:4001/api"
+  },
+  "production": {
+    "baseURL": "https://demo.unitysphere.site:4001/",
+    "apiURL":  "https://demo.unitysphere.site:4001/api"
+  }
+}

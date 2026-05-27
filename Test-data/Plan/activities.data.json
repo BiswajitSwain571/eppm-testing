@@ -1,0 +1,40 @@
+{
+  "project": {
+    "local":      { "projectId": "459e7dca-b5ca-4672-92d6-ebdc69ef5381", "projectCode": "TEST0001" },
+    "staging":    { "projectId": "459e7dca-b5ca-4672-92d6-ebdc69ef5381", "projectCode": "TEST0001" },
+    "production": { "projectId": "459e7dca-b5ca-4672-92d6-ebdc69ef5381", "projectCode": "TEST0001" }
+  },
+  "newActivity": {
+    "local": {
+      "code": "AUTO-ACT-001",
+      "name": "Automation Test Activity",
+      "plannedStart": "2026-05-01",
+      "plannedFinish": "2026-05-31",
+      "duration": 30
+    },
+    "staging": {
+      "code": "AUTO-ACT-001",
+      "name": "Automation Test Activity",
+      "plannedStart": "2026-05-01",
+      "plannedFinish": "2026-05-31",
+      "duration": 30
+    },
+    "production": {
+      "code": "AUTO-ACT-001",
+      "name": "Automation Test Activity",
+      "plannedStart": "2026-05-01",
+      "plannedFinish": "2026-05-31",
+      "duration": 30
+    }
+  },
+  "existingLockedActivity": {
+    "local":      { "name": "Foundation Excavation", "supervisor": "Biswa Tester" },
+    "staging":    { "name": "Foundation Excavation", "supervisor": "Biswa Tester" },
+    "production": { "name": "Foundation Excavation", "supervisor": "Biswa Tester" }
+  },
+  "supervisors": {
+    "local":      { "primary": "Biswa Tester", "secondary": "Rahul Anand" },
+    "staging":    { "primary": "Biswa Tester", "secondary": "Rahul Anand" },
+    "production": { "primary": "Biswa Tester", "secondary": "Rahul Anand" }
+  }
+}

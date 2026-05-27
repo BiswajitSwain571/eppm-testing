@@ -1,0 +1,35 @@
+{
+  "local": {
+    "expectedHeading": "OBS Management",
+    "expectedTip": "Define your organizational hierarchy",
+    "constructionNodes": {
+      "root":              { "code": "CONST-ORG", "name": "Construction Organization",  "description": "Top-level organizational unit for the construction company" },
+      "engineering":       { "code": "ENGR",      "name": "Engineering Department",      "description": "Civil, structural, and MEP engineering teams" },
+      "projectManagement": { "code": "PROJ-MGT",  "name": "Project Management",          "description": "Project managers, schedulers, and planners" },
+      "siteOperations":    { "code": "SITE-OPS",  "name": "Site Operations",             "description": "On-site construction crews and supervisors" },
+      "nodeToDelete":      { "code": "DEL-NODE",  "name": "Delete Test Node",            "description": "Temporary node created for deletion test" }
+    }
+  },
+  "staging": {
+    "expectedHeading": "OBS Management",
+    "expectedTip": "Define your organizational hierarchy",
+    "constructionNodes": {
+      "root":              { "code": "CONST-ORG", "name": "Construction Organization",  "description": "Top-level organizational unit for the construction company" },
+      "engineering":       { "code": "ENGR",      "name": "Engineering Department",      "description": "Civil, structural, and MEP engineering teams" },
+      "projectManagement": { "code": "PROJ-MGT",  "name": "Project Management",          "description": "Project managers, schedulers, and planners" },
+      "siteOperations":    { "code": "SITE-OPS",  "name": "Site Operations",             "description": "On-site construction crews and supervisors" },
+      "nodeToDelete":      { "code": "DEL-NODE",  "name": "Delete Test Node",            "description": "Temporary node created for deletion test" }
+    }
+  },
+  "production": {
+    "expectedHeading": "OBS Management",
+    "expectedTip": "Define your organizational hierarchy",
+    "constructionNodes": {
+      "root":              { "code": "CONST-ORG", "name": "Construction Organization",  "description": "Top-level organizational unit for the construction company" },
+      "engineering":       { "code": "ENGR",      "name": "Engineering Department",      "description": "Civil, structural, and MEP engineering teams" },
+      "projectManagement": { "code": "PROJ-MGT",  "name": "Project Management",          "description": "Project managers, schedulers, and planners" },
+      "siteOperations":    { "code": "SITE-OPS",  "name": "Site Operations",             "description": "On-site construction crews and supervisors" },
+      "nodeToDelete":      { "code": "DEL-NODE",  "name": "Delete Test Node",            "description": "Temporary node created for deletion test" }
+    }
+  }
+}

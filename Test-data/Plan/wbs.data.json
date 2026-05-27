@@ -1,0 +1,22 @@
+{
+  "project": {
+    "local":      { "projectId": "459e7dca-b5ca-4672-92d6-ebdc69ef5381", "projectCode": "TEST0001" },
+    "staging":    { "projectId": "459e7dca-b5ca-4672-92d6-ebdc69ef5381", "projectCode": "TEST0001" },
+    "production": { "projectId": "459e7dca-b5ca-4672-92d6-ebdc69ef5381", "projectCode": "TEST0001" }
+  },
+  "addNode": {
+    "local":      { "code": "AUTO-WBS-001", "name": "Automation Top-Level WBS Node" },
+    "staging":    { "code": "AUTO-WBS-001", "name": "Automation Top-Level WBS Node" },
+    "production": { "code": "AUTO-WBS-001", "name": "Automation Top-Level WBS Node" }
+  },
+  "addChildNode": {
+    "local":      { "code": "AUTO-WBS-C01", "name": "Automation Child WBS Node" },
+    "staging":    { "code": "AUTO-WBS-C01", "name": "Automation Child WBS Node" },
+    "production": { "code": "AUTO-WBS-C01", "name": "Automation Child WBS Node" }
+  },
+  "editNode": {
+    "local":      { "updatedName": "Updated Automation WBS Node" },
+    "staging":    { "updatedName": "Updated Automation WBS Node" },
+    "production": { "updatedName": "Updated Automation WBS Node" }
+  }
+}

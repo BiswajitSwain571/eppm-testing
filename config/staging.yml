@@ -1,0 +1,29 @@
+# Environment Configuration - Staging
+environment: staging
+baseUrl: https://demo.unitysphere.site:4001/
+apiUrl: https://demo.unitysphere.site:4001/api
+
+# Browser Configuration
+browser:
+  headless: true
+  slowMotion: 0
+  timeout: 30000
+
+# Logging
+logging:
+  level: info
+  enableScreenshots: true
+  enableVideos: true
+  enableTraces: true
+
+# Test Execution
+testExecution:
+  workers: 4
+  timeout: 30000
+  retries: 3
+  retryDelay: 1000
+
+# Credentials (should be injected via CI/CD)
+testCredentials:
+  username: ${TEST_USERNAME}
+  password: ${TEST_PASSWORD}

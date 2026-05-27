@@ -1,0 +1,29 @@
+# Environment Configuration - Production
+environment: production
+baseUrl: https://production.example.com
+apiUrl: https://api.example.com
+
+# Browser Configuration
+browser:
+  headless: true
+  slowMotion: 0
+  timeout: 30000
+
+# Logging
+logging:
+  level: warn
+  enableScreenshots: true
+  enableVideos: false
+  enableTraces: false
+
+# Test Execution
+testExecution:
+  workers: 2
+  timeout: 30000
+  retries: 2
+  retryDelay: 1500
+
+# Credentials (must be injected via CI/CD secure variables)
+testCredentials:
+  username: ${PROD_TEST_USERNAME}
+  password: ${PROD_TEST_PASSWORD}

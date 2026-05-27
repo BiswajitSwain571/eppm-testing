@@ -1,0 +1,68 @@
+{
+  "local": {
+    "expectedHeading": "User Management",
+    "tableHeaders": ["Username", "Email", "Emp. Code", "Designation", "Roles", "Enabled", "Presence", "Actions"],
+    "presenceFilters": ["All", "ON SITE", "ON LEAVE", "TRANSFERRED", "RELEASED"],
+    "departmentOptions": ["All departments", "CIVIL", "QUALITY", "SURVEY", "PLANT", "HSE", "STORES", "ADMIN", "FINANCE", "OTHER"],
+    "sampleUser": {
+      "username": "admin",
+      "email": "admin@example.com"
+    },
+    "editUser": {
+      "username": "admin",
+      "firstName": "Admin",
+      "lastName": "User"
+    },
+    "newUser": {
+      "username": "auto-test-user",
+      "email": "auto-test@example.com",
+      "firstName": "Auto",
+      "lastName": "Test",
+      "designation": "QA Engineer"
+    }
+  },
+  "staging": {
+    "expectedHeading": "User Management",
+    "tableHeaders": ["Username", "Email", "Emp. Code", "Designation", "Roles", "Enabled", "Presence", "Actions"],
+    "presenceFilters": ["All", "ON SITE", "ON LEAVE", "TRANSFERRED", "RELEASED"],
+    "departmentOptions": ["All departments", "CIVIL", "QUALITY", "SURVEY", "PLANT", "HSE", "STORES", "ADMIN", "FINANCE", "OTHER"],
+    "sampleUser": {
+      "username": "admin",
+      "email": "admin@example.com"
+    },
+    "editUser": {
+      "username": "admin",
+      "firstName": "Admin",
+      "lastName": "User"
+    },
+    "newUser": {
+      "username": "auto-test-user",
+      "email": "auto-test@example.com",
+      "firstName": "Auto",
+      "lastName": "Test",
+      "designation": "QA Engineer"
+    }
+  },
+  "production": {
+    "expectedHeading": "User Management",
+    "tableHeaders": ["Username", "Email", "Emp. Code", "Designation", "Roles", "Enabled", "Presence", "Actions"],
+    "presenceFilters": ["All", "ON SITE", "ON LEAVE", "TRANSFERRED", "RELEASED"],
+    "departmentOptions": ["All departments", "CIVIL", "QUALITY", "SURVEY", "PLANT", "HSE", "STORES", "ADMIN", "FINANCE", "OTHER"],
+    "sampleUser": {
+      "username": "admin",
+      "email": "admin@example.com"
+    },
+    "editUser": {
+      "username": "admin",
+      "firstName": "Admin",
+      "lastName": "User"
+    },
+    "newUser": {
+      "username": "auto-test-user",
+      "email": "auto-test@example.com",
+      "firstName": "Auto",
+      "lastName": "Test",
+      "designation": "QA Engineer"
+    }
+  }
+}

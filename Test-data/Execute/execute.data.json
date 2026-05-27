@@ -1,0 +1,7 @@
+{
+  "calendars": {
+    "local":      { "expectedHeading": "Calendars", "expectedSubtitle": "Manage global, project, and resource calendars", "tableHeaders": ["Name", "Type", "Hours/Day", "Days/Week", "Created"] },
+    "staging":    { "expectedHeading": "Calendars", "expectedSubtitle": "Manage global, project, and resource calendars", "tableHeaders": ["Name", "Type", "Hours/Day", "Days/Week", "Created"] },
+    "production": { "expectedHeading": "Calendars", "expectedSubtitle": "Manage global, project, and resource calendars", "tableHeaders": ["Name", "Type", "Hours/Day", "Days/Week", "Created"] }
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "local": {
+    "expectedHeading": "Resource Roles",
+    "expectedSubtitle": "Pure metadata — rates live on the individual Resource",
+    "tableHeaders": ["Code", "Name", "Active"],
+    "filterButtons": ["All", "Manpower", "Equipment", "Material"],
+    "searchPlaceholder": "Search by code or name…",
+    "totalCount": 39,
+    "sampleRoles": [
+      { "code": "EQ_001",             "name": "Excavator" },
+      { "code": "ROLE-CARPENTER",     "name": "Role Carpenter" },
+      { "code": "ROLE-MASON",         "name": "Role Mason" },
+      { "code": "ROLE-HELPER",        "name": "Role Helper" },
+      { "code": "ROLE-STEELFIXER",    "name": "Role Steelfixer" }
+    ],
+    "newRole": {
+      "code": "AUTO-ROLE",
+      "name": "Automation Test Role",
+      "type": "LABOR"
+    },
+    "editRole": {
+      "code": "ROLE-CARPENTER",
+      "name": "Role Carpenter"
+    },
+    "rateData": {
+      "category": "Skilled",
+      "grade": "Grade A",
+      "unit": "Day",
+      "rate": 500
+    }
+  },
+  "staging": {
+    "expectedHeading": "Resource Roles",
+    "expectedSubtitle": "Pure metadata — rates live on the individual Resource",
+    "tableHeaders": ["Code", "Name", "Active"],
+    "filterButtons": ["All", "Manpower", "Equipment", "Material"],
+    "searchPlaceholder": "Search by code or name…",
+    "totalCount": 39,
+    "sampleRoles": [
+      { "code": "EQ_001",             "name": "Excavator" },
+      { "code": "ROLE-CARPENTER",     "name": "Role Carpenter" },
+      { "code": "ROLE-MASON",         "name": "Role Mason" },
+      { "code": "ROLE-HELPER",        "name": "Role Helper" },
+      { "code": "ROLE-STEELFIXER",    "name": "Role Steelfixer" }
+    ],
+    "newRole": {
+      "code": "AUTO-ROLE",
+      "name": "Automation Test Role",
+      "type": "LABOR"
+    },
+    "editRole": {
+      "code": "ROLE-CARPENTER",
+      "name": "Role Carpenter"
+    },
+    "rateData": {
+      "category": "Skilled",
+      "grade": "Grade A",
+      "unit": "Day",
+      "rate": 500
+    }
+  },
+  "production": {
+    "expectedHeading": "Resource Roles",
+    "expectedSubtitle": "Pure metadata — rates live on the individual Resource",
+    "tableHeaders": ["Code", "Name", "Active"],
+    "filterButtons": ["All", "Manpower", "Equipment", "Material"],
+    "searchPlaceholder": "Search by code or name…",
+    "totalCount": 39,
+    "sampleRoles": [
+      { "code": "EQ_001",             "name": "Excavator" },
+      { "code": "ROLE-CARPENTER",     "name": "Role Carpenter" },
+      { "code": "ROLE-MASON",         "name": "Role Mason" },
+      { "code": "ROLE-HELPER",        "name": "Role Helper" },
+      { "code": "ROLE-STEELFIXER",    "name": "Role Steelfixer" }
+    ],
+    "newRole": {
+      "code": "AUTO-ROLE",
+      "name": "Automation Test Role",
+      "type": "LABOR"
+    },
+    "editRole": {
+      "code": "ROLE-CARPENTER",
+      "name": "Role Carpenter"
+    },
+    "rateData": {
+      "category": "Skilled",
+      "grade": "Grade A",
+      "unit": "Day",
+      "rate": 500
+    }
+  }
+}

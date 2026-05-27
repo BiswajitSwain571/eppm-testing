@@ -1,0 +1,82 @@
+{
+  "users": {
+    "local":      { "expectedHeading": "User Management", "expectedSubtitle": "Manage users, roles, and access permissions", "tableHeaders": ["Username", "Email", "Name", "Profile", "Status", "Actions"], "sortableHeaders": ["Username", "Email", "Name"], "perPageOptions": ["10 / page", "25 / page", "50 / page", "100 / page"] },
+    "staging":    { "expectedHeading": "User Management", "expectedSubtitle": "Manage users, roles, and access permissions", "tableHeaders": ["Username", "Email", "Name", "Profile", "Status", "Actions"], "sortableHeaders": ["Username", "Email", "Name"], "perPageOptions": ["10 / page", "25 / page", "50 / page", "100 / page"] },
+    "production": { "expectedHeading": "User Management", "expectedSubtitle": "Manage users, roles, and access permissions", "tableHeaders": ["Username", "Email", "Name", "Profile", "Status", "Actions"], "sortableHeaders": ["Username", "Email", "Name"], "perPageOptions": ["10 / page", "25 / page", "50 / page", "100 / page"] }
+  },
+  "newUserForm": {
+    "local":      { "requiredFields": ["Username", "Email", "Password"], "optionalFields": ["First name", "Last name", "Profile"], "profileOptions": ["Cost Controller", "Document Controller", "Executive Viewer", "Portfolio Manager", "Project Manager", "Resource Manager", "Risk Manager", "Scheduler / Planner", "Site Engineer", "System Administrator"], "passwordMinLength": 6, "testUser": { "email": "autotester@test.com", "password": "autotest123", "firstName": "Auto", "lastName": "Tester", "profile": "Project Manager" } },
+    "staging":    { "requiredFields": ["Username", "Email", "Password"], "optionalFields": ["First name", "Last name", "Profile"], "profileOptions": ["Cost Controller", "Document Controller", "Executive Viewer", "Portfolio Manager", "Project Manager", "Resource Manager", "Risk Manager", "Scheduler / Planner", "Site Engineer", "System Administrator"], "passwordMinLength": 6, "testUser": { "email": "autotester@test.com", "password": "autotest123", "firstName": "Auto", "lastName": "Tester", "profile": "Project Manager" } },
+    "production": { "requiredFields": ["Username", "Email", "Password"], "optionalFields": ["First name", "Last name", "Profile"], "profileOptions": ["Cost Controller", "Document Controller", "Executive Viewer", "Portfolio Manager", "Project Manager", "Resource Manager", "Risk Manager", "Scheduler / Planner", "Site Engineer", "System Administrator"], "passwordMinLength": 6, "testUser": { "email": "autotester@test.com", "password": "autotest123", "firstName": "Auto", "lastName": "Tester", "profile": "Project Manager" } }
+  },
+  "organisations": {
+    "local":      { "expectedHeading": "Contractor & Organisation Master", "tableHeaders": ["Code", "Name", "Type", "PAN", "GSTIN", "Contact", "Mobile", "City", "Status"] },
+    "staging":    { "expectedHeading": "Contractor & Organisation Master", "tableHeaders": ["Code", "Name", "Type", "PAN", "GSTIN", "Contact", "Mobile", "City", "Status"] },
+    "production": { "expectedHeading": "Contractor & Organisation Master", "tableHeaders": ["Code", "Name", "Type", "PAN", "GSTIN", "Contact", "Mobile", "City", "Status"] }
+  },
+  "userAccess": {
+    "local":      { "expectedHeading": "IC-PMS User Access", "tableHeaders": ["User", "Organisation", "Designation", "IC-PMS Role", "Auth"] },
+    "staging":    { "expectedHeading": "IC-PMS User Access", "tableHeaders": ["User", "Organisation", "Designation", "IC-PMS Role", "Auth"] },
+    "production": { "expectedHeading": "IC-PMS User Access", "tableHeaders": ["User", "Organisation", "Designation", "IC-PMS Role", "Auth"] }
+  },
+  "resourceTypes": {
+    "local":      { "expectedHeading": "Resource Types", "tableHeaders": ["Code", "Name", "Description", "Sort Order", "System", "Status", "Actions"] },
+    "staging":    { "expectedHeading": "Resource Types", "tableHeaders": ["Code", "Name", "Description", "Sort Order", "System", "Status", "Actions"] },
+    "production": { "expectedHeading": "Resource Types", "tableHeaders": ["Code", "Name", "Description", "Sort Order", "System", "Status", "Actions"] }
+  },
+  "riskLibrary": {
+    "local":      { "expectedHeading": "Risk Library" },
+    "staging":    { "expectedHeading": "Risk Library" },
+    "production": { "expectedHeading": "Risk Library" }
+  },
+  "riskCategories": {
+    "local":      { "expectedHeading": "Risk Categories" },
+    "staging":    { "expectedHeading": "Risk Categories" },
+    "production": { "expectedHeading": "Risk Categories" }
+  },
+  "riskScoringMatrix": {
+    "local":      { "expectedHeading": "Risk Scoring Matrix" },
+    "staging":    { "expectedHeading": "Risk Scoring Matrix" },
+    "production": { "expectedHeading": "Risk Scoring Matrix" }
+  },
+  "wbsTemplates": {
+    "local":      { "expectedHeading": "WBS Templates", "tableHeaders": ["Code", "Name", "Asset Class", "Status", "Actions"] },
+    "staging":    { "expectedHeading": "WBS Templates", "tableHeaders": ["Code", "Name", "Asset Class", "Status", "Actions"] },
+    "production": { "expectedHeading": "WBS Templates", "tableHeaders": ["Code", "Name", "Asset Class", "Status", "Actions"] }
+  },
+  "productivityNorms": {
+    "local":      { "expectedHeading": "Productivity Norms", "tableHeaders": ["Activity", "Unit", "Output / Man / Day", "Crew Size", "Gang Output / Day", "Remarks", "Actions"], "filterButtons": ["Manpower", "Equipment"] },
+    "staging":    { "expectedHeading": "Productivity Norms", "tableHeaders": ["Activity", "Unit", "Output / Man / Day", "Crew Size", "Gang Output / Day", "Remarks", "Actions"], "filterButtons": ["Manpower", "Equipment"] },
+    "production": { "expectedHeading": "Productivity Norms", "tableHeaders": ["Activity", "Unit", "Output / Man / Day", "Crew Size", "Gang Output / Day", "Remarks", "Actions"], "filterButtons": ["Manpower", "Equipment"] }
+  },
+  "unitRateMaster": {
+    "local":      { "expectedHeading": "Unit Rate Master", "tableHeaders": ["Category", "Description", "Unit", "Budgeted Rate", "Actual Rate", "Variance"], "filterButtons": ["All", "Equipment", "Manpower", "Material", "Sub-Contract"] },
+    "staging":    { "expectedHeading": "Unit Rate Master", "tableHeaders": ["Category", "Description", "Unit", "Budgeted Rate", "Actual Rate", "Variance"], "filterButtons": ["All", "Equipment", "Manpower", "Material", "Sub-Contract"] },
+    "production": { "expectedHeading": "Unit Rate Master", "tableHeaders": ["Category", "Description", "Unit", "Budgeted Rate", "Actual Rate", "Variance"], "filterButtons": ["All", "Equipment", "Manpower", "Material", "Sub-Contract"] }
+  },
+  "resourceRoles": {
+    "local":      { "expectedHeading": "Resource Roles", "tableHeaders": ["Code", "Name", "Type", "Productivity Unit", "Sort", "Active"], "filterButtons": ["All", "Manpower", "Equipment", "Material"] },
+    "staging":    { "expectedHeading": "Resource Roles", "tableHeaders": ["Code", "Name", "Type", "Productivity Unit", "Sort", "Active"], "filterButtons": ["All", "Manpower", "Equipment", "Material"] },
+    "production": { "expectedHeading": "Resource Roles", "tableHeaders": ["Code", "Name", "Type", "Productivity Unit", "Sort", "Active"], "filterButtons": ["All", "Manpower", "Equipment", "Material"] }
+  },
+  "integrations": {
+    "local":      { "expectedHeading": "Government Integrations", "tableHeaders": ["Code", "Name", "Auth", "Base URL", "Enabled", "Status", "Last Sync"] },
+    "staging":    { "expectedHeading": "Government Integrations", "tableHeaders": ["Code", "Name", "Auth", "Base URL", "Enabled", "Status", "Last Sync"] },
+    "production": { "expectedHeading": "Government Integrations", "tableHeaders": ["Code", "Name", "Auth", "Base URL", "Enabled", "Status", "Last Sync"] }
+  },
+  "projectCategories": {
+    "local":      { "expectedHeading": "Project Categories" },
+    "staging":    { "expectedHeading": "Project Categories" },
+    "production": { "expectedHeading": "Project Categories" }
+  },
+  "udf": {
+    "local":      { "expectedHeading": "User Defined Fields", "entityFilters": ["Activity", "Resource Assignment", "WBS", "Project"], "scopeFilters": ["Global (org-wide)", "Per-project"] },
+    "staging":    { "expectedHeading": "User Defined Fields", "entityFilters": ["Activity", "Resource Assignment", "WBS", "Project"], "scopeFilters": ["Global (org-wide)", "Per-project"] },
+    "production": { "expectedHeading": "User Defined Fields", "entityFilters": ["Activity", "Resource Assignment", "WBS", "Project"], "scopeFilters": ["Global (org-wide)", "Per-project"] }
+  },
+  "settings": {
+    "local":      { "expectedHeading": "Settings", "tabs": ["Global Settings", "Currencies", "AI Providers"] },
+    "staging":    { "expectedHeading": "Settings", "tabs": ["Global Settings", "Currencies", "AI Providers"] },
+    "production": { "expectedHeading": "Settings", "tabs": ["Global Settings", "Currencies", "AI Providers"] }
+  }
+}

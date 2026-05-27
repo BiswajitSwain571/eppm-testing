@@ -1,0 +1,45 @@
+{
+  "validCredentials": {
+    "local":      { "username": "admin", "password": "admin123" },
+    "staging":    { "username": "admin", "password": "admin123" },
+    "production": { "username": "admin", "password": "admin123" }
+  },
+  "invalidCredentials": [
+    {
+      "username": "invalid@example.com",
+      "password": "WrongPassword",
+      "expectedError": "Invalid credentials"
+    },
+    {
+      "username": "",
+      "password": "Test@123456",
+      "expectedError": "Username is required"
+    },
+    {
+      "username": "testuser@example.com",
+      "password": "",
+      "expectedError": "Password is required"
+    }
+  ],
+  "emptyCredentials": {
+    "username": "",
+    "password": ""
+  },
+  "specialCharCredentials": {
+    "usernameWithSpecialChars": "admin@#$%&",
+    "passwordWithSpecialChars": "pass@#$%&"
+  },
+  "shortPasswordCredentials": {
+    "username": "admin",
+    "password": "abc12"
+  },
+  "spacesCredentials": {
+    "usernameWithSpaces": "   ",
+    "passwordWithSpaces": "   "
+  },
+  "caseVariants": {
+    "uppercaseUsername": "ADMIN",
+    "uppercasePassword": "ADMIN123",
+    "mixedCaseUsername": "AdMiN"
+  }
+}

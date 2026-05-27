@@ -1,0 +1,22 @@
+{
+  "project": {
+    "local":      { "projectId": "459e7dca-b5ca-4672-92d6-ebdc69ef5381", "projectCode": "TEST0001" },
+    "staging":    { "projectId": "459e7dca-b5ca-4672-92d6-ebdc69ef5381", "projectCode": "TEST0001" },
+    "production": { "projectId": "459e7dca-b5ca-4672-92d6-ebdc69ef5381", "projectCode": "TEST0001" }
+  },
+  "dates": {
+    "local":      { "withDpr": "2026-05-21", "withoutDpr": "2020-01-01", "futureDate": "2099-12-31" },
+    "staging":    { "withDpr": "2026-05-21", "withoutDpr": "2020-01-01", "futureDate": "2099-12-31" },
+    "production": { "withDpr": "2026-05-21", "withoutDpr": "2020-01-01", "futureDate": "2099-12-31" }
+  },
+  "supervisor": {
+    "local":      { "name": "Biswa Tester" },
+    "staging":    { "name": "Biswa Tester" },
+    "production": { "name": "Biswa Tester" }
+  },
+  "boqCalculation": {
+    "local":      { "boqQty": 10, "boqRate": 1000, "workDone": 5, "expectedPctAchieved": "50", "expectedIncome": "5,000" },
+    "staging":    { "boqQty": 10, "boqRate": 1000, "workDone": 5, "expectedPctAchieved": "50", "expectedIncome": "5,000" },
+    "production": { "boqQty": 10, "boqRate": 1000, "workDone": 5, "expectedPctAchieved": "50", "expectedIncome": "5,000" }
+  }
+}

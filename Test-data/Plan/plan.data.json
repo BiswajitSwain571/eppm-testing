@@ -1,0 +1,126 @@
+{
+  "dashboard": {
+    "local":      {
+      "subtitle": "Pick up where you left off. The full programme dashboard is one click away.",
+      "forYouCards": ["Master data", "Add a user", "Programme dashboard", "Integrations"],
+      "planLinks": ["Projects", "EPS", "OBS", "Portfolios", "WBS templates"],
+      "runLinks": ["Calendars", "Permits", "Resources", "Labour master"],
+      "analyzeLinks": ["Programme dashboard", "Dashboards", "Reports", "Analytics", "Risk register"],
+      "configureLinks": ["Master data", "Risk library", "Users", "Integrations"]
+    },
+    "staging":    {
+      "subtitle": "Pick up where you left off. The full programme dashboard is one click away.",
+      "forYouCards": ["Master data", "Add a user", "Programme dashboard", "Integrations"],
+      "planLinks": ["Projects", "EPS", "OBS", "Portfolios", "WBS templates"],
+      "runLinks": ["Calendars", "Permits", "Resources", "Labour master"],
+      "analyzeLinks": ["Programme dashboard", "Dashboards", "Reports", "Analytics", "Risk register"],
+      "configureLinks": ["Master data", "Risk library", "Users", "Integrations"]
+    },
+    "production": {
+      "subtitle": "Pick up where you left off. The full programme dashboard is one click away.",
+      "forYouCards": ["Master data", "Add a user", "Programme dashboard", "Integrations"],
+      "planLinks": ["Projects", "EPS", "OBS", "Portfolios", "WBS templates"],
+      "runLinks": ["Calendars", "Permits", "Resources", "Labour master"],
+      "analyzeLinks": ["Programme dashboard", "Dashboards", "Reports", "Analytics", "Risk register"],
+      "configureLinks": ["Master data", "Risk library", "Users", "Integrations"]
+    }
+  },
+  "programmeDashboard": {
+    "local":      {
+      "expectedHeading": "Programme command centre",
+      "expectedSubtitle": "Portfolio health, financial burn, schedule pressure and emerging risks",
+      "kpiCards": ["TOTAL PROJECT VALUE", "ACTIVE PROJECTS", "AT-RISK ACTIVE", "CRITICAL RISKS", "OVERDUE TASKS"],
+      "secondaryMetrics": ["TOTAL ACTIVITIES", "CRITICAL PATH", "RESOURCES", "SPENT", "COMMITTED", "HEALTH SCORE"],
+      "sectionHeadings": ["Recent projects", "RAG mix", "Top delayed projects", "Top critical risks", "Next 6 months", "Jump back in"]
+    },
+    "staging":    {
+      "expectedHeading": "Programme command centre",
+      "expectedSubtitle": "Portfolio health, financial burn, schedule pressure and emerging risks",
+      "kpiCards": ["TOTAL PROJECT VALUE", "ACTIVE PROJECTS", "AT-RISK ACTIVE", "CRITICAL RISKS", "OVERDUE TASKS"],
+      "secondaryMetrics": ["TOTAL ACTIVITIES", "CRITICAL PATH", "RESOURCES", "SPENT", "COMMITTED", "HEALTH SCORE"],
+      "sectionHeadings": ["Recent projects", "RAG mix", "Top delayed projects", "Top critical risks", "Next 6 months", "Jump back in"]
+    },
+    "production": {
+      "expectedHeading": "Programme command centre",
+      "expectedSubtitle": "Portfolio health, financial burn, schedule pressure and emerging risks",
+      "kpiCards": ["TOTAL PROJECT VALUE", "ACTIVE PROJECTS", "AT-RISK ACTIVE", "CRITICAL RISKS", "OVERDUE TASKS"],
+      "secondaryMetrics": ["TOTAL ACTIVITIES", "CRITICAL PATH", "RESOURCES", "SPENT", "COMMITTED", "HEALTH SCORE"],
+      "sectionHeadings": ["Recent projects", "RAG mix", "Top delayed projects", "Top critical risks", "Next 6 months", "Jump back in"]
+    }
+  },
+  "portfolios": {
+    "local":      { "expectedHeading": "Portfolios", "expectedSubtitle": "Group related projects into portfolios for high-level oversight." },
+    "staging":    { "expectedHeading": "Portfolios", "expectedSubtitle": "Group related projects into portfolios for high-level oversight." },
+    "production": { "expectedHeading": "Portfolios", "expectedSubtitle": "Group related projects into portfolios for high-level oversight." }
+  },
+  "projects": {
+    "local":      { "expectedHeading": "Projects", "expectedSubtitle": "All projects in your portfolio. Filter, drill in, or spin up a new programme.", "tableHeaders": ["Code", "Name", "Status", "Start", "Finish", "Priority", "Actions"], "statusOptions": ["All statuses", "PLANNED", "ACTIVE", "INACTIVE", "COMPLETED"], "priorityOptions": ["All priorities", "Critical", "High", "Medium", "Low"] },
+    "staging":    { "expectedHeading": "Projects", "expectedSubtitle": "All projects in your portfolio. Filter, drill in, or spin up a new programme.", "tableHeaders": ["Code", "Name", "Status", "Start", "Finish", "Priority", "Actions"], "statusOptions": ["All statuses", "PLANNED", "ACTIVE", "INACTIVE", "COMPLETED"], "priorityOptions": ["All priorities", "Critical", "High", "Medium", "Low"] },
+    "production": { "expectedHeading": "Projects", "expectedSubtitle": "All projects in your portfolio. Filter, drill in, or spin up a new programme.", "tableHeaders": ["Code", "Name", "Status", "Start", "Finish", "Priority", "Actions"], "statusOptions": ["All statuses", "PLANNED", "ACTIVE", "INACTIVE", "COMPLETED"], "priorityOptions": ["All priorities", "Critical", "High", "Medium", "Low"] }
+  },
+  "eps": {
+    "local":      { "expectedHeading": "Enterprise Project Structure", "expectedSubtitle": "Manage the EPS hierarchy and related projects", "constructionNodes": { "root": { "code": "CONST-01", "name": "Construction Projects", "description": "Top-level node for all construction projects" }, "building": { "code": "BLDG-01", "name": "Building Construction", "description": "Building and civil construction projects" }, "infrastructure": { "code": "INFRA-01", "name": "Infrastructure Projects", "description": "Road, bridge, and utility infrastructure" }, "nodeToDelete": { "code": "DEL-EPS", "name": "Delete Test EPS Node", "description": "Temporary EPS node created for deletion test" }, "nodeToEdit": { "code": "EDIT-EPS", "name": "Edit Test EPS Node", "updatedName": "Updated EPS Node" } } },
+    "staging":    { "expectedHeading": "Enterprise Project Structure", "expectedSubtitle": "Manage the EPS hierarchy and related projects", "constructionNodes": { "root": { "code": "CONST-01", "name": "Construction Projects", "description": "Top-level node for all construction projects" }, "building": { "code": "BLDG-01", "name": "Building Construction", "description": "Building and civil construction projects" }, "infrastructure": { "code": "INFRA-01", "name": "Infrastructure Projects", "description": "Road, bridge, and utility infrastructure" }, "nodeToDelete": { "code": "DEL-EPS", "name": "Delete Test EPS Node", "description": "Temporary EPS node created for deletion test" }, "nodeToEdit": { "code": "EDIT-EPS", "name": "Edit Test EPS Node", "updatedName": "Updated EPS Node" } } },
+    "production": { "expectedHeading": "Enterprise Project Structure", "expectedSubtitle": "Manage the EPS hierarchy and related projects", "constructionNodes": { "root": { "code": "CONST-01", "name": "Construction Projects", "description": "Top-level node for all construction projects" }, "building": { "code": "BLDG-01", "name": "Building Construction", "description": "Building and civil construction projects" }, "infrastructure": { "code": "INFRA-01", "name": "Infrastructure Projects", "description": "Road, bridge, and utility infrastructure" }, "nodeToDelete": { "code": "DEL-EPS", "name": "Delete Test EPS Node", "description": "Temporary EPS node created for deletion test" }, "nodeToEdit": { "code": "EDIT-EPS", "name": "Edit Test EPS Node", "updatedName": "Updated EPS Node" } } }
+  },
+  "dashboards": {
+    "local":      { "expectedHeading": "Dashboards", "expectedSubtitle": "Five lenses on the same programme." },
+    "staging":    { "expectedHeading": "Dashboards", "expectedSubtitle": "Five lenses on the same programme." },
+    "production": { "expectedHeading": "Dashboards", "expectedSubtitle": "Five lenses on the same programme." }
+  },
+  "obs": {
+    "local":      { "expectedHeading": "OBS Management", "expectedTip": "Define your organizational hierarchy", "constructionNodes": { "root": { "code": "CONST-ORG", "name": "Construction Organization", "description": "Top-level organizational unit for the construction company" }, "engineering": { "code": "ENGR", "name": "Engineering Department", "description": "Civil, structural, and MEP engineering teams" }, "projectManagement": { "code": "PROJ-MGT", "name": "Project Management", "description": "Project managers, schedulers, and planners" }, "siteOperations": { "code": "SITE-OPS", "name": "Site Operations", "description": "On-site construction crews and supervisors" }, "nodeToDelete": { "code": "DEL-NODE", "name": "Delete Test Node", "description": "Temporary node created for deletion test" } } },
+    "staging":    { "expectedHeading": "OBS Management", "expectedTip": "Define your organizational hierarchy", "constructionNodes": { "root": { "code": "CONST-ORG", "name": "Construction Organization", "description": "Top-level organizational unit for the construction company" }, "engineering": { "code": "ENGR", "name": "Engineering Department", "description": "Civil, structural, and MEP engineering teams" }, "projectManagement": { "code": "PROJ-MGT", "name": "Project Management", "description": "Project managers, schedulers, and planners" }, "siteOperations": { "code": "SITE-OPS", "name": "Site Operations", "description": "On-site construction crews and supervisors" }, "nodeToDelete": { "code": "DEL-NODE", "name": "Delete Test Node", "description": "Temporary node created for deletion test" } } },
+    "production": { "expectedHeading": "OBS Management", "expectedTip": "Define your organizational hierarchy", "constructionNodes": { "root": { "code": "CONST-ORG", "name": "Construction Organization", "description": "Top-level organizational unit for the construction company" }, "engineering": { "code": "ENGR", "name": "Engineering Department", "description": "Civil, structural, and MEP engineering teams" }, "projectManagement": { "code": "PROJ-MGT", "name": "Project Management", "description": "Project managers, schedulers, and planners" }, "siteOperations": { "code": "SITE-OPS", "name": "Site Operations", "description": "On-site construction crews and supervisors" }, "nodeToDelete": { "code": "DEL-NODE", "name": "Delete Test Node", "description": "Temporary node created for deletion test" } } }
+  },
+  "projectTabs": {
+    "local":      {
+      "projectId": "22c2a490-c9d1-4980-bc91-46ebe2b8f563",
+      "projectName": "Test Project8",
+      "projectCode": "Proj-008",
+      "projectTabs": ["Overview", "WBS", "Activities", "Resources", "Gantt", "Network", "Baselines"]
+    },
+    "staging":    {
+      "projectId": "22c2a490-c9d1-4980-bc91-46ebe2b8f563",
+      "projectName": "Test Project8",
+      "projectCode": "Proj-008",
+      "projectTabs": ["Overview", "WBS", "Activities", "Resources", "Gantt", "Network", "Baselines"]
+    },
+    "production": {
+      "projectId": "22c2a490-c9d1-4980-bc91-46ebe2b8f563",
+      "projectName": "Test Project8",
+      "projectCode": "Proj-008",
+      "projectTabs": ["Overview", "WBS", "Activities", "Resources", "Gantt", "Network", "Baselines"]
+    }
+  },
+  "newProjectForm": {
+    "local":      { "namePrefix": "Auto Test Project", "description": "Automated test project", "startDate": "2026-06-01", "finishDate": "2027-12-31", "epsNode": "OHA", "obsNode": "MOTC", "priority": "High", "calendar": "first", "status": "PLANNED" },
+    "staging":    { "namePrefix": "Auto Test Project", "description": "Automated test project", "startDate": "2026-06-01", "finishDate": "2027-12-31", "epsNode": "OHA", "obsNode": "MOTC", "priority": "High", "calendar": "first", "status": "PLANNED" },
+    "production": { "namePrefix": "Auto Test Project", "description": "Automated test project", "startDate": "2026-06-01", "finishDate": "2027-12-31", "epsNode": "OHA", "obsNode": "MOTC", "priority": "High", "calendar": "first", "status": "PLANNED" }
+  },
+  "project9": {
+    "local":      { "projectCode": "TEST-009", "projectName": "Test Project9", "searchTerm": "Test Project9" },
+    "staging":    { "projectCode": "TEST-009", "projectName": "Test Project9", "searchTerm": "Test Project9" },
+    "production": { "projectCode": "TEST-009", "projectName": "Test Project9", "searchTerm": "Test Project9" }
+  },
+  "addActivity": {
+    "local":      { "activityCode": "ACT-001", "activityName": "Initial Planning Activity", "activityType": "Task Dependent", "startDate": "2026-06-01", "finishDate": "2026-06-30" },
+    "staging":    { "activityCode": "ACT-001", "activityName": "Initial Planning Activity", "activityType": "Task Dependent", "startDate": "2026-06-01", "finishDate": "2026-06-30" },
+    "production": { "activityCode": "ACT-001", "activityName": "Initial Planning Activity", "activityType": "Task Dependent", "startDate": "2026-06-01", "finishDate": "2026-06-30" }
+  },
+  "buildingProject": {
+    "local":      { "projectName": "Building Project Test-2", "projectCode": "BIP008", "projectId": "88ac7c7c-1f82-48e7-95d0-7db2bace1401", "searchTerm": "Building Project Test-2", "description": "Building Project Testing to find out defects", "plannedStartDate": "2026-05-18", "plannedFinishDate": "2026-05-31" },
+    "staging":    { "projectName": "Building Project Test-2", "projectCode": "BIP008", "projectId": "88ac7c7c-1f82-48e7-95d0-7db2bace1401", "searchTerm": "Building Project Test-2", "description": "Building Project Testing to find out defects", "plannedStartDate": "2026-05-18", "plannedFinishDate": "2026-05-31" },
+    "production": { "projectName": "Building Project Test-2", "projectCode": "BIP008", "projectId": "88ac7c7c-1f82-48e7-95d0-7db2bace1401", "searchTerm": "Building Project Test-2", "description": "Building Project Testing to find out defects", "plannedStartDate": "2026-05-18", "plannedFinishDate": "2026-05-31" }
+  },
+  "buildingProjectWbs": {
+    "local":      { "nodeCode": "TEST-WBS-01", "nodeName": "Automation Test Phase" },
+    "staging":    { "nodeCode": "TEST-WBS-01", "nodeName": "Automation Test Phase" },
+    "production": { "nodeCode": "TEST-WBS-01", "nodeName": "Automation Test Phase" }
+  },
+  "buildingProjectActivity": {
+    "local":      { "activityCode": "AUTO-ACT-01", "activityName": "Automation Test Activity", "activityType": "Task Dependent", "startDate": "2026-06-01", "finishDate": "2026-06-30" },
+    "staging":    { "activityCode": "AUTO-ACT-01", "activityName": "Automation Test Activity", "activityType": "Task Dependent", "startDate": "2026-06-01", "finishDate": "2026-06-30" },
+    "production": { "activityCode": "AUTO-ACT-01", "activityName": "Automation Test Activity", "activityType": "Task Dependent", "startDate": "2026-06-01", "finishDate": "2026-06-30" }
+  }
+}

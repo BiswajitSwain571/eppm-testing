@@ -1,0 +1,12 @@
+{
+  "reports": {
+    "local":      { "expectedHeading": "Project & programme reports", "expectedSubtitle": "Single-canvas executive view, monthly progress packs, and classic charts.", "tabs": ["Project Reports", "Standard Reports", "Classic Reports"] },
+    "staging":    { "expectedHeading": "Project & programme reports", "expectedSubtitle": "Single-canvas executive view, monthly progress packs, and classic charts.", "tabs": ["Project Reports", "Standard Reports", "Classic Reports"] },
+    "production": { "expectedHeading": "Project & programme reports", "expectedSubtitle": "Single-canvas executive view, monthly progress packs, and classic charts.", "tabs": ["Project Reports", "Standard Reports", "Classic Reports"] }
+  },
+  "analytics": {
+    "local":      { "expectedHeading": "Analytics Assistant", "expectedSubtitle": "Ask natural language questions about your projects.", "suggestedQueries": ["What is the cost overrun risk?", "Which projects are delayed?", "Show schedule summary", "What are the top risks?", "How are resources allocated?"] },
+    "staging":    { "expectedHeading": "Analytics Assistant", "expectedSubtitle": "Ask natural language questions about your projects.", "suggestedQueries": ["What is the cost overrun risk?", "Which projects are delayed?", "Show schedule summary", "What are the top risks?", "How are resources allocated?"] },
+    "production": { "expectedHeading": "Analytics Assistant", "expectedSubtitle": "Ask natural language questions about your projects.", "suggestedQueries": ["What is the cost overrun risk?", "Which projects are delayed?", "Show schedule summary", "What are the top risks?", "How are resources allocated?"] }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "name": "bipros-eppm-automation",
+  "version": "1.0.0",
+  "description": "Playwright TypeScript automation framework for BIPROS EPPM",
+  "main": "index.js",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:debug": "playwright test --debug",
+    "test:ui": "playwright test --ui",
+    "test:chrome": "playwright test --project=chrome --headed",
+    "test:chromium": "playwright test --project=chromium",
+    "test:login": "playwright test tests/Login/ --headed --project=chromium",
+    "test:resources": "playwright test tests/Resources/ --project=chromium",
+    "test:resource-roles": "playwright test tests/Resources/resource-roles.spec.ts --project=chromium",
+    "test:resource-types": "playwright test tests/Resources/resource-types.spec.ts --project=chromium",
+    "test:resources-list": "playwright test tests/Resources/resources.spec.ts --project=chromium",
+    "test:staging": "cross-env ENVIRONMENT=staging playwright test",
+    "test:production": "cross-env ENVIRONMENT=production playwright test",
+    "test:report": "playwright show-report",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "codegen": "playwright codegen",
+    "agent:analyze": "tsx agents/analyze.ts",
+    "agent:list": "tsx agents/analyze.ts --list",
+    "excel:sync": "tsx scripts/excel-sync.ts",
+    "excel:status": "tsx scripts/update-status.ts"
+  },
+  "keywords": [
+    "playwright",
+    "typescript",
+    "automation",
+    "testing"
+  ],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@types/node": "^20.19.39",
+    "docx": "^9.6.1",
+    "dotenv": "^16.3.1",
+    "eslint": "^8.55.0",
+    "exceljs": "^4.4.0",
+    "prettier": "^3.1.0",
+    "tsx": "^4.22.3",
+    "typescript": "^5.3.3"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.98.0",
+    "@playwright/test": "^1.59.1"
+  }
+}

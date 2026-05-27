@@ -1,0 +1,178 @@
+{
+  "categories": {
+    "local":      { "expectedHeading": "Manpower Categories", "expectedSubtitle": "Leave Parent Category blank to create a top-level Category", "tableHeaders": ["Code", "Name", "Parent", "Description", "Sort", "Active"] },
+    "staging":    { "expectedHeading": "Manpower Categories", "expectedSubtitle": "Leave Parent Category blank to create a top-level Category", "tableHeaders": ["Code", "Name", "Parent", "Description", "Sort", "Active"] },
+    "production": { "expectedHeading": "Manpower Categories", "expectedSubtitle": "Leave Parent Category blank to create a top-level Category", "tableHeaders": ["Code", "Name", "Parent", "Description", "Sort", "Active"] }
+  },
+  "employmentTypes": {
+    "local":      { "expectedHeading": "Employment Types", "expectedSubtitle": "Defines the dropdown options on the Manpower resource form's Employment Type field", "tableHeaders": ["Code", "Name", "Description", "Sort", "Active"] },
+    "staging":    { "expectedHeading": "Employment Types", "expectedSubtitle": "Defines the dropdown options on the Manpower resource form's Employment Type field", "tableHeaders": ["Code", "Name", "Description", "Sort", "Active"] },
+    "production": { "expectedHeading": "Employment Types", "expectedSubtitle": "Defines the dropdown options on the Manpower resource form's Employment Type field", "tableHeaders": ["Code", "Name", "Description", "Sort", "Active"] }
+  },
+  "skills": {
+    "local":      { "expectedHeading": "Skills", "expectedSubtitle": "One source of skill options used by both the Primary Skills and Secondary Skills pickers", "tableHeaders": ["Code", "Name", "Description", "Sort", "Active"] },
+    "staging":    { "expectedHeading": "Skills", "expectedSubtitle": "One source of skill options used by both the Primary Skills and Secondary Skills pickers", "tableHeaders": ["Code", "Name", "Description", "Sort", "Active"] },
+    "production": { "expectedHeading": "Skills", "expectedSubtitle": "One source of skill options used by both the Primary Skills and Secondary Skills pickers", "tableHeaders": ["Code", "Name", "Description", "Sort", "Active"] }
+  },
+  "skillLevels": {
+    "local":      { "expectedHeading": "Skill Levels", "expectedSubtitle": "Defines the dropdown options on the Manpower resource form's Skill Level field", "tableHeaders": ["Code", "Name", "Description", "Sort", "Active"] },
+    "staging":    { "expectedHeading": "Skill Levels", "expectedSubtitle": "Defines the dropdown options on the Manpower resource form's Skill Level field", "tableHeaders": ["Code", "Name", "Description", "Sort", "Active"] },
+    "production": { "expectedHeading": "Skill Levels", "expectedSubtitle": "Defines the dropdown options on the Manpower resource form's Skill Level field", "tableHeaders": ["Code", "Name", "Description", "Sort", "Active"] }
+  },
+  "workActivities": {
+    "local":      { "expectedHeading": "Work Activities", "tableHeaders": ["Code", "Name", "Default Unit", "Discipline", "Sort", "Active", "Actions"] },
+    "staging":    { "expectedHeading": "Work Activities", "tableHeaders": ["Code", "Name", "Default Unit", "Discipline", "Sort", "Active", "Actions"] },
+    "production": { "expectedHeading": "Work Activities", "tableHeaders": ["Code", "Name", "Default Unit", "Discipline", "Sort", "Active", "Actions"] }
+  },
+  "formulas": {
+    "local": {
+      "expectedHeading": "Formulas",
+      "categoryTabs": ["ALL", "EVM", "COST", "SCHEDULING", "RESOURCE", "REPORTING", "PORTFOLIO", "BASELINE", "PREDICTION", "BOQ", "GENERAL"],
+      "addFormulaForm": {
+        "requiredFields": ["Code", "Name", "Category", "Output Type", "Expression"],
+        "optionalFields": ["Scale", "Sort Order", "Description", "Module Source", "Input Variables (JSON)"],
+        "categoryOptions": ["EVM", "COST", "SCHEDULING", "RESOURCE", "REPORTING", "PORTFOLIO", "BASELINE", "PREDICTION", "BOQ", "GENERAL"],
+        "outputTypeOptions": ["NUMBER", "PERCENTAGE", "CURRENCY", "BOOLEAN"],
+        "scaleDefault": "4",
+        "tableHeaders": ["CODE", "NAME", "CATEGORY", "EXPRESSION", "OUTPUT"],
+        "knownFormula": { "code": "EVM_SV", "name": "Schedule Variance", "expression": "$EV - $PV" },
+        "testFormula": {
+          "code": "AUTO_CPI",
+          "name": "Auto CPI Test",
+          "category": "EVM",
+          "outputType": "NUMBER",
+          "scale": "4",
+          "sortOrder": "99",
+          "expression": "IF($AC = 0, 0, $EV / $AC)",
+          "description": "Cost Performance Index — automated test formula",
+          "moduleSource": "evm",
+          "inputVariables": "{\"EV\": \"BigDecimal\", \"AC\": \"BigDecimal\"}"
+        },
+        "minimalFormula": {
+          "code": "AUTO_MIN",
+          "name": "Auto Minimal Formula",
+          "expression": "$EV / $PV"
+        },
+        "testPanel": {
+          "variables": { "EVM_SV": ["$EV", "$PV"], "EVM_CPI": ["$EV", "$AC"] }
+        },
+        "overridesPanel": {
+          "noOverridesMessage": "No overrides for this formula yet.",
+          "requiredFields": ["Project", "Override Expression"],
+          "optionalFields": ["Reason"]
+        }
+      }
+    },
+    "staging": {
+      "expectedHeading": "Formulas",
+      "categoryTabs": ["ALL", "EVM", "COST", "SCHEDULING", "RESOURCE", "REPORTING", "PORTFOLIO", "BASELINE", "PREDICTION", "BOQ", "GENERAL"],
+      "addFormulaForm": {
+        "requiredFields": ["Code", "Name", "Category", "Output Type", "Expression"],
+        "optionalFields": ["Scale", "Sort Order", "Description", "Module Source", "Input Variables (JSON)"],
+        "categoryOptions": ["EVM", "COST", "SCHEDULING", "RESOURCE", "REPORTING", "PORTFOLIO", "BASELINE", "PREDICTION", "BOQ", "GENERAL"],
+        "outputTypeOptions": ["NUMBER", "PERCENTAGE", "CURRENCY", "BOOLEAN"],
+        "scaleDefault": "4",
+        "tableHeaders": ["CODE", "NAME", "CATEGORY", "EXPRESSION", "OUTPUT"],
+        "knownFormula": { "code": "EVM_SV", "name": "Schedule Variance", "expression": "$EV - $PV" },
+        "testFormula": {
+          "code": "AUTO_CPI",
+          "name": "Auto CPI Test",
+          "category": "EVM",
+          "outputType": "NUMBER",
+          "scale": "4",
+          "sortOrder": "99",
+          "expression": "IF($AC = 0, 0, $EV / $AC)",
+          "description": "Cost Performance Index — automated test formula",
+          "moduleSource": "evm",
+          "inputVariables": "{\"EV\": \"BigDecimal\", \"AC\": \"BigDecimal\"}"
+        },
+        "minimalFormula": {
+          "code": "AUTO_MIN",
+          "name": "Auto Minimal Formula",
+          "expression": "$EV / $PV"
+        },
+        "testPanel": {
+          "variables": { "EVM_SV": ["$EV", "$PV"], "EVM_CPI": ["$EV", "$AC"] }
+        },
+        "overridesPanel": {
+          "noOverridesMessage": "No overrides for this formula yet.",
+          "requiredFields": ["Project", "Override Expression"],
+          "optionalFields": ["Reason"]
+        }
+      }
+    },
+    "production": {
+      "expectedHeading": "Formulas",
+      "categoryTabs": ["ALL", "EVM", "COST", "SCHEDULING", "RESOURCE", "REPORTING", "PORTFOLIO", "BASELINE", "PREDICTION", "BOQ", "GENERAL"],
+      "addFormulaForm": {
+        "requiredFields": ["Code", "Name", "Category", "Output Type", "Expression"],
+        "optionalFields": ["Scale", "Sort Order", "Description", "Module Source", "Input Variables (JSON)"],
+        "categoryOptions": ["EVM", "COST", "SCHEDULING", "RESOURCE", "REPORTING", "PORTFOLIO", "BASELINE", "PREDICTION", "BOQ", "GENERAL"],
+        "outputTypeOptions": ["NUMBER", "PERCENTAGE", "CURRENCY", "BOOLEAN"],
+        "scaleDefault": "4",
+        "tableHeaders": ["CODE", "NAME", "CATEGORY", "EXPRESSION", "OUTPUT"],
+        "knownFormula": { "code": "EVM_SV", "name": "Schedule Variance", "expression": "$EV - $PV" },
+        "testFormula": {
+          "code": "AUTO_CPI",
+          "name": "Auto CPI Test",
+          "category": "EVM",
+          "outputType": "NUMBER",
+          "scale": "4",
+          "sortOrder": "99",
+          "expression": "IF($AC = 0, 0, $EV / $AC)",
+          "description": "Cost Performance Index — automated test formula",
+          "moduleSource": "evm",
+          "inputVariables": "{\"EV\": \"BigDecimal\", \"AC\": \"BigDecimal\"}"
+        },
+        "minimalFormula": {
+          "code": "AUTO_MIN",
+          "name": "Auto Minimal Formula",
+          "expression": "$EV / $PV"
+        },
+        "testPanel": {
+          "variables": { "EVM_SV": ["$EV", "$PV"], "EVM_CPI": ["$EV", "$AC"] }
+        },
+        "overridesPanel": {
+          "noOverridesMessage": "No overrides for this formula yet.",
+          "requiredFields": ["Project", "Override Expression"],
+          "optionalFields": ["Reason"]
+        }
+      }
+    }
+  },
+  "subcontractor": {
+    "local": {
+      "expectedHeading": "Subcontractor",
+      "tableHeaders": ["Code", "Name", "Contact Person", "Email", "Phone", "Status", "Actions"],
+      "testRecord": {
+        "code": "SUB-AUTO-001",
+        "name": "Automation Test Subcontractor",
+        "contactPerson": "Test Contact",
+        "email": "sub.auto@test.com",
+        "phone": "9999999999"
+      }
+    },
+    "staging": {
+      "expectedHeading": "Subcontractor",
+      "tableHeaders": ["Code", "Name", "Contact Person", "Email", "Phone", "Status", "Actions"],
+      "testRecord": {
+        "code": "SUB-AUTO-001",
+        "name": "Automation Test Subcontractor",
+        "contactPerson": "Test Contact",
+        "email": "sub.auto@test.com",
+        "phone": "9999999999"
+      }
+    },
+    "production": {
+      "expectedHeading": "Subcontractor",
+      "tableHeaders": ["Code", "Name", "Contact Person", "Email", "Phone", "Status", "Actions"],
+      "testRecord": {
+        "code": "SUB-AUTO-001",
+        "name": "Automation Test Subcontractor",
+        "contactPerson": "Test Contact",
+        "email": "sub.auto@test.com",
+        "phone": "9999999999"
+      }
+    }
+  }
+}

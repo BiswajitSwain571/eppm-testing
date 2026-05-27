@@ -1,0 +1,44 @@
+{
+  "project": {
+    "local":      { "projectId": "459e7dca-b5ca-4672-92d6-ebdc69ef5381", "projectName": "TestE2E", "projectCode": "TEST0001" },
+    "staging":    { "projectId": "459e7dca-b5ca-4672-92d6-ebdc69ef5381", "projectName": "TestE2E", "projectCode": "TEST0001" },
+    "production": { "projectId": "459e7dca-b5ca-4672-92d6-ebdc69ef5381", "projectName": "TestE2E", "projectCode": "TEST0001" }
+  },
+  "addItem": {
+    "local": {
+      "itemNo": "AUTO-BOQ-001",
+      "description": "Automation Test BOQ Item",
+      "unit": "MT",
+      "boqQty": 10,
+      "boqRate": 1000,
+      "budgetedRate": 900,
+      "expectedBoqAmount": "10,000",
+      "expectedBudgetedAmt": "9,000"
+    },
+    "staging": {
+      "itemNo": "AUTO-BOQ-001",
+      "description": "Automation Test BOQ Item",
+      "unit": "MT",
+      "boqQty": 10,
+      "boqRate": 1000,
+      "budgetedRate": 900,
+      "expectedBoqAmount": "10,000",
+      "expectedBudgetedAmt": "9,000"
+    },
+    "production": {
+      "itemNo": "AUTO-BOQ-001",
+      "description": "Automation Test BOQ Item",
+      "unit": "MT",
+      "boqQty": 10,
+      "boqRate": 1000,
+      "budgetedRate": 900,
+      "expectedBoqAmount": "10,000",
+      "expectedBudgetedAmt": "9,000"
+    }
+  },
+  "searchTerm": {
+    "local":      { "existing": "Foundation", "nonExisting": "ZZZNOTEXIST999" },
+    "staging":    { "existing": "Foundation", "nonExisting": "ZZZNOTEXIST999" },
+    "production": { "existing": "Foundation", "nonExisting": "ZZZNOTEXIST999" }
+  }
+}

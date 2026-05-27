@@ -1,0 +1,41 @@
+{
+  "local": {
+    "expectedHeading": "Calendars",
+    "expectedSubtitle": "Manage global, project, and resource calendars",
+    "tableHeaders": ["Name", "Type", "Hours/Day", "Days/Week", "Created"],
+    "newCalendar": {
+      "code": "CAL-AUTO",
+      "name": "Automation Test Calendar",
+      "description": "Calendar created by automated test",
+      "calendarType": "GLOBAL",
+      "workDaysPerWeek": 5,
+      "workHoursPerDay": 8
+    }
+  },
+  "staging": {
+    "expectedHeading": "Calendars",
+    "expectedSubtitle": "Manage global, project, and resource calendars",
+    "tableHeaders": ["Name", "Type", "Hours/Day", "Days/Week", "Created"],
+    "newCalendar": {
+      "code": "CAL-AUTO",
+      "name": "Automation Test Calendar",
+      "description": "Calendar created by automated test",
+      "calendarType": "GLOBAL",
+      "workDaysPerWeek": 5,
+      "workHoursPerDay": 8
+    }
+  },
+  "production": {
+    "expectedHeading": "Calendars",
+    "expectedSubtitle": "Manage global, project, and resource calendars",
+    "tableHeaders": ["Name", "Type", "Hours/Day", "Days/Week", "Created"],
+    "newCalendar": {
+      "code": "CAL-AUTO",
+      "name": "Automation Test Calendar",
+      "description": "Calendar created by automated test",
+      "calendarType": "GLOBAL",
+      "workDaysPerWeek": 5,
+      "workHoursPerDay": 8
+    }
+  }
+}

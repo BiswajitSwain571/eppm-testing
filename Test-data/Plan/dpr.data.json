@@ -1,0 +1,100 @@
+{
+  "project": {
+    "local":      { "projectId": "0ac16788-7074-4df6-8db7-914ead405b2d", "projectName": "DPR-DBS E2E Demo Run 2026-05-21", "projectCode": "DEMO-E2E-20260521" },
+    "staging":    { "projectId": "0ac16788-7074-4df6-8db7-914ead405b2d", "projectName": "DPR-DBS E2E Demo Run 2026-05-21", "projectCode": "DEMO-E2E-20260521" },
+    "production": { "projectId": "0ac16788-7074-4df6-8db7-914ead405b2d", "projectName": "DPR-DBS E2E Demo Run 2026-05-21", "projectCode": "DEMO-E2E-20260521" }
+  },
+  "dateFilter": {
+    "local":      { "from": "2026-05-01", "to": "2026-05-31", "emptyFrom": "2026-01-01", "emptyTo": "2026-01-31" },
+    "staging":    { "from": "2026-05-01", "to": "2026-05-31", "emptyFrom": "2026-01-01", "emptyTo": "2026-01-31" },
+    "production": { "from": "2026-05-01", "to": "2026-05-31", "emptyFrom": "2026-01-01", "emptyTo": "2026-01-31" }
+  },
+  "addDpr": {
+    "local": {
+      "date": "2026-05-21",
+      "shift": "Day",
+      "contractor": "Test Contractor Ltd",
+      "weather": "Clear",
+      "startTime": "08:00",
+      "endTime": "17:00",
+      "chainageFrom": "100+000",
+      "chainageTo": "100+200",
+      "side": "LHS",
+      "landmark": "Near Test Junction",
+      "workdoneQuantity": 25,
+      "unit": "Cum",
+      "remarks": "Automation test DPR entry",
+      "activityName": "Foundation Excavation"
+    },
+    "staging": {
+      "date": "2026-05-21",
+      "shift": "Day",
+      "contractor": "Test Contractor Ltd",
+      "weather": "Clear",
+      "startTime": "08:00",
+      "endTime": "17:00",
+      "chainageFrom": "100+000",
+      "chainageTo": "100+200",
+      "side": "LHS",
+      "landmark": "Near Test Junction",
+      "workdoneQuantity": 25,
+      "unit": "Cum",
+      "remarks": "Automation test DPR entry",
+      "activityName": "Foundation Excavation"
+    },
+    "production": {
+      "date": "2026-05-21",
+      "shift": "Day",
+      "contractor": "Test Contractor Ltd",
+      "weather": "Clear",
+      "startTime": "08:00",
+      "endTime": "17:00",
+      "chainageFrom": "100+000",
+      "chainageTo": "100+200",
+      "side": "LHS",
+      "landmark": "Near Test Junction",
+      "workdoneQuantity": 25,
+      "unit": "Cum",
+      "remarks": "Automation test DPR entry",
+      "activityName": "Foundation Excavation"
+    }
+  },
+  "manpowerRow": {
+    "local":      { "nos": 5, "hrs": 8, "shift": "Day" },
+    "staging":    { "nos": 5, "hrs": 8, "shift": "Day" },
+    "production": { "nos": 5, "hrs": 8, "shift": "Day" }
+  },
+  "equipmentRow": {
+    "local":      { "fleetNo": "EQ-AUTO-001", "ownership": "Owned", "nos": 2, "hrs": 8, "shift": "Day" },
+    "staging":    { "fleetNo": "EQ-AUTO-001", "ownership": "Owned", "nos": 2, "hrs": 8, "shift": "Day" },
+    "production": { "fleetNo": "EQ-AUTO-001", "ownership": "Owned", "nos": 2, "hrs": 8, "shift": "Day" }
+  },
+  "materialRow": {
+    "local":      { "qty": 50 },
+    "staging":    { "qty": 50 },
+    "production": { "qty": 50 }
+  },
+  "issueRow": {
+    "local": {
+      "title": "Auto Test Issue",
+      "reason": "Weather",
+      "severity": "Medium",
+      "status": "Open",
+      "description": "Automation test issue description"
+    },
+    "staging": {
+      "title": "Auto Test Issue",
+      "reason": "Weather",
+      "severity": "Medium",
+      "status": "Open",
+      "description": "Automation test issue description"
+    },
+    "production": {
+      "title": "Auto Test Issue",
+      "reason": "Weather",
+      "severity": "Medium",
+      "status": "Open",
+      "description": "Automation test issue description"
+    }
+  }
+}

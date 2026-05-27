@@ -1,0 +1,182 @@
+{
+  "local": {
+    "expectedHeading": "Resources",
+    "expectedSubtitle": "Manpower, equipment and material resources used across projects",
+    "tableHeaders": ["Code", "Name", "Type", "Role", "Rate Master", "Unit", "Rate", "Status", "Actions"],
+    "filterButtons": ["All", "Manpower", "Equipment", "Material"],
+    "searchPlaceholder": "Search...",
+    "newResourceUrl": "/resources/new",
+    "newResource": {
+      "type": "Labor",
+      "code": "AUTO-RES",
+      "name": "Automation Test Resource",
+      "role": "Role Helper",
+      "defaultRate": 10,
+      "unit": "Day",
+      "availability": 100,
+      "description": "Created by automated test"
+    },
+    "resources": [
+      {
+        "code": "BNK-MP-STEELFIXER",
+        "name": "Steel Fixer",
+        "type": "Manpower",
+        "role": "Role Steelfixer",
+        "unit": "Day",
+        "rate": 16,
+        "status": "Active",
+        "availability": 100
+      },
+      {
+        "code": "BNK-MP-MASON",
+        "name": "Mason",
+        "type": "Manpower",
+        "role": "Role Mason",
+        "unit": "Cum",
+        "rate": 18,
+        "status": "Active",
+        "availability": 100
+      },
+      {
+        "code": "BNK-MP-CARPENTER",
+        "name": "Carpenter",
+        "type": "Manpower",
+        "role": "Role Carpenter",
+        "unit": "Cum",
+        "rate": 16,
+        "status": "Active",
+        "availability": 100
+      },
+      {
+        "code": "BNK-MP-HELPER",
+        "name": "Helper",
+        "type": "Manpower",
+        "role": "Role Helper",
+        "unit": "Cum",
+        "rate": 8,
+        "status": "Active",
+        "availability": 100
+      }
+    ]
+  },
+  "staging": {
+    "expectedHeading": "Resources",
+    "expectedSubtitle": "Manpower, equipment and material resources used across projects",
+    "tableHeaders": ["Code", "Name", "Type", "Role", "Rate Master", "Unit", "Rate", "Status", "Actions"],
+    "filterButtons": ["All", "Manpower", "Equipment", "Material"],
+    "searchPlaceholder": "Search...",
+    "newResourceUrl": "/resources/new",
+    "newResource": {
+      "type": "Labor",
+      "code": "AUTO-RES",
+      "name": "Automation Test Resource",
+      "role": "Role Helper",
+      "defaultRate": 10,
+      "unit": "Day",
+      "availability": 100,
+      "description": "Created by automated test"
+    },
+    "resources": [
+      {
+        "code": "BNK-MP-STEELFIXER",
+        "name": "Steel Fixer",
+        "type": "Manpower",
+        "role": "Role Steelfixer",
+        "unit": "Day",
+        "rate": 16,
+        "status": "Active",
+        "availability": 100
+      },
+      {
+        "code": "BNK-MP-MASON",
+        "name": "Mason",
+        "type": "Manpower",
+        "role": "Role Mason",
+        "unit": "Cum",
+        "rate": 18,
+        "status": "Active",
+        "availability": 100
+      },
+      {
+        "code": "BNK-MP-CARPENTER",
+        "name": "Carpenter",
+        "type": "Manpower",
+        "role": "Role Carpenter",
+        "unit": "Cum",
+        "rate": 16,
+        "status": "Active",
+        "availability": 100
+      },
+      {
+        "code": "BNK-MP-HELPER",
+        "name": "Helper",
+        "type": "Manpower",
+        "role": "Role Helper",
+        "unit": "Cum",
+        "rate": 8,
+        "status": "Active",
+        "availability": 100
+      }
+    ]
+  },
+  "production": {
+    "expectedHeading": "Resources",
+    "expectedSubtitle": "Manpower, equipment and material resources used across projects",
+    "tableHeaders": ["Code", "Name", "Type", "Role", "Rate Master", "Unit", "Rate", "Status", "Actions"],
+    "filterButtons": ["All", "Manpower", "Equipment", "Material"],
+    "searchPlaceholder": "Search...",
+    "newResourceUrl": "/resources/new",
+    "newResource": {
+      "type": "Labor",
+      "code": "AUTO-RES",
+      "name": "Automation Test Resource",
+      "role": "Role Helper",
+      "defaultRate": 10,
+      "unit": "Day",
+      "availability": 100,
+      "description": "Created by automated test"
+    },
+    "resources": [
+      {
+        "code": "BNK-MP-STEELFIXER",
+        "name": "Steel Fixer",
+        "type": "Manpower",
+        "role": "Role Steelfixer",
+        "unit": "Day",
+        "rate": 16,
+        "status": "Active",
+        "availability": 100
+      },
+      {
+        "code": "BNK-MP-MASON",
+        "name": "Mason",
+        "type": "Manpower",
+        "role": "Role Mason",
+        "unit": "Cum",
+        "rate": 18,
+        "status": "Active",
+        "availability": 100
+      },
+      {
+        "code": "BNK-MP-CARPENTER",
+        "name": "Carpenter",
+        "type": "Manpower",
+        "role": "Role Carpenter",
+        "unit": "Cum",
+        "rate": 16,
+        "status": "Active",
+        "availability": 100
+      },
+      {
+        "code": "BNK-MP-HELPER",
+        "name": "Helper",
+        "type": "Manpower",
+        "role": "Role Helper",
+        "unit": "Cum",
+        "rate": 8,
+        "status": "Active",
+        "availability": 100
+      }
+    ]
+  }
+}

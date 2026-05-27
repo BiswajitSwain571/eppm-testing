@@ -1,0 +1,59 @@
+{
+  "project": {
+    "local":      { "projectId": "0ac16788-7074-4df6-8db7-914ead405b2d", "projectName": "DPR-DBS E2E Demo Run 2026-05-21", "projectCode": "DEMO-E2E-20260521" },
+    "staging":    { "projectId": "0ac16788-7074-4df6-8db7-914ead405b2d", "projectName": "DPR-DBS E2E Demo Run 2026-05-21", "projectCode": "DEMO-E2E-20260521" },
+    "production": { "projectId": "0ac16788-7074-4df6-8db7-914ead405b2d", "projectName": "DPR-DBS E2E Demo Run 2026-05-21", "projectCode": "DEMO-E2E-20260521" }
+  },
+  "planItems": {
+    "local": {
+      "expectedCount": 20,
+      "editRowIndex": 0,
+      "editRate": 5000,
+      "editPlanQty": 2,
+      "formulaRowIndices": [16, 17],
+      "firstItemDescription": "Electricity Charges"
+    },
+    "staging": {
+      "expectedCount": 20,
+      "editRowIndex": 0,
+      "editRate": 5000,
+      "editPlanQty": 2,
+      "formulaRowIndices": [16, 17],
+      "firstItemDescription": "Electricity Charges"
+    },
+    "production": {
+      "expectedCount": 20,
+      "editRowIndex": 0,
+      "editRate": 5000,
+      "editPlanQty": 2,
+      "formulaRowIndices": [16, 17],
+      "firstItemDescription": "Electricity Charges"
+    }
+  },
+  "monthlyActuals": {
+    "local": {
+      "month": "2026-05",
+      "alternateMonth": "2026-06",
+      "editRowIndex": 2,
+      "achievedQty": 3,
+      "achievedAmount": 15000,
+      "notes": "Automation test note"
+    },
+    "staging": {
+      "month": "2026-05",
+      "alternateMonth": "2026-06",
+      "editRowIndex": 2,
+      "achievedQty": 3,
+      "achievedAmount": 15000,
+      "notes": "Automation test note"
+    },
+    "production": {
+      "month": "2026-05",
+      "alternateMonth": "2026-06",
+      "editRowIndex": 2,
+      "achievedQty": 3,
+      "achievedAmount": 15000,
+      "notes": "Automation test note"
+    }
+  }
+}

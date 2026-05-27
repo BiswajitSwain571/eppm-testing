@@ -1,0 +1,29 @@
+# Environment Configuration - Local
+environment: local
+baseUrl: https://demo.unitysphere.site:4001/
+apiUrl: https://demo.unitysphere.site:4001/api
+
+# Browser Configuration
+browser:
+  headless: false
+  slowMotion: 0
+  timeout: 30000
+
+# Logging
+logging:
+  level: debug
+  enableScreenshots: true
+  enableVideos: true
+  enableTraces: true
+
+# Test Execution
+testExecution:
+  workers: 1
+  timeout: 30000
+  retries: 2
+  retryDelay: 500
+
+# Credentials (for local testing only)
+testCredentials:
+  username: testuser@example.com
+  password: Test@123456

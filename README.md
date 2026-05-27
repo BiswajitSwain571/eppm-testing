@@ -1,93 +1,283 @@
-# eppm-testing
+# Playwright TypeScript Automation Framework
 
+A comprehensive test automation framework built with Playwright and TypeScript following the Page Object Model (POM) pattern.
 
-
-## Getting started
-
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
-
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
-
-## Add your files
-
-* [Create](https://docs.gitlab.com/user/project/repository/web_editor/#create-a-file) or [upload](https://docs.gitlab.com/user/project/repository/web_editor/#upload-a-file) files
-* [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+## 📋 Project Structure
 
 ```
-cd existing_repo
-git remote add origin https://gitlab.com/BiswajitSwain/eppm-testing.git
-git branch -M main
-git push -uf origin main
+playwright-ts/
+├── src/
+│   ├── pages/              # Page Object Model classes
+│   │   ├── BasePage.ts     # Base class for all pages
+│   │   ├── LoginPage.ts    # Login page object
+│   │   └── DashboardPage.ts # Dashboard page object
+│   ├── tests/              # Test specifications
+│   │   ├── login.spec.ts   # Login tests
+│   │   └── dashboard.spec.ts # Dashboard tests
+│   ├── testData/           # Test data files
+│   │   ├── loginData.json  # Login test data
+│   │   └── projectData.json # Project test data
+│   ├── utils/              # Utility functions
+│   │   ├── Logger.ts       # Logging utility
+│   │   ├── HelperUtils.ts  # Helper functions
+│   │   ├── TestDataLoader.ts # Load test data
+│   │   ├── APIHelper.ts    # API interactions
+│   │   └── AssertionHelper.ts # Common assertions
+│   ├── config/             # Configuration files
+│   │   └── config.ts       # Application config
+│   └── fixtures/           # Test fixtures
+│       └── fixtures.ts     # Custom Playwright fixtures
+├── config/                 # Environment configuration YAMLs
+│   ├── local.yml           # Local environment config
+│   ├── staging.yml         # Staging environment config
+│   └── production.yml      # Production environment config
+├── playwright.config.ts    # Playwright configuration
+├── tsconfig.json           # TypeScript configuration
+├── package.json            # NPM dependencies and scripts
+├── .env                    # Environment variables (local)
+├── .env.example            # Environment variables template
+└── README.md               # This file
 ```
 
-## Integrate with your tools
+## 🚀 Getting Started
 
-* [Set up project integrations](https://gitlab.com/BiswajitSwain/eppm-testing/-/settings/integrations)
+### Prerequisites
 
-## Collaborate with your team
+- Node.js (v14+)
+- npm or yarn
 
-* [Invite team members and collaborators](https://docs.gitlab.com/user/project/members/)
-* [Create a new merge request](https://docs.gitlab.com/user/project/merge_requests/creating_merge_requests/)
-* [Automatically close issues from merge requests](https://docs.gitlab.com/user/project/issues/managing_issues/#closing-issues-automatically)
-* [Enable merge request approvals](https://docs.gitlab.com/user/project/merge_requests/approvals/)
-* [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+### Installation
 
-## Test and Deploy
+1. Clone the repository:
+```bash
+git clone <repository-url>
+cd playwright-ts
+```
 
-Use the built-in continuous integration in GitLab.
+2. Install dependencies:
+```bash
+npm install
+```
 
-* [Get started with GitLab CI/CD](https://docs.gitlab.com/ci/quick_start/)
-* [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/user/application_security/sast/)
-* [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/topics/autodevops/requirements/)
-* [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/user/clusters/agent/)
-* [Set up protected environments](https://docs.gitlab.com/ci/environments/protected_environments/)
+3. Configure environment variables:
+```bash
+cp .env.example .env
+```
 
-***
+Edit `.env` file with your local configuration.
 
-# Editing this README
+## 🔧 Configuration
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+### Environment Variables
 
-## Suggestions for a good README
+Create a `.env` file based on `.env.example`:
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+```env
+BASE_URL=http://localhost:3000
+API_URL=http://localhost:3001
+ENVIRONMENT=local
+HEADLESS=false
+```
 
-## Name
-Choose a self-explaining name for your project.
+### Environment Configuration Files
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+- `config/local.yml` - Local development settings
+- `config/staging.yml` - Staging environment settings
+- `config/production.yml` - Production environment settings
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+## 📝 Running Tests
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+### Run all tests
+```bash
+npm test
+```
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+### Run tests in headed mode
+```bash
+npm run test:headed
+```
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+### Run tests in debug mode
+```bash
+npm run test:debug
+```
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+### Run tests in UI mode
+```bash
+npm run test:ui
+```
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+### Run tests for specific browser
+```bash
+npm run test:chrome
+npm run test:firefox
+npm run test:webkit
+```
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+### View test report
+```bash
+npm run test:report
+```
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+## 📁 Test Data
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+Test data is organized in JSON files under `src/testData/`:
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+- `loginData.json` - Login credentials and test users
+- `projectData.json` - Project and task test data
 
-## License
-For open source projects, say how it is licensed.
+Load test data using the `TestDataLoader` utility:
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+```typescript
+import { TestDataLoader } from '@utils/TestDataLoader';
+
+const loginData = TestDataLoader.getLoginData();
+const validCreds = loginData.validCredentials;
+```
+
+## 🔌 Page Object Model
+
+All pages extend from `BasePage` which provides common methods:
+
+```typescript
+import { LoginPage } from '@pages/LoginPage';
+
+const loginPage = new LoginPage(page);
+await loginPage.navigateToLoginPage();
+await loginPage.login(username, password);
+```
+
+## 🧪 Writing Tests
+
+Tests use custom fixtures for setup/teardown:
+
+```typescript
+import { test, expect } from '../fixtures/fixtures';
+import { Logger } from '../utils/Logger';
+
+test('TC001: Example test', async ({ loginPage, dashboardPage }) => {
+  Logger.step('Step 1: Navigate to login');
+  await loginPage.navigateToLoginPage();
+  
+  Logger.step('Step 2: Perform login');
+  await loginPage.login('user@example.com', 'password');
+  
+  Logger.step('Step 3: Verify dashboard');
+  await dashboardPage.verifyDashboardLoaded();
+});
+```
+
+### Available Fixtures
+
+- `loginPage` - Login page object instance
+- `dashboardPage` - Dashboard page object instance
+- `authenticatedPage` - Pre-authenticated user (auto login/logout)
+
+## 🛠️ Utilities
+
+### Logger
+```typescript
+import { Logger } from '@utils/Logger';
+
+Logger.info('Information message');
+Logger.error('Error message');
+Logger.step('Test step');
+```
+
+### HelperUtils
+```typescript
+import { HelperUtils } from '@utils/HelperUtils';
+
+await HelperUtils.wait(1000);
+const randomEmail = HelperUtils.generateRandomEmail();
+await HelperUtils.retry(() => someFn(), 3, 1000);
+```
+
+### AssertionHelper
+```typescript
+import { AssertionHelper } from '@utils/AssertionHelper';
+
+await AssertionHelper.assertElementVisible(loginPage.loginButton);
+await AssertionHelper.assertPageURL(page, 'http://localhost:3000/login');
+```
+
+### APIHelper
+```typescript
+import { APIHelper } from '@utils/APIHelper';
+
+const apiHelper = new APIHelper(page);
+const response = await apiHelper.get('/api/users');
+const created = await apiHelper.post('/api/users', { name: 'Test' });
+```
+
+## 📊 Reports
+
+Test results are generated in `test-results/` directory:
+
+- HTML report: `index.html`
+- JSON report: `results.json`
+- JUnit report: `junit.xml`
+
+View the HTML report:
+```bash
+npm run test:report
+```
+
+## 🎯 Best Practices
+
+1. **Page Object Model**: Keep page-specific locators and methods in page objects
+2. **Test Data**: Use `testData/` for test data, not hardcoded values
+3. **Logging**: Use `Logger` for meaningful log messages
+4. **Assertions**: Use `AssertionHelper` for consistent assertions
+5. **Fixtures**: Use custom fixtures for common setup/teardown
+6. **Retries**: Use `HelperUtils.retry()` for flaky operations
+
+## 🐛 Debugging
+
+### Run in debug mode
+```bash
+npm run test:debug
+```
+
+### Enable debug logging
+```bash
+DEBUG=true npm test
+```
+
+### Generate test recordings
+Enable `enableVideos` in `.env` or `playwright.config.ts`
+
+### Codegen
+Generate test code interactively:
+```bash
+npm run codegen <url>
+```
+
+## 📦 Dependencies
+
+- `@playwright/test` - Testing framework
+- `typescript` - TypeScript compiler
+- `dotenv` - Environment variable management
+
+## 🔐 Security
+
+- Never commit `.env` file with sensitive credentials
+- Use environment variables for sensitive data
+- Use CI/CD secure variables for production credentials
+- Keep credentials in separate files not in version control
+
+## 📄 License
+
+MIT
+
+## 👥 Contributing
+
+1. Fork the repository
+2. Create feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit changes (`git commit -m 'Add amazing feature'`)
+4. Push to branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
+
+## 📧 Support
+
+For issues and questions, please create an issue in the repository.

@@ -1,0 +1,41 @@
+{
+  "local": {
+    "expectedHeading": "Permission Profiles",
+    "expectedSubtitle": "Each user is assigned exactly one profile. Profiles bundle the actions a user can perform across the application.",
+    "tableHeaders": ["Name", "Description", "Permissions", "Maps to Role", "System", "Actions"],
+    "systemProfile": "Project Manager",
+    "newProfile": {
+      "code": "AUTO_PROFILE",
+      "name": "Automation Test Profile",
+      "updatedName": "Automation Test Profile Updated",
+      "description": "Profile created by automated test",
+      "mapsToRole": "VIEWER"
+    }
+  },
+  "staging": {
+    "expectedHeading": "Permission Profiles",
+    "expectedSubtitle": "Each user is assigned exactly one profile. Profiles bundle the actions a user can perform across the application.",
+    "tableHeaders": ["Name", "Description", "Permissions", "Maps to Role", "System", "Actions"],
+    "systemProfile": "Project Manager",
+    "newProfile": {
+      "code": "AUTO_PROFILE",
+      "name": "Automation Test Profile",
+      "updatedName": "Automation Test Profile Updated",
+      "description": "Profile created by automated test",
+      "mapsToRole": "VIEWER"
+    }
+  },
+  "production": {
+    "expectedHeading": "Permission Profiles",
+    "expectedSubtitle": "Each user is assigned exactly one profile. Profiles bundle the actions a user can perform across the application.",
+    "tableHeaders": ["Name", "Description", "Permissions", "Maps to Role", "System", "Actions"],
+    "systemProfile": "Project Manager",
+    "newProfile": {
+      "code": "AUTO_PROFILE",
+      "name": "Automation Test Profile",
+      "updatedName": "Automation Test Profile Updated",
+      "description": "Profile created by automated test",
+      "mapsToRole": "VIEWER"
+    }
+  }
+}
