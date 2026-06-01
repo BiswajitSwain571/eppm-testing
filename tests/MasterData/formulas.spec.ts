@@ -1,17 +1,11 @@
 import { test, expect } from '../../Fixtures/MasterData/formulas.fixture';
 import { Logger } from '../../Helpers/logger';
 import { getEnvData } from '../../Helpers/Environment/env.data.utility';
-import loginData from '../../Test-data/Login/login.data.json';
 import masterData from '../../Test-data/MasterData/master-data.data.json';
 
 test.describe('Master Data — Formulas', () => {
-  test.beforeEach(async ({ loginPage, page }) => {
+  test.beforeEach(async () => {
     Logger.testStart('Formulas Test');
-    await loginPage.navigateToLoginPage();
-    await loginPage.verifyLoginPageLoaded();
-    const { username, password } = getEnvData(loginData.validCredentials);
-    await loginPage.login(username, password);
-    await page.waitForLoadState('networkidle', { timeout: 15000 });
   });
 
   test.afterEach(async () => {
@@ -42,7 +36,7 @@ test.describe('Master Data — Formulas', () => {
     });
   });
 
-  test('TC003: Should display Formulas link in the Master Data sidebar section', async ({
+  test('TC003: Should display top bar and breadcrumb on Formulas page', async ({
     formulasPage,
     sideNavPage,
   }) => {
@@ -50,29 +44,30 @@ test.describe('Master Data — Formulas', () => {
       await formulasPage.navigateToFormulas();
     });
 
-    await test.step('Verify Master Data section header is visible in sidebar', async () => {
-      await sideNavPage.verifyNavItemVisible(sideNavPage.masterDataSectionHeader);
+    await test.step('Verify top bar is visible', async () => {
+      await sideNavPage.verifyTopBarVisible();
     });
 
-    await test.step('Verify Formulas nav link is visible in sidebar', async () => {
-      await sideNavPage.verifyNavItemVisible(sideNavPage.formulasLink);
+    await test.step('Verify breadcrumb contains Formulas', async () => {
+      const text = await sideNavPage.getBreadcrumbText();
+      expect(text).toContain('Formulas');
     });
   });
 
-  test('TC004: Should navigate to Formulas page via sidebar link', async ({
+  test('TC004: Should navigate to Formulas page via direct URL and verify heading', async ({
     formulasPage,
     sideNavPage,
     page,
   }) => {
-    await test.step('Click the Formulas link in the sidebar', async () => {
-      await sideNavPage.clickNavItem(sideNavPage.formulasLink);
+    await test.step('Navigate directly to Formulas page', async () => {
+      await sideNavPage.navigateTo('/admin/formulas');
     });
 
     await test.step('Verify URL contains /admin/formulas', async () => {
       await expect(page).toHaveURL(/.*\/admin\/formulas/);
     });
 
-    await test.step('Verify page heading after navigating via sidebar', async () => {
+    await test.step('Verify page heading after navigating', async () => {
       await formulasPage.verifyPageHeading();
     });
   });

@@ -1,0 +1,32 @@
+{
+  "local": {
+    "tableHeaders": ["Code", "Name", "Description", "Sort", "Active"],
+    "newType": {
+      "codePrefix": "AET",
+      "name": "Auto Employment Type",
+      "description": "Automation test employment type",
+      "sortOrder": 99,
+      "updatedName": "Auto Employment Type Updated"
+    }
+  },
+  "staging": {
+    "tableHeaders": ["Code", "Name", "Description", "Sort", "Active"],
+    "newType": {
+      "codePrefix": "AET",
+      "name": "Auto Employment Type",
+      "description": "Automation test employment type",
+      "sortOrder": 99,
+      "updatedName": "Auto Employment Type Updated"
+    }
+  },
+  "production": {
+    "tableHeaders": ["Code", "Name", "Description", "Sort", "Active"],
+    "newType": {
+      "codePrefix": "AET",
+      "name": "Auto Employment Type",
+      "description": "Automation test employment type",
+      "sortOrder": 99,
+      "updatedName": "Auto Employment Type Updated"
+    }
+  }
+}

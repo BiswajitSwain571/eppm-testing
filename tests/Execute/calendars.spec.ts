@@ -1,17 +1,11 @@
 import { test, expect } from '../../Fixtures/Execute/execute.fixture';
 import { Logger } from '../../Helpers/logger';
 import { getEnvData } from '../../Helpers/Environment/env.data.utility';
-import loginData from '../../Test-data/Login/login.data.json';
 import calendarsData from '../../Test-data/Execute/calendars.data.json';
 
 test.describe('Execute — Calendars', () => {
-  test.beforeEach(async ({ loginPage, page }) => {
+  test.beforeEach(async () => {
     Logger.testStart('Calendars Test');
-    await loginPage.navigateToLoginPage();
-    await loginPage.verifyLoginPageLoaded();
-    const { username, password } = getEnvData(loginData.validCredentials);
-    await loginPage.login(username, password);
-    await page.waitForLoadState('networkidle', { timeout: 15000 });
   });
 
   test.afterEach(async () => {
@@ -33,7 +27,7 @@ test.describe('Execute — Calendars', () => {
     expect(rowCount).toBeGreaterThan(0);
   });
 
-  test.skip('TC002: Should create a new calendar', async ({ calendarsPage }) => {
+  test('TC002: Should create a new calendar', async ({ calendarsPage }) => {
     const { newCalendar } = getEnvData(calendarsData);
     const uniqueCode = `${newCalendar.code}-${Date.now().toString().slice(-6)}`;
 

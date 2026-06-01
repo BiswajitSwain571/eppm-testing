@@ -4,7 +4,7 @@ import path from 'path';
 
 dotenv.config({ path: path.resolve(process.cwd(), 'env/.env.local') });
 
-const BASE_URL = (process.env.BASE_URL || 'https://demo.unitysphere.site:4001/').replace(/\/$/, '');
+const BASE_URL = (process.env.BASE_URL || 'https://demo.unitysphere.site:4003/v2/').replace(/\/$/, '');
 const USERNAME  = 'admin';
 const PASSWORD  = 'admin123';
 

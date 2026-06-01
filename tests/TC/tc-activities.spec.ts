@@ -5,26 +5,15 @@
 import { test, expect } from '../../Fixtures/Plan/project-tabs.fixture';
 import { Logger } from '../../Helpers/logger';
 import { getEnvData } from '../../Helpers/Environment/env.data.utility';
-import loginData from '../../Test-data/Login/login.data.json';
 import actData from '../../Test-data/Plan/activities.data.json';
 
 const PROJECT_ID = getEnvData(actData.project).projectId;
 
-// ── Shared login ──────────────────────────────────────────────────────────────
-async function loginBeforeTest(loginPage: any, page: any): Promise<void> {
-  await loginPage.navigateToLoginPage();
-  await loginPage.verifyLoginPageLoaded();
-  const { username, password } = getEnvData(loginData.validCredentials);
-  await loginPage.login(username, password);
-  await page.waitForLoadState('networkidle', { timeout: 15000 });
-}
-
 // ── Unit Tests ────────────────────────────────────────────────────────────────
 
 test.describe('Activities — Unit Tests', () => {
-  test.beforeEach(async ({ loginPage, page }) => {
+  test.beforeEach(async () => {
     Logger.testStart('Activities Unit Test');
-    await loginBeforeTest(loginPage, page);
   });
 
   test.afterEach(async () => {
@@ -237,9 +226,8 @@ test.describe('Activities — Unit Tests', () => {
 // ── Negative Tests ────────────────────────────────────────────────────────────
 
 test.describe('Activities — Negative Tests', () => {
-  test.beforeEach(async ({ loginPage, page }) => {
+  test.beforeEach(async () => {
     Logger.testStart('Activities Negative Test');
-    await loginBeforeTest(loginPage, page);
   });
 
   test.afterEach(async () => {
@@ -303,9 +291,8 @@ test.describe('Activities — Negative Tests', () => {
 // ── Activities → DPR Integration Tests ────────────────────────────────────────
 
 test.describe('Activities → DPR Integration (BR-03, BR-04)', () => {
-  test.beforeEach(async ({ loginPage, page }) => {
+  test.beforeEach(async () => {
     Logger.testStart('Activities→DPR Integration Test');
-    await loginBeforeTest(loginPage, page);
   });
 
   test.afterEach(async () => {
@@ -427,9 +414,8 @@ test.describe('Activities → DPR Integration (BR-03, BR-04)', () => {
 // ── Supervisor Propagation Integration Tests ───────────────────────────────────
 
 test.describe('Supervisor Propagation (BR-03)', () => {
-  test.beforeEach(async ({ loginPage, page }) => {
+  test.beforeEach(async () => {
     Logger.testStart('Supervisor Propagation Test');
-    await loginBeforeTest(loginPage, page);
   });
 
   test.afterEach(async () => {

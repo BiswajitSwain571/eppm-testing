@@ -5,19 +5,13 @@
 import { test, expect } from '../../Fixtures/Plan/project-tabs.fixture';
 import { Logger } from '../../Helpers/logger';
 import { getEnvData } from '../../Helpers/Environment/env.data.utility';
-import loginData from '../../Test-data/Login/login.data.json';
 import wbsData from '../../Test-data/Plan/wbs.data.json';
 
 const PROJECT_ID = getEnvData(wbsData.project).projectId;
 
 test.describe('WBS — Unit Tests', () => {
-  test.beforeEach(async ({ loginPage, page }) => {
+  test.beforeEach(async () => {
     Logger.testStart('WBS Unit Test');
-    await loginPage.navigateToLoginPage();
-    await loginPage.verifyLoginPageLoaded();
-    const { username, password } = getEnvData(loginData.validCredentials);
-    await loginPage.login(username, password);
-    await page.waitForLoadState('networkidle', { timeout: 15000 });
   });
 
   test.afterEach(async () => {
@@ -152,13 +146,8 @@ test.describe('WBS — Unit Tests', () => {
 // ── Negative Tests ────────────────────────────────────────────────────────────
 
 test.describe('WBS — Negative Tests', () => {
-  test.beforeEach(async ({ loginPage, page }) => {
+  test.beforeEach(async () => {
     Logger.testStart('WBS Negative Test');
-    await loginPage.navigateToLoginPage();
-    await loginPage.verifyLoginPageLoaded();
-    const { username, password } = getEnvData(loginData.validCredentials);
-    await loginPage.login(username, password);
-    await page.waitForLoadState('networkidle', { timeout: 15000 });
   });
 
   test.afterEach(async () => {
@@ -238,13 +227,8 @@ test.describe('WBS — Negative Tests', () => {
 // ── WBS → Activities Integration Tests ────────────────────────────────────────
 
 test.describe('WBS → Activities Integration', () => {
-  test.beforeEach(async ({ loginPage, page }) => {
+  test.beforeEach(async () => {
     Logger.testStart('WBS→Activities Integration Test');
-    await loginPage.navigateToLoginPage();
-    await loginPage.verifyLoginPageLoaded();
-    const { username, password } = getEnvData(loginData.validCredentials);
-    await loginPage.login(username, password);
-    await page.waitForLoadState('networkidle', { timeout: 15000 });
   });
 
   test.afterEach(async () => {

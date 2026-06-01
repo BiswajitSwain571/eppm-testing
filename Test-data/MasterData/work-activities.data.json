@@ -1,0 +1,26 @@
+{
+  "local": {
+    "tableHeaders": ["Code", "Name", "Default Unit", "Discipline", "Sort", "Active", "Actions"],
+    "newActivity": {
+      "code": "AUTO_WA",
+      "name": "Automation Work Activity",
+      "updatedName": "Automation Work Activity (Updated)"
+    }
+  },
+  "staging": {
+    "tableHeaders": ["Code", "Name", "Default Unit", "Discipline", "Sort", "Active", "Actions"],
+    "newActivity": {
+      "code": "AUTO_WA",
+      "name": "Automation Work Activity",
+      "updatedName": "Automation Work Activity (Updated)"
+    }
+  },
+  "production": {
+    "tableHeaders": ["Code", "Name", "Default Unit", "Discipline", "Sort", "Active", "Actions"],
+    "newActivity": {
+      "code": "AUTO_WA",
+      "name": "Automation Work Activity",
+      "updatedName": "Automation Work Activity (Updated)"
+    }
+  }
+}

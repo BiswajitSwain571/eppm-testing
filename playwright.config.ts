@@ -17,7 +17,7 @@ export default defineConfig({
     ['junit', { outputFile: 'test-results/junit.xml' }],
   ],
   use: {
-    baseURL: process.env.BASE_URL || 'https://demo.unitysphere.site:4001/',
+    baseURL: process.env.BASE_URL || 'https://demo.unitysphere.site:4003/v2/',
     headless: process.env.HEADLESS !== 'false',
     trace: 'on-first-retry',
     screenshot: 'only-on-failure',
@@ -28,10 +28,6 @@ export default defineConfig({
     {
       name: 'chromium',
       use: { ...devices['Desktop Chrome'] },
-    },
-    {
-      name: 'chrome',
-      use: { ...devices['Desktop Chrome'], channel: 'chrome' },
     },
   ],
 });

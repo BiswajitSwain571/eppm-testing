@@ -1,7 +1,6 @@
 import { test, expect } from '../../Fixtures/Plan/plan.fixture';
 import { Logger } from '../../Helpers/logger';
 import { getEnvData } from '../../Helpers/Environment/env.data.utility';
-import loginData from '../../Test-data/Login/login.data.json';
 import planData from '../../Test-data/Plan/plan.data.json';
 
 // ── Shared state across the serial describe block ─────────────────────────────
@@ -26,13 +25,8 @@ async function goToActivitiesTab(
 // ── test.describe.serial ensures tests run in order and share the variable ─────
 test.describe.serial('Plan — Create Project → Activities Tab → Cleanup', () => {
 
-  test.beforeEach(async ({ loginPage, page }) => {
+  test.beforeEach(async () => {
     Logger.testStart('Project 009 Activities Test');
-    await loginPage.navigateToLoginPage();
-    await loginPage.verifyLoginPageLoaded();
-    const { username, password } = getEnvData(loginData.validCredentials);
-    await loginPage.login(username, password);
-    await page.waitForLoadState('networkidle', { timeout: 15000 });
   });
 
   test.afterEach(async () => {

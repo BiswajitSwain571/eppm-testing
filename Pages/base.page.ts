@@ -8,7 +8,15 @@ export class BasePage {
   }
 
   async goto(url: string): Promise<void> {
-    await this.page.goto(url);
+    if (url.startsWith('/')) {
+      // Paths like '/projects' are origin-absolute; Playwright ignores any sub-path in baseURL.
+      // Prepend the path prefix from BASE_URL so '/projects' → '/v2/projects'.
+      const baseUrl = process.env.BASE_URL || 'https://demo.unitysphere.site:4003/v2/';
+      const basePath = new URL(baseUrl).pathname.replace(/\/$/, ''); // e.g. '/v2'
+      await this.page.goto(`${basePath}${url}`);
+    } else {
+      await this.page.goto(url);
+    }
   }
 
   async waitForPageLoad(): Promise<void> {

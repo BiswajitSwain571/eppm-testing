@@ -1,17 +1,11 @@
 import { test, expect } from '../../Fixtures/Admin/profiles.fixture';
 import { Logger } from '../../Helpers/logger';
 import { getEnvData } from '../../Helpers/Environment/env.data.utility';
-import loginData from '../../Test-data/Login/login.data.json';
 import profilesData from '../../Test-data/Admin/profiles.data.json';
 
 test.describe('Admin — Profiles', () => {
-  test.beforeEach(async ({ loginPage, page }) => {
+  test.beforeEach(async () => {
     Logger.testStart('Profiles Test');
-    await loginPage.navigateToLoginPage();
-    await loginPage.verifyLoginPageLoaded();
-    const { username, password } = getEnvData(loginData.validCredentials);
-    await loginPage.login(username, password);
-    await page.waitForLoadState('networkidle', { timeout: 15000 });
   });
 
   test.afterEach(async () => {

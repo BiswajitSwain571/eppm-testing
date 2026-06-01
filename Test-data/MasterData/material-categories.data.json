@@ -1,0 +1,32 @@
+{
+  "local": {
+    "tableHeaders": ["Code", "Name", "Description", "Sort Order", "Status", "Actions"],
+    "newCategory": {
+      "codePrefix": "AMC",
+      "name": "Auto Material Category",
+      "description": "Automation test material category",
+      "sortOrder": 99,
+      "updatedName": "Auto Material Category Updated"
+    }
+  },
+  "staging": {
+    "tableHeaders": ["Code", "Name", "Description", "Sort Order", "Status", "Actions"],
+    "newCategory": {
+      "codePrefix": "AMC",
+      "name": "Auto Material Category",
+      "description": "Automation test material category",
+      "sortOrder": 99,
+      "updatedName": "Auto Material Category Updated"
+    }
+  },
+  "production": {
+    "tableHeaders": ["Code", "Name", "Description", "Sort Order", "Status", "Actions"],
+    "newCategory": {
+      "codePrefix": "AMC",
+      "name": "Auto Material Category",
+      "description": "Automation test material category",
+      "sortOrder": 99,
+      "updatedName": "Auto Material Category Updated"
+    }
+  }
+}

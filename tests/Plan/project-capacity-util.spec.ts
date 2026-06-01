@@ -1,20 +1,7 @@
 import { test, expect } from '../../Fixtures/Plan/project-capacity-util.fixture';
 import { Logger } from '../../Helpers/logger';
 import { getEnvData } from '../../Helpers/Environment/env.data.utility';
-import loginData from '../../Test-data/Login/login.data.json';
 import cuData from '../../Test-data/Plan/capacity-util.data.json';
-
-// ─────────────────────────────────────────────────────────────────────────────
-// Shared login helper
-// ─────────────────────────────────────────────────────────────────────────────
-
-async function loginBeforeTest(loginPage: any, page: any): Promise<void> {
-  await loginPage.navigateToLoginPage();
-  await loginPage.verifyLoginPageLoaded();
-  const { username, password } = getEnvData(loginData.validCredentials);
-  await loginPage.login(username, password);
-  await page.waitForLoadState('networkidle', { timeout: 15000 });
-}
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Project 1: DEMO-E2E-20260521  (manpower + equipment data, no productivity)
@@ -24,9 +11,8 @@ test.describe('Plan — Capacity Utilization: DEMO-E2E-20260521 (manpower + equi
   const demo = getEnvData(cuData.demoProject);
   const PROJECT_ID = demo.projectId;
 
-  test.beforeEach(async ({ loginPage, page }) => {
+  test.beforeEach(async () => {
     Logger.testStart('Capacity Util – DEMO project');
-    await loginBeforeTest(loginPage, page);
   });
 
   test.afterEach(async () => {
@@ -292,9 +278,8 @@ test.describe('Plan — Capacity Utilization: OMAN-KH (productivity tracking, eq
   const oman = getEnvData(cuData.omanKhProject);
   const PROJECT_ID = oman.projectId;
 
-  test.beforeEach(async ({ loginPage, page }) => {
+  test.beforeEach(async () => {
     Logger.testStart('Capacity Util – OMAN-KH project');
-    await loginBeforeTest(loginPage, page);
   });
 
   test.afterEach(async () => {
@@ -480,9 +465,8 @@ test.describe('Plan — Capacity Utilization: NH16-BBSR-6L (all empty states)', 
   const nh16 = getEnvData(cuData.nh16Project);
   const PROJECT_ID = nh16.projectId;
 
-  test.beforeEach(async ({ loginPage, page }) => {
+  test.beforeEach(async () => {
     Logger.testStart('Capacity Util – NH16-BBSR-6L project');
-    await loginBeforeTest(loginPage, page);
   });
 
   test.afterEach(async () => {
@@ -677,9 +661,8 @@ test.describe('Plan — Capacity Utilization: NH16-BBSR-6L (all empty states)', 
 // ─────────────────────────────────────────────────────────────────────────────
 
 test.describe('Plan — Capacity Utilization: Integration & Negative', () => {
-  test.beforeEach(async ({ loginPage, page }) => {
+  test.beforeEach(async () => {
     Logger.testStart('Capacity Util – Integration & Negative');
-    await loginBeforeTest(loginPage, page);
   });
 
   test.afterEach(async () => {

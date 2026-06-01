@@ -1,17 +1,13 @@
 import { test, expect } from '../../Fixtures/Plan/plan.fixture';
 import { Logger } from '../../Helpers/logger';
 import { getEnvData } from '../../Helpers/Environment/env.data.utility';
-import loginData from '../../Test-data/Login/login.data.json';
 import planData from '../../Test-data/Plan/plan.data.json';
 
 const SPEC = 'Project — Overview / WBS / Activities';
 
 test.describe(SPEC, () => {
-  test.beforeEach(async ({ loginPage }) => {
+  test.beforeEach(async () => {
     Logger.testStart(SPEC);
-    await loginPage.navigateToLoginPage();
-    const { username, password } = getEnvData(loginData.validCredentials);
-    await loginPage.login(username, password);
   });
 
   test.afterEach(async () => {

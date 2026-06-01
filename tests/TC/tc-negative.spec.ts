@@ -6,7 +6,6 @@
 import { test, expect } from '../../Fixtures/Plan/project-tabs.fixture';
 import { Logger } from '../../Helpers/logger';
 import { getEnvData } from '../../Helpers/Environment/env.data.utility';
-import loginData from '../../Test-data/Login/login.data.json';
 import dbsData from '../../Test-data/Plan/dbs.data.json';
 import boqData from '../../Test-data/Plan/boq.data.json';
 import cuData from '../../Test-data/Plan/capacity-util.data.json';
@@ -15,20 +14,11 @@ const PROJECT_ID = getEnvData(dbsData.project).projectId;
 const NO_DPR_DATE = getEnvData(dbsData.dates).withoutDpr;
 const FUTURE_DATE = getEnvData(dbsData.dates).futureDate;
 
-async function loginBeforeTest(loginPage: any, page: any): Promise<void> {
-  await loginPage.navigateToLoginPage();
-  await loginPage.verifyLoginPageLoaded();
-  const { username, password } = getEnvData(loginData.validCredentials);
-  await loginPage.login(username, password);
-  await page.waitForLoadState('networkidle', { timeout: 15000 });
-}
-
 // ── Lock Gate: DPR requires locked activity ───────────────────────────────────
 
 test.describe('Negative — Lock Gate (BR-04)', () => {
-  test.beforeEach(async ({ loginPage, page }) => {
+  test.beforeEach(async () => {
     Logger.testStart('Lock Gate Negative Test');
-    await loginBeforeTest(loginPage, page);
   });
 
   test.afterEach(async () => {
@@ -83,9 +73,8 @@ test.describe('Negative — Lock Gate (BR-04)', () => {
 // ── Zero Work Done: no income impact ─────────────────────────────────────────
 
 test.describe('Negative — Zero Work Done / Zero Values (BR-05, BR-06, BR-07, BR-08)', () => {
-  test.beforeEach(async ({ loginPage, page }) => {
+  test.beforeEach(async () => {
     Logger.testStart('Zero Value Negative Test');
-    await loginBeforeTest(loginPage, page);
   });
 
   test.afterEach(async () => {
@@ -163,9 +152,8 @@ test.describe('Negative — Zero Work Done / Zero Values (BR-05, BR-06, BR-07, B
 // ── BOQ Negative ──────────────────────────────────────────────────────────────
 
 test.describe('Negative — BOQ Validation (BR-13)', () => {
-  test.beforeEach(async ({ loginPage, page }) => {
+  test.beforeEach(async () => {
     Logger.testStart('BOQ Negative Test');
-    await loginBeforeTest(loginPage, page);
   });
 
   test.afterEach(async () => {
@@ -216,9 +204,8 @@ test.describe('Negative — BOQ Validation (BR-13)', () => {
 // ── DBS Supervisor: No activity state ────────────────────────────────────────
 
 test.describe('Negative — DBS Supervisor Empty States', () => {
-  test.beforeEach(async ({ loginPage, page }) => {
+  test.beforeEach(async () => {
     Logger.testStart('DBS Supervisor Negative Test');
-    await loginBeforeTest(loginPage, page);
   });
 
   test.afterEach(async () => {
@@ -243,9 +230,8 @@ test.describe('Negative — DBS Supervisor Empty States', () => {
 // ── CU: No data → empty states ────────────────────────────────────────────────
 
 test.describe('Negative — Capacity Utilisation Empty States (BR-06, BR-07)', () => {
-  test.beforeEach(async ({ loginPage, page }) => {
+  test.beforeEach(async () => {
     Logger.testStart('CU Empty State Test');
-    await loginBeforeTest(loginPage, page);
   });
 
   test.afterEach(async () => {

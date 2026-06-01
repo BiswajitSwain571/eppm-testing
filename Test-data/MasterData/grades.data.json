@@ -1,0 +1,32 @@
+{
+  "local": {
+    "tableHeaders": ["Code", "Name", "Description", "Sort Order", "Status", "Actions"],
+    "newGrade": {
+      "codePrefix": "T",
+      "name": "Auto Grade",
+      "description": "Automation test grade",
+      "sortOrder": 99,
+      "updatedName": "Auto Grade Updated"
+    }
+  },
+  "staging": {
+    "tableHeaders": ["Code", "Name", "Description", "Sort Order", "Status", "Actions"],
+    "newGrade": {
+      "codePrefix": "T",
+      "name": "Auto Grade",
+      "description": "Automation test grade",
+      "sortOrder": 99,
+      "updatedName": "Auto Grade Updated"
+    }
+  },
+  "production": {
+    "tableHeaders": ["Code", "Name", "Description", "Sort Order", "Status", "Actions"],
+    "newGrade": {
+      "codePrefix": "T",
+      "name": "Auto Grade",
+      "description": "Automation test grade",
+      "sortOrder": 99,
+      "updatedName": "Auto Grade Updated"
+    }
+  }
+}

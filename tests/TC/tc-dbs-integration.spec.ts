@@ -10,7 +10,6 @@
 import { test, expect } from '../../Fixtures/Plan/project-tabs.fixture';
 import { Logger } from '../../Helpers/logger';
 import { getEnvData } from '../../Helpers/Environment/env.data.utility';
-import loginData from '../../Test-data/Login/login.data.json';
 import dbsData from '../../Test-data/Plan/dbs.data.json';
 import actData from '../../Test-data/Plan/activities.data.json';
 
@@ -18,20 +17,11 @@ const PROJECT_ID = getEnvData(dbsData.project).projectId;
 const DPR_DATE = getEnvData(dbsData.dates).withDpr;
 const NO_DPR_DATE = getEnvData(dbsData.dates).withoutDpr;
 
-async function loginBeforeTest(loginPage: any, page: any): Promise<void> {
-  await loginPage.navigateToLoginPage();
-  await loginPage.verifyLoginPageLoaded();
-  const { username, password } = getEnvData(loginData.validCredentials);
-  await loginPage.login(username, password);
-  await page.waitForLoadState('networkidle', { timeout: 15000 });
-}
-
 // ── BOQ → DPR → DBS Income Chain ─────────────────────────────────────────────
 
 test.describe('DBS Integration — BOQ → DPR → DBS Income Chain (BR-05, BR-10, BR-13)', () => {
-  test.beforeEach(async ({ loginPage, page }) => {
+  test.beforeEach(async () => {
     Logger.testStart('DBS Income Integration Test');
-    await loginBeforeTest(loginPage, page);
   });
 
   test.afterEach(async () => {
@@ -123,9 +113,8 @@ test.describe('DBS Integration — BOQ → DPR → DBS Income Chain (BR-05, BR-1
 // ── DPR Manpower → DBS ────────────────────────────────────────────────────────
 
 test.describe('DBS Integration — DPR Manpower → DBS (BR-06)', () => {
-  test.beforeEach(async ({ loginPage, page }) => {
+  test.beforeEach(async () => {
     Logger.testStart('DBS Manpower Integration Test');
-    await loginBeforeTest(loginPage, page);
   });
 
   test.afterEach(async () => {
@@ -198,9 +187,8 @@ test.describe('DBS Integration — DPR Manpower → DBS (BR-06)', () => {
 // ── DPR Equipment → DBS ───────────────────────────────────────────────────────
 
 test.describe('DBS Integration — DPR Equipment → DBS (BR-07)', () => {
-  test.beforeEach(async ({ loginPage, page }) => {
+  test.beforeEach(async () => {
     Logger.testStart('DBS Equipment Integration Test');
-    await loginBeforeTest(loginPage, page);
   });
 
   test.afterEach(async () => {
@@ -265,9 +253,8 @@ test.describe('DBS Integration — DPR Equipment → DBS (BR-07)', () => {
 // ── DPR Material → DBS ────────────────────────────────────────────────────────
 
 test.describe('DBS Integration — DPR Material → DBS (BR-08)', () => {
-  test.beforeEach(async ({ loginPage, page }) => {
+  test.beforeEach(async () => {
     Logger.testStart('DBS Material Integration Test');
-    await loginBeforeTest(loginPage, page);
   });
 
   test.afterEach(async () => {
@@ -294,9 +281,8 @@ test.describe('DBS Integration — DPR Material → DBS (BR-08)', () => {
 // ── DBS P&L Calculations ──────────────────────────────────────────────────────
 
 test.describe('DBS Integration — P&L Calculations (BR-09, BR-11)', () => {
-  test.beforeEach(async ({ loginPage, page }) => {
+  test.beforeEach(async () => {
     Logger.testStart('DBS P&L Calculation Test');
-    await loginBeforeTest(loginPage, page);
   });
 
   test.afterEach(async () => {
@@ -401,9 +387,8 @@ test.describe('DBS Integration — P&L Calculations (BR-09, BR-11)', () => {
 // ── DPR → Activity Detail Progress ───────────────────────────────────────────
 
 test.describe('DBS Integration — DPR → Activity Progress (BR-04, BR-05)', () => {
-  test.beforeEach(async ({ loginPage, page }) => {
+  test.beforeEach(async () => {
     Logger.testStart('DPR→Activity Progress Test');
-    await loginBeforeTest(loginPage, page);
   });
 
   test.afterEach(async () => {
@@ -442,9 +427,8 @@ test.describe('DBS Integration — DPR → Activity Progress (BR-04, BR-05)', ()
 // ── Supervisor Propagation DBS ────────────────────────────────────────────────
 
 test.describe('DBS Integration — Supervisor Propagation (BR-03)', () => {
-  test.beforeEach(async ({ loginPage, page }) => {
+  test.beforeEach(async () => {
     Logger.testStart('DBS Supervisor Propagation Test');
-    await loginBeforeTest(loginPage, page);
   });
 
   test.afterEach(async () => {

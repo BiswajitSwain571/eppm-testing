@@ -25,7 +25,7 @@ import { ChangeDetector }  from './lib/change-detector';
 import { ClaudeClient }    from './lib/claude-client';
 import { TestCaseManager } from './lib/test-case-manager';
 import { CsvExporter }     from './exporters/csv';
-import { navigationMap, allPageNames } from './lib/navigation-map';
+import { navigationMap } from './lib/navigation-map';
 
 dotenv.config({ path: path.resolve(process.cwd(), 'env/.env.local') });
 
@@ -90,7 +90,7 @@ async function runPageAnalysis(pageName: string, headless: boolean): Promise<voi
   }
 
   console.log(`\nAnalysing page: ${config.displayName} [${config.module}]`);
-  console.log(`URL: ${process.env.BASE_URL ?? 'https://demo.unitysphere.site:4001'}${config.url}`);
+  console.log(`URL: ${process.env.BASE_URL ?? 'https://demo.unitysphere.site:4003/v2'}${config.url}`);
 
   const browser = new BrowserManager(headless);
   try {

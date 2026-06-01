@@ -4,26 +4,6 @@
     "staging":    { "expectedHeading": "Manpower Categories", "expectedSubtitle": "Leave Parent Category blank to create a top-level Category", "tableHeaders": ["Code", "Name", "Parent", "Description", "Sort", "Active"] },
     "production": { "expectedHeading": "Manpower Categories", "expectedSubtitle": "Leave Parent Category blank to create a top-level Category", "tableHeaders": ["Code", "Name", "Parent", "Description", "Sort", "Active"] }
   },
-  "employmentTypes": {
-    "local":      { "expectedHeading": "Employment Types", "expectedSubtitle": "Defines the dropdown options on the Manpower resource form's Employment Type field", "tableHeaders": ["Code", "Name", "Description", "Sort", "Active"] },
-    "staging":    { "expectedHeading": "Employment Types", "expectedSubtitle": "Defines the dropdown options on the Manpower resource form's Employment Type field", "tableHeaders": ["Code", "Name", "Description", "Sort", "Active"] },
-    "production": { "expectedHeading": "Employment Types", "expectedSubtitle": "Defines the dropdown options on the Manpower resource form's Employment Type field", "tableHeaders": ["Code", "Name", "Description", "Sort", "Active"] }
-  },
-  "skills": {
-    "local":      { "expectedHeading": "Skills", "expectedSubtitle": "One source of skill options used by both the Primary Skills and Secondary Skills pickers", "tableHeaders": ["Code", "Name", "Description", "Sort", "Active"] },
-    "staging":    { "expectedHeading": "Skills", "expectedSubtitle": "One source of skill options used by both the Primary Skills and Secondary Skills pickers", "tableHeaders": ["Code", "Name", "Description", "Sort", "Active"] },
-    "production": { "expectedHeading": "Skills", "expectedSubtitle": "One source of skill options used by both the Primary Skills and Secondary Skills pickers", "tableHeaders": ["Code", "Name", "Description", "Sort", "Active"] }
-  },
-  "skillLevels": {
-    "local":      { "expectedHeading": "Skill Levels", "expectedSubtitle": "Defines the dropdown options on the Manpower resource form's Skill Level field", "tableHeaders": ["Code", "Name", "Description", "Sort", "Active"] },
-    "staging":    { "expectedHeading": "Skill Levels", "expectedSubtitle": "Defines the dropdown options on the Manpower resource form's Skill Level field", "tableHeaders": ["Code", "Name", "Description", "Sort", "Active"] },
-    "production": { "expectedHeading": "Skill Levels", "expectedSubtitle": "Defines the dropdown options on the Manpower resource form's Skill Level field", "tableHeaders": ["Code", "Name", "Description", "Sort", "Active"] }
-  },
-  "workActivities": {
-    "local":      { "expectedHeading": "Work Activities", "tableHeaders": ["Code", "Name", "Default Unit", "Discipline", "Sort", "Active", "Actions"] },
-    "staging":    { "expectedHeading": "Work Activities", "tableHeaders": ["Code", "Name", "Default Unit", "Discipline", "Sort", "Active", "Actions"] },
-    "production": { "expectedHeading": "Work Activities", "tableHeaders": ["Code", "Name", "Default Unit", "Discipline", "Sort", "Active", "Actions"] }
-  },
   "formulas": {
     "local": {
       "expectedHeading": "Formulas",
@@ -142,36 +122,42 @@
   },
   "subcontractor": {
     "local": {
-      "expectedHeading": "Subcontractor",
-      "tableHeaders": ["Code", "Name", "Contact Person", "Email", "Phone", "Status", "Actions"],
+      "expectedHeading": "Sub-Contractors",
+      "tableHeaders": ["Code", "Name", "Location", "Contact Name", "Contact Number", "Activities", "Active"],
       "testRecord": {
-        "code": "SUB-AUTO-001",
-        "name": "Automation Test Subcontractor",
-        "contactPerson": "Test Contact",
-        "email": "sub.auto@test.com",
-        "phone": "9999999999"
+        "code": "SC-AUTO",
+        "name": "Automation Test Sub-Contractor",
+        "location": "Test City, Test State",
+        "contactName": "Test Contact",
+        "contactNumber": "+91 99999 99999",
+        "remarks": "Created by automation test",
+        "updatedName": "Automation Test Sub-Contractor (Updated)"
       }
     },
     "staging": {
-      "expectedHeading": "Subcontractor",
-      "tableHeaders": ["Code", "Name", "Contact Person", "Email", "Phone", "Status", "Actions"],
+      "expectedHeading": "Sub-Contractors",
+      "tableHeaders": ["Code", "Name", "Location", "Contact Name", "Contact Number", "Activities", "Active"],
       "testRecord": {
-        "code": "SUB-AUTO-001",
-        "name": "Automation Test Subcontractor",
-        "contactPerson": "Test Contact",
-        "email": "sub.auto@test.com",
-        "phone": "9999999999"
+        "code": "SC-AUTO",
+        "name": "Automation Test Sub-Contractor",
+        "location": "Test City, Test State",
+        "contactName": "Test Contact",
+        "contactNumber": "+91 99999 99999",
+        "remarks": "Created by automation test",
+        "updatedName": "Automation Test Sub-Contractor (Updated)"
       }
     },
     "production": {
-      "expectedHeading": "Subcontractor",
-      "tableHeaders": ["Code", "Name", "Contact Person", "Email", "Phone", "Status", "Actions"],
+      "expectedHeading": "Sub-Contractors",
+      "tableHeaders": ["Code", "Name", "Location", "Contact Name", "Contact Number", "Activities", "Active"],
       "testRecord": {
-        "code": "SUB-AUTO-001",
-        "name": "Automation Test Subcontractor",
-        "contactPerson": "Test Contact",
-        "email": "sub.auto@test.com",
-        "phone": "9999999999"
+        "code": "SC-AUTO",
+        "name": "Automation Test Sub-Contractor",
+        "location": "Test City, Test State",
+        "contactName": "Test Contact",
+        "contactNumber": "+91 99999 99999",
+        "remarks": "Created by automation test",
+        "updatedName": "Automation Test Sub-Contractor (Updated)"
       }
     }
   }

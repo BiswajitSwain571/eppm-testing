@@ -24,7 +24,11 @@
     "agent:analyze": "tsx agents/analyze.ts",
     "agent:list": "tsx agents/analyze.ts --list",
     "excel:sync": "tsx scripts/excel-sync.ts",
-    "excel:status": "tsx scripts/update-status.ts"
+    "excel:status": "tsx scripts/update-status.ts",
+    "git:sync": "tsx scripts/git-agent.ts",
+    "git:pull": "tsx scripts/git-agent.ts --pull-only",
+    "git:commit": "tsx scripts/git-agent.ts --no-push",
+    "git:dry": "tsx scripts/git-agent.ts --dry-run"
   },
   "keywords": [
     "playwright",

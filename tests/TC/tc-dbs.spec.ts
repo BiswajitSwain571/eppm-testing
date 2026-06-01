@@ -5,7 +5,6 @@
 import { test, expect } from '../../Fixtures/Plan/project-dbs.fixture';
 import { Logger } from '../../Helpers/logger';
 import { getEnvData } from '../../Helpers/Environment/env.data.utility';
-import loginData from '../../Test-data/Login/login.data.json';
 import dbsData from '../../Test-data/Plan/dbs.data.json';
 
 const PROJECT_ID = getEnvData(dbsData.project).projectId;
@@ -13,20 +12,11 @@ const DPR_DATE = getEnvData(dbsData.dates).withDpr;
 const NO_DPR_DATE = getEnvData(dbsData.dates).withoutDpr;
 const FUTURE_DATE = getEnvData(dbsData.dates).futureDate;
 
-async function loginBeforeTest(loginPage: any, page: any): Promise<void> {
-  await loginPage.navigateToLoginPage();
-  await loginPage.verifyLoginPageLoaded();
-  const { username, password } = getEnvData(loginData.validCredentials);
-  await loginPage.login(username, password);
-  await page.waitForLoadState('networkidle', { timeout: 15000 });
-}
-
 // ── Unit: Navigation & Header ─────────────────────────────────────────────────
 
 test.describe('DBS — Navigation & Header Elements', () => {
-  test.beforeEach(async ({ loginPage, page }) => {
+  test.beforeEach(async () => {
     Logger.testStart('DBS Navigation Test');
-    await loginBeforeTest(loginPage, page);
   });
 
   test.afterEach(async () => {
@@ -118,9 +108,8 @@ test.describe('DBS — Navigation & Header Elements', () => {
 // ── Unit: Level Tabs ──────────────────────────────────────────────────────────
 
 test.describe('DBS — Level Tab Switching', () => {
-  test.beforeEach(async ({ loginPage, page }) => {
+  test.beforeEach(async () => {
     Logger.testStart('DBS Level Tab Test');
-    await loginBeforeTest(loginPage, page);
   });
 
   test.afterEach(async () => {
@@ -193,9 +182,8 @@ test.describe('DBS — Level Tab Switching', () => {
 // ── Unit: PM Tab — Summary Cards ──────────────────────────────────────────────
 
 test.describe('DBS — PM Tab: Summary Cards', () => {
-  test.beforeEach(async ({ loginPage, page }) => {
+  test.beforeEach(async () => {
     Logger.testStart('DBS PM Summary Cards Test');
-    await loginBeforeTest(loginPage, page);
   });
 
   test.afterEach(async () => {
@@ -296,9 +284,8 @@ test.describe('DBS — PM Tab: Summary Cards', () => {
 // ── Unit: PM Tab — Deployment Registers ───────────────────────────────────────
 
 test.describe('DBS — PM Tab: Deployment Registers', () => {
-  test.beforeEach(async ({ loginPage, page }) => {
+  test.beforeEach(async () => {
     Logger.testStart('DBS Deployment Registers Test');
-    await loginBeforeTest(loginPage, page);
   });
 
   test.afterEach(async () => {
@@ -376,9 +363,8 @@ test.describe('DBS — PM Tab: Deployment Registers', () => {
 // ── Unit: PM Tab — Toolbar Actions ────────────────────────────────────────────
 
 test.describe('DBS — PM Tab: Toolbar Actions', () => {
-  test.beforeEach(async ({ loginPage, page }) => {
+  test.beforeEach(async () => {
     Logger.testStart('DBS PM Toolbar Test');
-    await loginBeforeTest(loginPage, page);
   });
 
   test.afterEach(async () => {
@@ -467,9 +453,8 @@ test.describe('DBS — PM Tab: Toolbar Actions', () => {
 // ── Negative Tests ────────────────────────────────────────────────────────────
 
 test.describe('DBS — Negative Tests', () => {
-  test.beforeEach(async ({ loginPage, page }) => {
+  test.beforeEach(async () => {
     Logger.testStart('DBS Negative Test');
-    await loginBeforeTest(loginPage, page);
   });
 
   test.afterEach(async () => {

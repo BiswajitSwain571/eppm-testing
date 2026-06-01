@@ -1,0 +1,32 @@
+{
+  "local": {
+    "tableHeaders": ["Code", "Name", "Description", "Sort", "Active"],
+    "newSkill": {
+      "codePrefix": "ASK",
+      "name": "Auto Skill",
+      "description": "Automation test skill",
+      "sortOrder": 99,
+      "updatedName": "Auto Skill Updated"
+    }
+  },
+  "staging": {
+    "tableHeaders": ["Code", "Name", "Description", "Sort", "Active"],
+    "newSkill": {
+      "codePrefix": "ASK",
+      "name": "Auto Skill",
+      "description": "Automation test skill",
+      "sortOrder": 99,
+      "updatedName": "Auto Skill Updated"
+    }
+  },
+  "production": {
+    "tableHeaders": ["Code", "Name", "Description", "Sort", "Active"],
+    "newSkill": {
+      "codePrefix": "ASK",
+      "name": "Auto Skill",
+      "description": "Automation test skill",
+      "sortOrder": 99,
+      "updatedName": "Auto Skill Updated"
+    }
+  }
+}

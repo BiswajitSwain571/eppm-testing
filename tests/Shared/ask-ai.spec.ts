@@ -1,21 +1,13 @@
 import { mergeTests } from '@playwright/test';
-import { test as askAiTest, expect } from '../../Fixtures/Shared/ask-ai.fixture';
+import { test as askAiTest } from '../../Fixtures/Shared/ask-ai.fixture';
 import { test as usersTest } from '../../Fixtures/Admin/users.fixture';
 import { Logger } from '../../Helpers/logger';
-import { getEnvData } from '../../Helpers/Environment/env.data.utility';
-import loginData from '../../Test-data/Login/login.data.json';
-
 // Merge ask-ai fixture with a page fixture so both are available in tests
 const test = mergeTests(askAiTest, usersTest);
 
 test.describe('Shared — Ask AI Panel', () => {
-  test.beforeEach(async ({ loginPage, page }) => {
+  test.beforeEach(async () => {
     Logger.testStart('Ask AI Test');
-    await loginPage.navigateToLoginPage();
-    await loginPage.verifyLoginPageLoaded();
-    const { username, password } = getEnvData(loginData.validCredentials);
-    await loginPage.login(username, password);
-    await page.waitForLoadState('load', { timeout: 15000 });
   });
 
   test.afterEach(async () => {

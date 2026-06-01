@@ -4,7 +4,7 @@
     "expectedSubtitle": "Manage the EPS hierarchy and related projects",
     "constructionNodes": {
       "root":           { "code": "CONST-01", "name": "Construction Projects",   "description": "Top-level node for all construction projects" },
-      "building":       { "code": "BLDG-01",  "name": "Building Construction",   "description": "Building and civil construction projects" },
+      "building":       { "code": "BLDG-01",  "name": "Building Construction",   "updatedName": "Updated Building Construction", "description": "Building and civil construction projects" },
       "infrastructure": { "code": "INFRA-01", "name": "Infrastructure Projects", "description": "Road, bridge, and utility infrastructure" },
       "nodeToDelete":   { "code": "DEL-EPS",  "name": "Delete Test EPS Node",    "description": "Temporary EPS node created for deletion test" },
       "nodeToEdit":     { "code": "EDIT-EPS", "name": "Edit Test EPS Node",      "updatedName": "Updated EPS Node" }
@@ -15,7 +15,7 @@
     "expectedSubtitle": "Manage the EPS hierarchy and related projects",
     "constructionNodes": {
       "root":           { "code": "CONST-01", "name": "Construction Projects",   "description": "Top-level node for all construction projects" },
-      "building":       { "code": "BLDG-01",  "name": "Building Construction",   "description": "Building and civil construction projects" },
+      "building":       { "code": "BLDG-01",  "name": "Building Construction",   "updatedName": "Updated Building Construction", "description": "Building and civil construction projects" },
       "infrastructure": { "code": "INFRA-01", "name": "Infrastructure Projects", "description": "Road, bridge, and utility infrastructure" },
       "nodeToDelete":   { "code": "DEL-EPS",  "name": "Delete Test EPS Node",    "description": "Temporary EPS node created for deletion test" },
       "nodeToEdit":     { "code": "EDIT-EPS", "name": "Edit Test EPS Node",      "updatedName": "Updated EPS Node" }
@@ -26,7 +26,7 @@
     "expectedSubtitle": "Manage the EPS hierarchy and related projects",
     "constructionNodes": {
       "root":           { "code": "CONST-01", "name": "Construction Projects",   "description": "Top-level node for all construction projects" },
-      "building":       { "code": "BLDG-01",  "name": "Building Construction",   "description": "Building and civil construction projects" },
+      "building":       { "code": "BLDG-01",  "name": "Building Construction",   "updatedName": "Updated Building Construction", "description": "Building and civil construction projects" },
       "infrastructure": { "code": "INFRA-01", "name": "Infrastructure Projects", "description": "Road, bridge, and utility infrastructure" },
       "nodeToDelete":   { "code": "DEL-EPS",  "name": "Delete Test EPS Node",    "description": "Temporary EPS node created for deletion test" },
       "nodeToEdit":     { "code": "EDIT-EPS", "name": "Edit Test EPS Node",      "updatedName": "Updated EPS Node" }

@@ -6,7 +6,7 @@ export class ProjectCategoriesPage extends BasePage {
   readonly pageHeading: Locator;
   readonly pageSubtitle: Locator;
 
-  // ── Breadcrumb ────────────────────────────────────────────────────────────
+  // ── Breadcrumbs ───────────────────────────────────────────────────────────
   readonly breadcrumbHome: Locator;
   readonly breadcrumbAdmin: Locator;
 
@@ -16,10 +16,9 @@ export class ProjectCategoriesPage extends BasePage {
   // ── Cards grid ────────────────────────────────────────────────────────────
   readonly categoryCardsGrid: Locator;
 
-  // ── New / Edit category form (inline side panel) ──────────────────────────
+  // ── Add / Edit form (inline panel, not a dialog) ──────────────────────────
   readonly createFormHeading: Locator;
   readonly editFormHeading: Locator;
-  readonly formCloseButton: Locator;
   readonly codeInput: Locator;
   readonly nameInput: Locator;
   readonly sortOrderInput: Locator;
@@ -32,45 +31,40 @@ export class ProjectCategoriesPage extends BasePage {
   constructor(page: Page) {
     super(page);
 
-    this.pageHeading  = page.locator('h1');
-    this.pageSubtitle = page.locator('h1 + p, h1 ~ p').first();
+    this.pageHeading  = page.getByRole('heading', { level: 1, name: 'Project Categories' });
+    this.pageSubtitle = page.locator('p', { hasText: 'Manage configurable project category master data' });
 
-    this.breadcrumbHome  = page.locator('nav[aria-label="Breadcrumbs"] a[href="/"]');
-    this.breadcrumbAdmin = page.locator('nav[aria-label="Breadcrumbs"] a[href="/admin"]');
+    this.breadcrumbHome  = page.getByRole('navigation', { name: 'Breadcrumbs' }).getByRole('link', { name: 'Home' });
+    this.breadcrumbAdmin = page.getByRole('navigation', { name: 'Breadcrumbs' }).getByRole('link', { name: 'Admin' });
 
-    this.newCategoryButton = page.locator('button', { hasText: 'New Category' });
+    this.newCategoryButton = page.getByRole('button', { name: 'New Category' });
 
-    // The cards grid is always the last direct-child div of the page wrapper
-    this.categoryCardsGrid = page.locator('main > div > div').last();
+    // Cards grid uses class space-y-2; only present after data loads (replaces loading indicator)
+    this.categoryCardsGrid = page.locator('main .space-y-2');
 
-    this.createFormHeading    = page.locator('h3', { hasText: 'New Category' });
-    this.editFormHeading      = page.locator('h3', { hasText: 'Edit Category' });
-    this.formCloseButton      = page.locator('h3').filter({ hasText: /(New|Edit) Category/ }).locator('xpath=following-sibling::button');
-    this.codeInput            = page.getByPlaceholder('e.g., HIGHWAY', { exact: true });
-    this.nameInput            = page.getByPlaceholder('e.g., Highway', { exact: true });
-    this.sortOrderInput       = page.locator('input[type="number"]');
-    this.descriptionInput     = page.getByPlaceholder('Optional description');
+    this.createFormHeading    = page.getByRole('heading', { level: 3, name: 'New Category' });
+    this.editFormHeading      = page.getByRole('heading', { level: 3, name: 'Edit Category' });
+    this.codeInput            = page.getByRole('textbox', { name: 'e.g., HIGHWAY', exact: true });
+    this.nameInput            = page.getByRole('textbox', { name: 'e.g., Highway', exact: true });
+    this.sortOrderInput       = page.getByRole('spinbutton');
+    this.descriptionInput     = page.getByRole('textbox', { name: 'Optional description' });
     this.activeCheckbox       = page.getByRole('checkbox', { name: 'Active' });
-    this.createCategoryButton = page.locator('button', { hasText: 'Create Category' });
-    this.updateCategoryButton = page.locator('button', { hasText: 'Update Category' });
-    this.cancelButton         = page.locator('button', { hasText: 'Cancel' });
+    this.createCategoryButton = page.getByRole('button', { name: 'Create Category' });
+    this.updateCategoryButton = page.getByRole('button', { name: 'Update Category' });
+    this.cancelButton         = page.getByRole('button', { name: 'Cancel' });
   }
 
   // ── Navigation ────────────────────────────────────────────────────────────
   async navigateToProjectCategories(): Promise<void> {
     await this.goto('/admin/project-categories');
     await this.page.waitForLoadState('load', { timeout: 30000 });
+    // div.space-y-2 only appears after the API returns data (replaces the loading indicator)
+    await this.categoryCardsGrid.waitFor({ state: 'visible', timeout: 15000 });
   }
 
-  // ── Header verifications ──────────────────────────────────────────────────
+  // ── Page verifications ────────────────────────────────────────────────────
   async verifyPageHeading(): Promise<void> {
     await this.verifyElementVisible(this.pageHeading);
-    await this.verifyText(this.pageHeading, 'Project Categories');
-  }
-
-  async verifyPageSubtitle(): Promise<void> {
-    await this.verifyElementVisible(this.pageSubtitle);
-    await this.verifyText(this.pageSubtitle, 'Manage configurable project category master data');
   }
 
   async verifyBreadcrumbVisible(): Promise<void> {
@@ -78,73 +72,44 @@ export class ProjectCategoriesPage extends BasePage {
     await this.verifyElementVisible(this.breadcrumbAdmin);
   }
 
-  // ── Toolbar verifications ─────────────────────────────────────────────────
-  async verifyNewCategoryButtonVisible(): Promise<void> {
-    await this.verifyElementVisible(this.newCategoryButton);
-  }
-
-  // ── Composite verification ────────────────────────────────────────────────
   async verifyAllPageElements(): Promise<void> {
     await this.verifyPageHeading();
-    await this.verifyPageSubtitle();
-    await this.verifyNewCategoryButtonVisible();
+    await this.verifyElementVisible(this.pageSubtitle);
+    await this.verifyElementVisible(this.newCategoryButton);
     await this.verifyBreadcrumbVisible();
   }
 
   // ── Cards grid helpers ────────────────────────────────────────────────────
-  getCategoryCard(identifier: string): Locator {
-    return this.categoryCardsGrid.locator('xpath=./div').filter({ hasText: identifier }).first();
-  }
-
-  getCategoryEditButton(identifier: string): Locator {
-    return this.getCategoryCard(identifier).locator('button').first();
-  }
-
-  getCategoryDeleteButton(identifier: string): Locator {
-    return this.getCategoryCard(identifier).locator('button').nth(1);
-  }
-
-  async verifyCategoryCardVisible(identifier: string): Promise<void> {
-    await this.verifyElementVisible(this.getCategoryCard(identifier));
-  }
-
-  async verifyCategoryCardNotVisible(identifier: string): Promise<void> {
-    await expect(this.getCategoryCard(identifier)).not.toBeVisible({ timeout: 15000 });
-  }
-
-  async verifyCategoryCardsVisible(): Promise<void> {
-    const count = await this.categoryCardsGrid.locator('> div').count();
-    expect(count).toBeGreaterThan(0);
+  getCategoryCard(code: string): Locator {
+    return this.categoryCardsGrid.locator('> div').filter({ hasText: code });
   }
 
   async getCategoryCount(): Promise<number> {
-    return this.categoryCardsGrid.locator('> div').count();
+    return await this.categoryCardsGrid.locator('> div').count();
   }
 
-  // ── Toolbar actions ───────────────────────────────────────────────────────
+  async verifyCategoryCardVisible(code: string): Promise<void> {
+    await expect(this.getCategoryCard(code)).toBeVisible({ timeout: 10000 });
+  }
+
+  async verifyCategoryCardNotVisible(code: string): Promise<void> {
+    await expect(this.getCategoryCard(code)).not.toBeVisible({ timeout: 10000 });
+  }
+
+  // ── Add form ──────────────────────────────────────────────────────────────
   async clickNewCategory(): Promise<void> {
     await this.click(this.newCategoryButton);
-    await this.page.waitForTimeout(300);
+    await this.createFormHeading.waitFor({ state: 'visible', timeout: 10000 });
   }
 
-  // ── Form verifications ────────────────────────────────────────────────────
-  async verifyFormOpen(): Promise<void> {
+  async verifyAddFormVisible(): Promise<void> {
     await this.verifyElementVisible(this.createFormHeading);
     await this.verifyElementVisible(this.codeInput);
+    await this.verifyElementVisible(this.createCategoryButton);
+    await this.verifyElementVisible(this.cancelButton);
   }
 
-  async verifyEditFormOpen(): Promise<void> {
-    await this.verifyElementVisible(this.editFormHeading);
-    await this.verifyElementVisible(this.nameInput);
-  }
-
-  async verifyFormClosed(): Promise<void> {
-    await expect(this.createFormHeading).not.toBeVisible();
-    await expect(this.editFormHeading).not.toBeVisible();
-  }
-
-  // ── Form actions ──────────────────────────────────────────────────────────
-  async fillCategoryForm(data: {
+  async fillAddForm(data: {
     code: string;
     name: string;
     description?: string;
@@ -153,9 +118,7 @@ export class ProjectCategoriesPage extends BasePage {
   }): Promise<void> {
     await this.fill(this.codeInput, data.code);
     await this.fill(this.nameInput, data.name);
-    if (data.description) {
-      await this.fill(this.descriptionInput, data.description);
-    }
+    if (data.description) await this.fill(this.descriptionInput, data.description);
     if (data.sortOrder !== undefined) {
       await this.sortOrderInput.clear();
       await this.fill(this.sortOrderInput, String(data.sortOrder));
@@ -165,55 +128,39 @@ export class ProjectCategoriesPage extends BasePage {
     }
   }
 
-  async submitCategoryForm(): Promise<void> {
+  async submitAddForm(): Promise<void> {
     await this.click(this.createCategoryButton);
-    await this.page.waitForTimeout(1000);
+    await expect(this.createFormHeading).not.toBeVisible({ timeout: 10000 });
   }
 
-  async cancelCategoryForm(): Promise<void> {
+  async cancelForm(): Promise<void> {
     await this.click(this.cancelButton);
-    await this.page.waitForTimeout(300);
+    await expect(this.createFormHeading).not.toBeVisible({ timeout: 5000 });
+    await expect(this.editFormHeading).not.toBeVisible({ timeout: 5000 });
   }
 
-  async createCategory(data: {
-    code: string;
-    name: string;
-    description?: string;
-    sortOrder?: number;
-  }): Promise<void> {
-    await this.clickNewCategory();
-    await this.verifyFormOpen();
-    await this.fillCategoryForm(data);
-    await this.submitCategoryForm();
+  // ── Edit form ─────────────────────────────────────────────────────────────
+  async clickEditByCode(code: string): Promise<void> {
+    await this.getCategoryCard(code).getByRole('button').first().dispatchEvent('click');
+    await this.editFormHeading.waitFor({ state: 'visible', timeout: 10000 });
   }
 
-  async editCategory(identifier: string, newData: {
-    name?: string;
-    description?: string;
-    sortOrder?: number;
-  }): Promise<void> {
-    await this.click(this.getCategoryEditButton(identifier));
-    await this.page.waitForTimeout(300);
-    await this.verifyEditFormOpen();
-    if (newData.name !== undefined) {
-      await this.nameInput.clear();
-      await this.fill(this.nameInput, newData.name);
-    }
-    if (newData.description !== undefined) {
-      await this.descriptionInput.clear();
-      await this.fill(this.descriptionInput, newData.description);
-    }
-    if (newData.sortOrder !== undefined) {
-      await this.sortOrderInput.clear();
-      await this.fill(this.sortOrderInput, String(newData.sortOrder));
-    }
+  async verifyEditFormVisible(): Promise<void> {
+    await this.verifyElementVisible(this.editFormHeading);
+    await this.verifyElementVisible(this.nameInput);
+    await this.verifyElementVisible(this.updateCategoryButton);
+    await this.verifyElementVisible(this.cancelButton);
+  }
+
+  async submitEditForm(): Promise<void> {
     await this.click(this.updateCategoryButton);
-    await this.page.waitForTimeout(1000);
+    await expect(this.editFormHeading).not.toBeVisible({ timeout: 10000 });
   }
 
-  async deleteCategory(identifier: string): Promise<void> {
+  // ── Delete ────────────────────────────────────────────────────────────────
+  async deleteCategory(code: string): Promise<void> {
     this.page.once('dialog', dialog => dialog.accept());
-    await this.click(this.getCategoryDeleteButton(identifier));
-    await this.page.waitForTimeout(2000);
+    await this.getCategoryCard(code).getByRole('button').nth(1).dispatchEvent('click');
+    await this.page.waitForTimeout(800);
   }
 }

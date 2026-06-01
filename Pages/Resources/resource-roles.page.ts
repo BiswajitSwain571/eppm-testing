@@ -1,274 +1,256 @@
-import { Page, Locator } from '@playwright/test';
+import { Page, Locator, expect } from '@playwright/test';
 import { BasePage } from '../base.page';
 
 export class ResourceRolesPage extends BasePage {
-  // ── Page header ──────────────────────────────────────────────────────────
+  // ── Page header ────────────────────────────────────────────────────────────
   readonly pageHeading: Locator;
   readonly pageSubtitle: Locator;
+  readonly tipBanner: Locator;
 
-  // ── Actions ───────────────────────────────────────────────────────────────
+  // ── Toolbar ────────────────────────────────────────────────────────────────
   readonly addRoleButton: Locator;
 
-  // ── Filter tabs ───────────────────────────────────────────────────────────
-  readonly allFilterButton: Locator;
-  readonly manpowerFilterButton: Locator;
-  readonly equipmentFilterButton: Locator;
-  readonly materialFilterButton: Locator;
+  // ── Filter tabs ────────────────────────────────────────────────────────────
+  readonly filterAll: Locator;
+  readonly filterManpower: Locator;
+  readonly filterEquipment: Locator;
+  readonly filterMaterial: Locator;
 
-  // ── Search ────────────────────────────────────────────────────────────────
+  // ── Search ─────────────────────────────────────────────────────────────────
   readonly searchInput: Locator;
 
-  // ── Table ─────────────────────────────────────────────────────────────────
+  // ── Table ──────────────────────────────────────────────────────────────────
   readonly table: Locator;
   readonly tableHeaders: Locator;
   readonly tableRows: Locator;
+  readonly rowCountLabel: Locator;
 
-  // ── Breadcrumb ────────────────────────────────────────────────────────────
-  readonly breadcrumbHome: Locator;
+  // ── Add dialog (aria-label: "New role") ───────────────────────────────────
+  readonly addDialog: Locator;
+  readonly addCodeInput: Locator;
+  readonly addNameInput: Locator;
+  readonly addDescriptionInput: Locator;
+  readonly addResourceTypeSelect: Locator;
+  readonly addSortOrderInput: Locator;
+  readonly addActiveCheckbox: Locator;
+  readonly createButton: Locator;
+  readonly addCancelButton: Locator;
 
-  // ── Add Role form (modal / panel) ─────────────────────────────────────────
-  readonly roleCodeInput: Locator;
-  readonly roleNameInput: Locator;
-  readonly roleTypeSelect: Locator;
-  readonly saveRoleButton: Locator;
-  readonly cancelRoleButton: Locator;
-
-  // ── Edit Role dialog ──────────────────────────────────────────────────────
+  // ── Edit dialog (aria-label: "Edit role", opens as side panel) ────────────
   readonly editDialog: Locator;
-  readonly editCodeInput: Locator;
   readonly editNameInput: Locator;
   readonly editDescriptionInput: Locator;
   readonly editSortOrderInput: Locator;
   readonly editActiveCheckbox: Locator;
-  readonly addRateButton: Locator;
   readonly saveChangesButton: Locator;
   readonly editCancelButton: Locator;
-  readonly closeEditDialogButton: Locator;
+
+  // ── Breadcrumbs ────────────────────────────────────────────────────────────
+  readonly breadcrumbHome: Locator;
+  readonly breadcrumbAdmin: Locator;
 
   constructor(page: Page) {
     super(page);
 
-    this.pageHeading = page.locator('h1');
-    this.pageSubtitle = page.locator('h1 + p, h1 ~ p').first();
+    this.pageHeading  = page.getByRole('heading', { level: 1, name: 'Resource Roles' });
+    this.pageSubtitle = page.locator('p', { hasText: 'Pure metadata — rates live on the individual Resource' });
+    this.tipBanner    = page.locator('*', { hasText: 'Tip · Resource Roles' }).first();
 
-    this.addRoleButton = page.locator('button', { hasText: 'Add Role' });
+    this.addRoleButton = page.getByRole('button', { name: 'Add Role' });
 
-    this.allFilterButton = page.locator('button', { hasText: 'All' });
-    this.manpowerFilterButton = page.locator('button', { hasText: 'Manpower' });
-    this.equipmentFilterButton = page.locator('button', { hasText: 'Equipment' });
-    this.materialFilterButton = page.locator('button', { hasText: 'Material' });
+    this.filterAll       = page.getByRole('button', { name: 'All' });
+    this.filterManpower  = page.getByRole('button', { name: 'Manpower' });
+    this.filterEquipment = page.getByRole('button', { name: 'Equipment' });
+    this.filterMaterial  = page.getByRole('button', { name: 'Material' });
 
-    this.searchInput = page.locator('input[placeholder="Search by code or name…"]');
+    this.searchInput = page.getByRole('textbox', { name: 'Search by code or name…' });
 
-    this.table = page.locator('table');
+    this.table        = page.getByRole('table');
     this.tableHeaders = page.locator('table thead th');
-    this.tableRows = page.locator('table tbody tr');
+    this.tableRows    = page.locator('table tbody tr');
+    this.rowCountLabel = page.locator('*', { hasText: /^\d+ rows?$/ }).last();
 
-    this.breadcrumbHome = page.locator('nav[aria-label="Breadcrumbs"] a[href="/"]');
-
-    // Add Role dialog
     const addDlg = page.getByRole('dialog', { name: 'New role' });
-    this.roleCodeInput = addDlg.getByRole('textbox', { name: 'Code *' });
-    this.roleNameInput = addDlg.getByRole('textbox', { name: 'Name *' });
-    this.roleTypeSelect = addDlg.getByLabel('Resource Type *');
-    this.saveRoleButton = addDlg.getByRole('button', { name: 'Create' });
-    this.cancelRoleButton = addDlg.getByRole('button', { name: 'Cancel' });
+    this.addDialog            = addDlg;
+    this.addCodeInput         = addDlg.getByRole('textbox', { name: 'Code *' });
+    this.addNameInput         = addDlg.getByRole('textbox', { name: 'Name *' });
+    this.addDescriptionInput  = addDlg.getByRole('textbox', { name: 'Description' });
+    this.addResourceTypeSelect = addDlg.getByRole('combobox', { name: 'Resource Type *' });
+    this.addSortOrderInput    = addDlg.getByRole('textbox', { name: 'Sort Order' });
+    this.addActiveCheckbox    = addDlg.getByRole('checkbox', { name: 'Active' });
+    this.createButton         = addDlg.getByRole('button', { name: 'Create' });
+    this.addCancelButton      = addDlg.getByRole('button', { name: 'Cancel' });
 
-    // Edit Role dialog
     const editDlg = page.getByRole('dialog', { name: 'Edit role' });
-    this.editDialog = editDlg;
-    this.editCodeInput = editDlg.getByRole('textbox', { name: 'Code *' });
-    this.editNameInput = editDlg.getByRole('textbox', { name: 'Name *' });
+    this.editDialog           = editDlg;
+    this.editNameInput        = editDlg.getByRole('textbox', { name: 'Name *' });
     this.editDescriptionInput = editDlg.getByRole('textbox', { name: 'Description' });
-    this.editSortOrderInput = editDlg.getByRole('textbox', { name: 'Sort Order' });
-    this.editActiveCheckbox = editDlg.getByRole('checkbox', { name: 'Active' });
-    this.addRateButton = editDlg.getByRole('button', { name: 'Add Rate' });
-    this.saveChangesButton = editDlg.getByRole('button', { name: 'Save changes' });
-    this.editCancelButton = editDlg.getByRole('button', { name: 'Cancel' });
-    this.closeEditDialogButton = editDlg.getByRole('button', { name: 'Close' });
+    this.editSortOrderInput   = editDlg.getByRole('textbox', { name: 'Sort Order' });
+    this.editActiveCheckbox   = editDlg.getByRole('checkbox', { name: 'Active' });
+    this.saveChangesButton    = editDlg.getByRole('button', { name: 'Save changes' });
+    this.editCancelButton     = editDlg.getByRole('button', { name: 'Cancel' });
+
+    this.breadcrumbHome  = page.getByRole('navigation', { name: 'Breadcrumbs' }).getByRole('link', { name: 'Home' });
+    this.breadcrumbAdmin = page.getByRole('navigation', { name: 'Breadcrumbs' }).getByRole('link', { name: 'Admin' });
   }
 
+  // ── Navigation ─────────────────────────────────────────────────────────────
   async navigateToResourceRoles(): Promise<void> {
     await this.goto('/admin/resource-roles');
     await this.page.waitForLoadState('load', { timeout: 30000 });
+    await this.tableRows.first().waitFor({ state: 'visible', timeout: 15000 });
   }
 
+  // ── Page verifications ─────────────────────────────────────────────────────
   async verifyPageHeading(): Promise<void> {
     await this.verifyElementVisible(this.pageHeading);
-    await this.verifyText(this.pageHeading, 'Resource Roles');
   }
 
-  async verifyPageSubtitle(): Promise<void> {
-    await this.verifyElementVisible(this.pageSubtitle);
-    await this.verifyText(this.pageSubtitle, 'Pure metadata — rates live on the individual Resource');
-  }
-
-  async verifyAddRoleButtonVisible(): Promise<void> {
-    await this.verifyElementVisible(this.addRoleButton);
-  }
-
-  async verifyFilterButtonsVisible(): Promise<void> {
-    await this.verifyElementVisible(this.allFilterButton);
-    await this.verifyElementVisible(this.manpowerFilterButton);
-    await this.verifyElementVisible(this.equipmentFilterButton);
-    await this.verifyElementVisible(this.materialFilterButton);
-  }
-
-  async verifySearchInputVisible(): Promise<void> {
-    await this.verifyElementVisible(this.searchInput);
-  }
-
-  async verifyTableVisible(): Promise<void> {
-    await this.verifyElementVisible(this.table);
-  }
-
-  async verifyTableHeaders(): Promise<void> {
-    const expected = ['Code', 'Name', 'Active'];
-    for (const header of expected) {
-      await this.verifyElementVisible(this.tableHeaders.filter({ hasText: header }));
+  async verifyTableHeaders(expectedHeaders: string[]): Promise<void> {
+    for (const header of expectedHeaders) {
+      await this.verifyElementVisible(
+        this.page.getByRole('columnheader', { name: header, exact: true })
+      );
     }
+  }
+
+  async verifyBreadcrumbVisible(): Promise<void> {
+    await this.verifyElementVisible(this.breadcrumbHome);
+    await this.verifyElementVisible(this.breadcrumbAdmin);
   }
 
   async verifyAllPageElements(): Promise<void> {
     await this.verifyPageHeading();
-    await this.verifyPageSubtitle();
-    await this.verifyAddRoleButtonVisible();
-    await this.verifyFilterButtonsVisible();
-    await this.verifySearchInputVisible();
-    await this.verifyTableVisible();
-    await this.verifyTableHeaders();
+    await this.verifyElementVisible(this.pageSubtitle);
+    await this.verifyElementVisible(this.addRoleButton);
+    await this.verifyElementVisible(this.filterAll);
+    await this.verifyElementVisible(this.filterManpower);
+    await this.verifyElementVisible(this.filterEquipment);
+    await this.verifyElementVisible(this.filterMaterial);
+    await this.verifyElementVisible(this.searchInput);
+    await this.verifyElementVisible(this.table);
+    await this.verifyBreadcrumbVisible();
   }
 
+  // ── Table helpers ──────────────────────────────────────────────────────────
   async getRowCount(): Promise<number> {
     return await this.tableRows.count();
   }
 
-  async clickFilterButton(filter: 'All' | 'Manpower' | 'Equipment' | 'Material'): Promise<void> {
-    const buttonMap = {
-      All: this.allFilterButton,
-      Manpower: this.manpowerFilterButton,
-      Equipment: this.equipmentFilterButton,
-      Material: this.materialFilterButton,
-    };
-    await this.click(buttonMap[filter]);
-    await this.page.waitForTimeout(500);
-  }
-
-  async searchRole(term: string): Promise<void> {
-    await this.fill(this.searchInput, term);
-    await this.page.waitForTimeout(500);
-  }
-
-  async getRowByCode(code: string): Promise<Locator> {
+  getRowByCode(code: string): Locator {
     return this.tableRows.filter({ hasText: code });
   }
 
-  async verifyRoleInTable(code: string): Promise<void> {
-    await this.verifyElementVisible(this.tableRows.filter({ hasText: code }));
+  async verifyRowExists(code: string): Promise<void> {
+    await this.verifyElementVisible(this.getRowByCode(code));
   }
 
-  async addRole(data: {
+  async verifyRowNotExists(code: string): Promise<void> {
+    await expect(this.getRowByCode(code)).not.toBeVisible({ timeout: 10000 });
+  }
+
+  // ── Filter & Search ────────────────────────────────────────────────────────
+  async clickFilter(filter: 'All' | 'Manpower' | 'Equipment' | 'Material'): Promise<void> {
+    const map = {
+      All: this.filterAll,
+      Manpower: this.filterManpower,
+      Equipment: this.filterEquipment,
+      Material: this.filterMaterial,
+    };
+    await this.click(map[filter]);
+    await this.page.waitForTimeout(500);
+  }
+
+  async searchRole(query: string): Promise<void> {
+    await this.fill(this.searchInput, query);
+    await this.page.waitForTimeout(500);
+  }
+
+  async clearSearch(): Promise<void> {
+    await this.searchInput.clear();
+    await this.page.waitForTimeout(500);
+  }
+
+  // ── Add dialog ─────────────────────────────────────────────────────────────
+  async clickAddRole(): Promise<void> {
+    await this.click(this.addRoleButton);
+    await this.addDialog.waitFor({ state: 'visible', timeout: 10000 });
+  }
+
+  async verifyAddDialogVisible(): Promise<void> {
+    await this.verifyElementVisible(this.addCodeInput);
+    await this.verifyElementVisible(this.addNameInput);
+    await this.verifyElementVisible(this.createButton);
+    await this.verifyElementVisible(this.addCancelButton);
+  }
+
+  async fillAddForm(data: {
     code: string;
     name: string;
-    type?: 'LABOR' | 'EQUIPMENT' | 'MATERIAL';
+    description?: string;
+    resourceType?: 'MANPOWER' | 'EQUIPMENT' | 'MATERIAL';
+    sortOrder?: number;
+    active?: boolean;
   }): Promise<void> {
-    await this.click(this.addRoleButton);
-    await this.page.waitForTimeout(500);
-    await this.fill(this.roleCodeInput, data.code);
-    await this.fill(this.roleNameInput, data.name);
-    if (data.type) {
+    await this.fill(this.addCodeInput, data.code);
+    await this.fill(this.addNameInput, data.name);
+    if (data.description) await this.fill(this.addDescriptionInput, data.description);
+    if (data.resourceType) {
       const labelMap: Record<string, string> = {
-        LABOR: 'Labor (LABOR)',
         MANPOWER: 'Manpower (MANPOWER)',
         EQUIPMENT: 'Equipment (EQUIPMENT)',
         MATERIAL: 'Material (MATERIAL)',
       };
-      await this.roleTypeSelect.selectOption({ label: labelMap[data.type] });
-    }
-    await this.click(this.saveRoleButton);
-    await this.page.waitForTimeout(1000);
-  }
-
-  async cancelAddRoleForm(): Promise<void> {
-    await this.click(this.addRoleButton);
-    await this.page.waitForTimeout(500);
-    await this.click(this.cancelRoleButton);
-    await this.page.waitForTimeout(500);
-  }
-
-  async clickConfigureRates(code: string): Promise<void> {
-    await this.fill(this.searchInput, code);
-    await this.page.waitForTimeout(300);
-    const row = this.tableRows.filter({ hasText: code });
-    await this.click(row.getByRole('link', { name: 'Configure rates' }));
-    await this.page.waitForLoadState('load', { timeout: 15000 });
-  }
-
-  async clickEditButtonForRow(code: string): Promise<void> {
-    await this.fill(this.searchInput, code);
-    await this.page.waitForTimeout(300);
-    const row = this.tableRows.filter({ hasText: code });
-    await this.click(row.getByRole('button', { name: 'Edit' }));
-  }
-
-  async clickDeleteButtonForRow(code: string): Promise<void> {
-    await this.fill(this.searchInput, code);
-    await this.page.waitForTimeout(300);
-    const row = this.tableRows.filter({ hasText: code });
-    await this.click(row.getByRole('button', { name: 'Delete' }));
-  }
-
-  async editRole(
-    code: string,
-    data: { name?: string; description?: string; sortOrder?: number },
-  ): Promise<void> {
-    await this.clickEditButtonForRow(code);
-    await this.page.waitForTimeout(500);
-    if (data.name !== undefined) {
-      await this.editNameInput.clear();
-      await this.fill(this.editNameInput, data.name);
-    }
-    if (data.description !== undefined) {
-      await this.editDescriptionInput.clear();
-      await this.fill(this.editDescriptionInput, data.description);
+      await this.addResourceTypeSelect.selectOption({ label: labelMap[data.resourceType] });
     }
     if (data.sortOrder !== undefined) {
-      await this.editSortOrderInput.clear();
-      await this.fill(this.editSortOrderInput, String(data.sortOrder));
+      await this.addSortOrderInput.clear();
+      await this.fill(this.addSortOrderInput, String(data.sortOrder));
     }
-    await this.click(this.saveChangesButton);
-    await this.page.waitForTimeout(1000);
+    if (data.active === false && await this.addActiveCheckbox.isChecked()) {
+      await this.addActiveCheckbox.uncheck();
+    }
   }
 
-  async addRateToRole(
-    code: string,
-    rateData: { category: string; grade?: string; unit?: string; rate?: number },
-  ): Promise<void> {
-    await this.clickEditButtonForRow(code);
-    await this.page.waitForTimeout(500);
-    await this.click(this.addRateButton);
-    await this.page.waitForTimeout(300);
-    const lastRow = this.editDialog.locator('table tbody tr').last();
-    await lastRow.getByRole('combobox').nth(0).selectOption(rateData.category);
-    if (rateData.grade) {
-      await lastRow.getByRole('combobox').nth(1).selectOption(rateData.grade);
-    }
-    if (rateData.unit) {
-      await lastRow.getByRole('combobox').nth(2).selectOption(rateData.unit);
-    }
-    if (rateData.rate !== undefined) {
-      await lastRow.getByRole('spinbutton').fill(String(rateData.rate));
-    }
-    await this.click(this.saveChangesButton);
-    await this.page.waitForTimeout(1000);
+  async submitAddForm(): Promise<void> {
+    await this.click(this.createButton);
+    await this.addDialog.waitFor({ state: 'hidden', timeout: 10000 });
   }
 
-  async deleteRole(code: string, accept = false): Promise<void> {
-    this.page.once('dialog', async (dialog) => {
-      if (accept) await dialog.accept();
-      else await dialog.dismiss();
-    });
-    await this.clickDeleteButtonForRow(code);
-    await this.page.waitForTimeout(500);
+  async cancelAddDialog(): Promise<void> {
+    await this.click(this.addCancelButton);
+    await this.addDialog.waitFor({ state: 'hidden', timeout: 10000 });
+  }
+
+  // ── Edit dialog ────────────────────────────────────────────────────────────
+  async clickEditByCode(code: string): Promise<void> {
+    await this.getRowByCode(code).getByRole('button', { name: 'Edit' }).click();
+    await this.editDialog.waitFor({ state: 'visible', timeout: 10000 });
+  }
+
+  async verifyEditDialogVisible(): Promise<void> {
+    await this.verifyElementVisible(this.editNameInput);
+    await this.verifyElementVisible(this.saveChangesButton);
+    await this.verifyElementVisible(this.editCancelButton);
+  }
+
+  async submitEditForm(): Promise<void> {
+    await this.click(this.saveChangesButton);
+    await this.page.waitForTimeout(1000);
+    // Close side panel if still open after save
+    const isOpen = await this.editDialog.isVisible();
+    if (isOpen) await this.editCancelButton.click();
+  }
+
+  async cancelEditDialog(): Promise<void> {
+    await this.click(this.editCancelButton);
+    await this.editDialog.waitFor({ state: 'hidden', timeout: 10000 });
+  }
+
+  // ── Delete ─────────────────────────────────────────────────────────────────
+  async clickDeleteByCode(code: string): Promise<void> {
+    this.page.once('dialog', dialog => dialog.accept());
+    await this.getRowByCode(code).getByRole('button', { name: 'Delete' }).dispatchEvent('click');
+    await this.page.waitForTimeout(800);
   }
 }

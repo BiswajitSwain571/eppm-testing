@@ -13,7 +13,6 @@
 import { test, expect } from '../../Fixtures/Plan/project-tabs.fixture';
 import { Logger } from '../../Helpers/logger';
 import { getEnvData } from '../../Helpers/Environment/env.data.utility';
-import loginData from '../../Test-data/Login/login.data.json';
 import wbsData from '../../Test-data/Plan/wbs.data.json';
 import boqData from '../../Test-data/Plan/boq.data.json';
 import dbsData from '../../Test-data/Plan/dbs.data.json';
@@ -23,22 +22,13 @@ import cuData from '../../Test-data/Plan/capacity-util.data.json';
 const PROJECT_ID = getEnvData(wbsData.project).projectId;
 const DPR_DATE   = getEnvData(dbsData.dates).withDpr;
 
-async function loginBeforeTest(loginPage: any, page: any): Promise<void> {
-  await loginPage.navigateToLoginPage();
-  await loginPage.verifyLoginPageLoaded();
-  const { username, password } = getEnvData(loginData.validCredentials);
-  await loginPage.login(username, password);
-  await page.waitForLoadState('networkidle', { timeout: 15000 });
-}
-
 // ════════════════════════════════════════════════════════════════════════
 // SECTION A — ADD in Tab A → verify in Tab B
 // ════════════════════════════════════════════════════════════════════════
 
 test.describe('Cross-Tab Propagation — ADD: data added in one tab appears in another', () => {
-  test.beforeEach(async ({ loginPage, page }) => {
+  test.beforeEach(async () => {
     Logger.testStart('Cross-Tab ADD Propagation');
-    await loginBeforeTest(loginPage, page);
   });
 
   test.afterEach(async () => {
@@ -280,9 +270,8 @@ test.describe('Cross-Tab Propagation — ADD: data added in one tab appears in a
 // ════════════════════════════════════════════════════════════════════════
 
 test.describe('Cross-Tab Propagation — EDIT: changes in one tab reflect in another', () => {
-  test.beforeEach(async ({ loginPage, page }) => {
+  test.beforeEach(async () => {
     Logger.testStart('Cross-Tab EDIT Propagation');
-    await loginBeforeTest(loginPage, page);
   });
 
   test.afterEach(async () => {
@@ -511,9 +500,8 @@ test.describe('Cross-Tab Propagation — EDIT: changes in one tab reflect in ano
 // ════════════════════════════════════════════════════════════════════════
 
 test.describe('Cross-Tab Propagation — DELETE: deleted data is absent from other tabs', () => {
-  test.beforeEach(async ({ loginPage, page }) => {
+  test.beforeEach(async () => {
     Logger.testStart('Cross-Tab DELETE Propagation');
-    await loginBeforeTest(loginPage, page);
   });
 
   test.afterEach(async () => {
@@ -667,9 +655,8 @@ test.describe('Cross-Tab Propagation — DELETE: deleted data is absent from oth
 // ════════════════════════════════════════════════════════════════════════
 
 test.describe('Cross-Tab Propagation — NEGATIVE: guard-rail checks across tabs', () => {
-  test.beforeEach(async ({ loginPage, page }) => {
+  test.beforeEach(async () => {
     Logger.testStart('Cross-Tab Negative Propagation');
-    await loginBeforeTest(loginPage, page);
   });
 
   test.afterEach(async () => {

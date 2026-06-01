@@ -10,25 +10,15 @@
 import { test, expect } from '../../Fixtures/Plan/project-capacity-util.fixture';
 import { Logger } from '../../Helpers/logger';
 import { getEnvData } from '../../Helpers/Environment/env.data.utility';
-import loginData from '../../Test-data/Login/login.data.json';
 import cuData from '../../Test-data/Plan/capacity-util.data.json';
-
-async function loginBeforeTest(loginPage: any, page: any): Promise<void> {
-  await loginPage.navigateToLoginPage();
-  await loginPage.verifyLoginPageLoaded();
-  const { username, password } = getEnvData(loginData.validCredentials);
-  await loginPage.login(username, password);
-  await page.waitForLoadState('networkidle', { timeout: 15000 });
-}
 
 // ── DPR Manpower → Capacity Util (DEMO project) ───────────────────────────────
 
 test.describe('CU Integration — DPR Manpower feeds CU table (BR-06)', () => {
   const demo = getEnvData(cuData.demoProject);
 
-  test.beforeEach(async ({ loginPage, page }) => {
+  test.beforeEach(async () => {
     Logger.testStart('CU Manpower Integration Test');
-    await loginBeforeTest(loginPage, page);
   });
 
   test.afterEach(async () => {
@@ -101,9 +91,8 @@ test.describe('CU Integration — DPR Manpower feeds CU table (BR-06)', () => {
 test.describe('CU Integration — DPR Equipment feeds CU table (BR-07)', () => {
   const demo = getEnvData(cuData.demoProject);
 
-  test.beforeEach(async ({ loginPage, page }) => {
+  test.beforeEach(async () => {
     Logger.testStart('CU Equipment Integration Test');
-    await loginBeforeTest(loginPage, page);
   });
 
   test.afterEach(async () => {
@@ -148,9 +137,8 @@ test.describe('CU Integration — DPR Equipment feeds CU table (BR-07)', () => {
 test.describe('CU Integration — No DPR data shows empty states (NH16 project)', () => {
   const nh16 = getEnvData(cuData.nh16Project);
 
-  test.beforeEach(async ({ loginPage, page }) => {
+  test.beforeEach(async () => {
     Logger.testStart('CU Empty State Integration Test');
-    await loginBeforeTest(loginPage, page);
   });
 
   test.afterEach(async () => {

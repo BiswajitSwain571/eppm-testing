@@ -1,0 +1,32 @@
+{
+  "local": {
+    "tableHeaders": ["Activity", "Scope", "Unit", "Output / Man / Day", "Crew Size", "Gang Output / Day", "Remarks", "Actions"],
+    "newNorm": {
+      "workActivityName": "Auto WA",
+      "unit": "Sqm",
+      "outputPerManDay": 5,
+      "crewSize": 2,
+      "updatedCrewSize": 3
+    }
+  },
+  "staging": {
+    "tableHeaders": ["Activity", "Scope", "Unit", "Output / Man / Day", "Crew Size", "Gang Output / Day", "Remarks", "Actions"],
+    "newNorm": {
+      "workActivityName": "Auto WA",
+      "unit": "Sqm",
+      "outputPerManDay": 5,
+      "crewSize": 2,
+      "updatedCrewSize": 3
+    }
+  },
+  "production": {
+    "tableHeaders": ["Activity", "Scope", "Unit", "Output / Man / Day", "Crew Size", "Gang Output / Day", "Remarks", "Actions"],
+    "newNorm": {
+      "workActivityName": "Auto WA",
+      "unit": "Sqm",
+      "outputPerManDay": 5,
+      "crewSize": 2,
+      "updatedCrewSize": 3
+    }
+  }
+}

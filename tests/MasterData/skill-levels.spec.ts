@@ -1,100 +1,96 @@
 import { test, expect } from '../../Fixtures/MasterData/skill-levels.fixture';
 import { Logger } from '../../Helpers/logger';
 import { getEnvData } from '../../Helpers/Environment/env.data.utility';
-import loginData from '../../Test-data/Login/login.data.json';
-import masterData from '../../Test-data/MasterData/master-data.data.json';
+import skillLevelsData from '../../Test-data/MasterData/skill-levels.data.json';
 
 test.describe('Master Data — Skill Levels', () => {
-  test.beforeEach(async ({ loginPage, page }) => {
-    Logger.testStart('Skill Levels Test');
-    await loginPage.navigateToLoginPage();
-    await loginPage.verifyLoginPageLoaded();
-    const { username, password } = getEnvData(loginData.validCredentials);
-    await loginPage.login(username, password);
-    await page.waitForLoadState('networkidle', { timeout: 15000 });
-  });
+  // Shared across both tests — Test 1 sets it, Test 2 deletes it
+  let createdCode = '';
 
-  test.afterEach(async () => {
+  // ── Test 1: Full flow ───────────────────────────────────────────────────────
+  test('Skill Levels: navigation, elements, add, edit', async ({ skillLevelsPage, page }) => {
+    Logger.testStart('Skill Levels Test');
+
+    const { tableHeaders, newLevel } = getEnvData(skillLevelsData);
+    const suffix = Date.now().toString().slice(-6);
+    const code = `${newLevel.codePrefix}${suffix}`;
+    createdCode = code;
+
+    // ── TC001: Navigate and verify URL ─────────────────────────────────────
+    await test.step('TC001: Navigate to Skill Levels page and verify URL', async () => {
+      await skillLevelsPage.navigateToSkillLevels();
+      await expect(page).toHaveURL(/.*\/admin\/skill-levels/);
+    });
+
+    // ── TC002: Page heading ─────────────────────────────────────────────────
+    await test.step('TC002: Verify page heading is "Skill Levels"', async () => {
+      await skillLevelsPage.verifyPageHeading();
+    });
+
+    // ── TC003: Table headers ────────────────────────────────────────────────
+    await test.step('TC003: Verify all column headers are present', async () => {
+      await skillLevelsPage.verifyTableHeaders(tableHeaders);
+    });
+
+    // ── TC004: All page elements ────────────────────────────────────────────
+    await test.step('TC004: Verify heading, tip banner, add button, search and breadcrumbs', async () => {
+      await skillLevelsPage.verifyAllPageElements();
+    });
+
+    // ── TC005: Table has at least one row ───────────────────────────────────
+    await test.step('TC005: Verify table has at least one existing skill level', async () => {
+      const count = await skillLevelsPage.getRowCount();
+      expect(count).toBeGreaterThan(0);
+    });
+
+    // ── TC006: Add form opens and can be cancelled ──────────────────────────
+    await test.step('TC006: Open Add form and cancel it', async () => {
+      await skillLevelsPage.clickAddLevel();
+      await skillLevelsPage.verifyAddFormVisible();
+      await skillLevelsPage.cancelForm();
+    });
+
+    // ── TC007: Add new skill level ──────────────────────────────────────────
+    await test.step('TC007: Add a new skill level and verify it appears in the table', async () => {
+      await skillLevelsPage.clickAddLevel();
+      await skillLevelsPage.fillAddForm({
+        code,
+        name: `${newLevel.name} ${suffix}`,
+        description: newLevel.description,
+        sortOrder: newLevel.sortOrder,
+      });
+      await skillLevelsPage.submitAddForm();
+      await skillLevelsPage.verifyRowExists(code);
+    });
+
+    // ── TC008: Edit the skill level ─────────────────────────────────────────
+    await test.step('TC008: Edit the skill level name and verify update', async () => {
+      await skillLevelsPage.clickEditByCode(code);
+      await skillLevelsPage.verifyEditFormVisible();
+      await skillLevelsPage.nameInput.clear();
+      await skillLevelsPage.fill(skillLevelsPage.nameInput, `${newLevel.updatedName} ${suffix}`);
+      await skillLevelsPage.submitEditForm();
+      await skillLevelsPage.verifyRowExists(code);
+    });
+
     Logger.testEnd('Skill Levels Test', 'COMPLETED');
   });
 
-  test('TC001: Should navigate to Skill Levels page and verify URL', async ({ skillLevelsPage, page }) => {
+  // ── Test 2: Cleanup ─────────────────────────────────────────────────────────
+  test('Skill Levels: Cleanup — delete the skill level created in Test 1', async ({ skillLevelsPage }) => {
+    Logger.testStart('Skill Levels Cleanup');
+
     await test.step('Navigate to Skill Levels page', async () => {
       await skillLevelsPage.navigateToSkillLevels();
     });
 
-    await test.step('Verify URL contains /admin/skill-levels', async () => {
-      await expect(page).toHaveURL(/.*\/admin\/skill-levels/);
-    });
-  });
-
-  test('TC002: Should display correct page heading', async ({ skillLevelsPage }) => {
-    await test.step('Navigate to Skill Levels page', async () => {
-      await skillLevelsPage.navigateToSkillLevels();
-    });
-
-    await test.step('Verify page heading is "Skill Levels"', async () => {
-      const { expectedHeading } = getEnvData(masterData.skillLevels);
-      await skillLevelsPage.verifyElementVisible(skillLevelsPage.pageHeading);
-      await skillLevelsPage.verifyText(skillLevelsPage.pageHeading, expectedHeading);
-    });
-  });
-
-  test('TC003: Should display correct page subtitle', async ({ skillLevelsPage }) => {
-    await test.step('Navigate to Skill Levels page', async () => {
-      await skillLevelsPage.navigateToSkillLevels();
-    });
-
-    await test.step('Verify subtitle describes the Skill Level field purpose', async () => {
-      const { expectedSubtitle } = getEnvData(masterData.skillLevels);
-      await skillLevelsPage.verifyElementVisible(skillLevelsPage.pageSubtitle);
-      await skillLevelsPage.verifyText(skillLevelsPage.pageSubtitle, expectedSubtitle);
-    });
-  });
-
-  test('TC004: Should display Add Level button', async ({ skillLevelsPage }) => {
-    await test.step('Navigate to Skill Levels page', async () => {
-      await skillLevelsPage.navigateToSkillLevels();
-    });
-
-    await test.step('Verify Add Level button is visible', async () => {
-      await skillLevelsPage.verifyAddLevelButtonVisible();
-    });
-  });
-
-  test('TC005: Should display the skill levels table with correct column headers', async ({ skillLevelsPage }) => {
-    await test.step('Navigate to Skill Levels page', async () => {
-      await skillLevelsPage.navigateToSkillLevels();
-    });
-
-    await test.step('Verify all column headers are present', async () => {
-      const { tableHeaders } = getEnvData(masterData.skillLevels);
-      for (const header of tableHeaders) {
-        await skillLevelsPage.verifyElementVisible(
-          skillLevelsPage.tableHeaders.filter({ hasText: header }),
-        );
+    await test.step('Delete the created skill level and verify it is removed', async () => {
+      if (createdCode && (await skillLevelsPage.getRowByCode(createdCode).count()) > 0) {
+        await skillLevelsPage.deleteByCode(createdCode);
+        await skillLevelsPage.verifyRowNotExists(createdCode);
       }
     });
-  });
 
-  test('TC006: Should display skill level rows in the table', async ({ skillLevelsPage }) => {
-    await test.step('Navigate to Skill Levels page', async () => {
-      await skillLevelsPage.navigateToSkillLevels();
-    });
-
-    await test.step('Verify at least one skill level row is displayed', async () => {
-      const rowCount = await skillLevelsPage.getRowCount();
-      expect(rowCount).toBeGreaterThan(0);
-    });
-  });
-
-  test('TC007: Should verify all Skill Levels page elements are present', async ({ skillLevelsPage }) => {
-    await test.step('Navigate to Skill Levels page', async () => {
-      await skillLevelsPage.navigateToSkillLevels();
-    });
-
-    await test.step('Verify all page elements: heading, subtitle, Add Level button and table', async () => {
-      await skillLevelsPage.verifyAllPageElements();
-    });
+    Logger.testEnd('Skill Levels Cleanup', 'COMPLETED');
   });
 });

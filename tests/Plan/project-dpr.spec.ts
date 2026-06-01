@@ -1,19 +1,13 @@
 import { test, expect } from '../../Fixtures/Plan/project-dpr.fixture';
 import { Logger } from '../../Helpers/logger';
 import { getEnvData } from '../../Helpers/Environment/env.data.utility';
-import loginData from '../../Test-data/Login/login.data.json';
 import dprData from '../../Test-data/Plan/dpr.data.json';
 
 const PROJECT_ID = getEnvData(dprData.project).projectId;
 
 test.describe('Plan — Project DPR Tab', () => {
-  test.beforeEach(async ({ loginPage, page }) => {
+  test.beforeEach(async () => {
     Logger.testStart('Project DPR Tab Test');
-    await loginPage.navigateToLoginPage();
-    await loginPage.verifyLoginPageLoaded();
-    const { username, password } = getEnvData(loginData.validCredentials);
-    await loginPage.login(username, password);
-    await page.waitForLoadState('networkidle', { timeout: 15000 });
   });
 
   test.afterEach(async () => {

@@ -1,100 +1,96 @@
 import { test, expect } from '../../Fixtures/MasterData/employment-types.fixture';
 import { Logger } from '../../Helpers/logger';
 import { getEnvData } from '../../Helpers/Environment/env.data.utility';
-import loginData from '../../Test-data/Login/login.data.json';
-import masterData from '../../Test-data/MasterData/master-data.data.json';
+import employmentTypesData from '../../Test-data/MasterData/employment-types.data.json';
 
 test.describe('Master Data — Employment Types', () => {
-  test.beforeEach(async ({ loginPage, page }) => {
-    Logger.testStart('Employment Types Test');
-    await loginPage.navigateToLoginPage();
-    await loginPage.verifyLoginPageLoaded();
-    const { username, password } = getEnvData(loginData.validCredentials);
-    await loginPage.login(username, password);
-    await page.waitForLoadState('networkidle', { timeout: 15000 });
-  });
+  // Shared across both tests — Test 1 sets it, Test 2 deletes it
+  let createdCode = '';
 
-  test.afterEach(async () => {
+  // ── Test 1: Full flow ───────────────────────────────────────────────────────
+  test('Employment Types: navigation, elements, add, edit', async ({ employmentTypesPage, page }) => {
+    Logger.testStart('Employment Types Test');
+
+    const { tableHeaders, newType } = getEnvData(employmentTypesData);
+    const suffix = Date.now().toString().slice(-6);
+    const code = `${newType.codePrefix}${suffix}`;
+    createdCode = code;
+
+    // ── TC001: Navigate and verify URL ─────────────────────────────────────
+    await test.step('TC001: Navigate to Employment Types page and verify URL', async () => {
+      await employmentTypesPage.navigateToEmploymentTypes();
+      await expect(page).toHaveURL(/.*\/admin\/employment-types/);
+    });
+
+    // ── TC002: Page heading ─────────────────────────────────────────────────
+    await test.step('TC002: Verify page heading is "Employment Types"', async () => {
+      await employmentTypesPage.verifyPageHeading();
+    });
+
+    // ── TC003: Table headers ────────────────────────────────────────────────
+    await test.step('TC003: Verify all column headers are present', async () => {
+      await employmentTypesPage.verifyTableHeaders(tableHeaders);
+    });
+
+    // ── TC004: All page elements ────────────────────────────────────────────
+    await test.step('TC004: Verify heading, tip banner, add button, search and breadcrumbs', async () => {
+      await employmentTypesPage.verifyAllPageElements();
+    });
+
+    // ── TC005: Table has at least one row ───────────────────────────────────
+    await test.step('TC005: Verify table has at least one existing employment type', async () => {
+      const count = await employmentTypesPage.getRowCount();
+      expect(count).toBeGreaterThan(0);
+    });
+
+    // ── TC006: Add form opens and can be cancelled ──────────────────────────
+    await test.step('TC006: Open Add form and cancel it', async () => {
+      await employmentTypesPage.clickAddType();
+      await employmentTypesPage.verifyAddFormVisible();
+      await employmentTypesPage.cancelForm();
+    });
+
+    // ── TC007: Add new employment type ──────────────────────────────────────
+    await test.step('TC007: Add a new employment type and verify it appears in the table', async () => {
+      await employmentTypesPage.clickAddType();
+      await employmentTypesPage.fillAddForm({
+        code,
+        name: `${newType.name} ${suffix}`,
+        description: newType.description,
+        sortOrder: newType.sortOrder,
+      });
+      await employmentTypesPage.submitAddForm();
+      await employmentTypesPage.verifyRowExists(code);
+    });
+
+    // ── TC008: Edit the employment type ─────────────────────────────────────
+    await test.step('TC008: Edit the employment type name and verify update', async () => {
+      await employmentTypesPage.clickEditByCode(code);
+      await employmentTypesPage.verifyEditFormVisible();
+      await employmentTypesPage.nameInput.clear();
+      await employmentTypesPage.fill(employmentTypesPage.nameInput, `${newType.updatedName} ${suffix}`);
+      await employmentTypesPage.submitEditForm();
+      await employmentTypesPage.verifyRowExists(code);
+    });
+
     Logger.testEnd('Employment Types Test', 'COMPLETED');
   });
 
-  test('TC001: Should navigate to Employment Types page and verify URL', async ({ employmentTypesPage, page }) => {
+  // ── Test 2: Cleanup ─────────────────────────────────────────────────────────
+  test('Employment Types: Cleanup — delete the employment type created in Test 1', async ({ employmentTypesPage }) => {
+    Logger.testStart('Employment Types Cleanup');
+
     await test.step('Navigate to Employment Types page', async () => {
       await employmentTypesPage.navigateToEmploymentTypes();
     });
 
-    await test.step('Verify URL contains /admin/employment-types', async () => {
-      await expect(page).toHaveURL(/.*\/admin\/employment-types/);
-    });
-  });
-
-  test('TC002: Should display correct page heading', async ({ employmentTypesPage }) => {
-    await test.step('Navigate to Employment Types page', async () => {
-      await employmentTypesPage.navigateToEmploymentTypes();
-    });
-
-    await test.step('Verify page heading is "Employment Types"', async () => {
-      const { expectedHeading } = getEnvData(masterData.employmentTypes);
-      await employmentTypesPage.verifyElementVisible(employmentTypesPage.pageHeading);
-      await employmentTypesPage.verifyText(employmentTypesPage.pageHeading, expectedHeading);
-    });
-  });
-
-  test('TC003: Should display correct page subtitle', async ({ employmentTypesPage }) => {
-    await test.step('Navigate to Employment Types page', async () => {
-      await employmentTypesPage.navigateToEmploymentTypes();
-    });
-
-    await test.step('Verify subtitle describes the Employment Type field purpose', async () => {
-      const { expectedSubtitle } = getEnvData(masterData.employmentTypes);
-      await employmentTypesPage.verifyElementVisible(employmentTypesPage.pageSubtitle);
-      await employmentTypesPage.verifyText(employmentTypesPage.pageSubtitle, expectedSubtitle);
-    });
-  });
-
-  test('TC004: Should display Add Type button', async ({ employmentTypesPage }) => {
-    await test.step('Navigate to Employment Types page', async () => {
-      await employmentTypesPage.navigateToEmploymentTypes();
-    });
-
-    await test.step('Verify Add Type button is visible', async () => {
-      await employmentTypesPage.verifyAddTypeButtonVisible();
-    });
-  });
-
-  test('TC005: Should display the employment types table with correct column headers', async ({ employmentTypesPage }) => {
-    await test.step('Navigate to Employment Types page', async () => {
-      await employmentTypesPage.navigateToEmploymentTypes();
-    });
-
-    await test.step('Verify all column headers are present', async () => {
-      const { tableHeaders } = getEnvData(masterData.employmentTypes);
-      for (const header of tableHeaders) {
-        await employmentTypesPage.verifyElementVisible(
-          employmentTypesPage.tableHeaders.filter({ hasText: header }),
-        );
+    await test.step('Delete the created employment type and verify it is removed', async () => {
+      if (createdCode && (await employmentTypesPage.getRowByCode(createdCode).count()) > 0) {
+        await employmentTypesPage.deleteByCode(createdCode);
+        await employmentTypesPage.verifyRowNotExists(createdCode);
       }
     });
-  });
 
-  test('TC006: Should display employment type rows in the table', async ({ employmentTypesPage }) => {
-    await test.step('Navigate to Employment Types page', async () => {
-      await employmentTypesPage.navigateToEmploymentTypes();
-    });
-
-    await test.step('Verify at least one employment type row is displayed', async () => {
-      const rowCount = await employmentTypesPage.getRowCount();
-      expect(rowCount).toBeGreaterThan(0);
-    });
-  });
-
-  test('TC007: Should verify all Employment Types page elements are present', async ({ employmentTypesPage }) => {
-    await test.step('Navigate to Employment Types page', async () => {
-      await employmentTypesPage.navigateToEmploymentTypes();
-    });
-
-    await test.step('Verify all page elements: heading, subtitle, Add Type button and table', async () => {
-      await employmentTypesPage.verifyAllPageElements();
-    });
+    Logger.testEnd('Employment Types Cleanup', 'COMPLETED');
   });
 });

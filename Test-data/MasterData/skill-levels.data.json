@@ -1,0 +1,32 @@
+{
+  "local": {
+    "tableHeaders": ["Code", "Name", "Description", "Sort", "Active"],
+    "newLevel": {
+      "codePrefix": "ASL",
+      "name": "Auto Skill Level",
+      "description": "Automation test skill level",
+      "sortOrder": 99,
+      "updatedName": "Auto Skill Level Updated"
+    }
+  },
+  "staging": {
+    "tableHeaders": ["Code", "Name", "Description", "Sort", "Active"],
+    "newLevel": {
+      "codePrefix": "ASL",
+      "name": "Auto Skill Level",
+      "description": "Automation test skill level",
+      "sortOrder": 99,
+      "updatedName": "Auto Skill Level Updated"
+    }
+  },
+  "production": {
+    "tableHeaders": ["Code", "Name", "Description", "Sort", "Active"],
+    "newLevel": {
+      "codePrefix": "ASL",
+      "name": "Auto Skill Level",
+      "description": "Automation test skill level",
+      "sortOrder": 99,
+      "updatedName": "Auto Skill Level Updated"
+    }
+  }
+}

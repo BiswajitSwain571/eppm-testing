@@ -1,92 +1,88 @@
 import { test, expect } from '../../Fixtures/MasterData/work-activities.fixture';
 import { Logger } from '../../Helpers/logger';
 import { getEnvData } from '../../Helpers/Environment/env.data.utility';
-import loginData from '../../Test-data/Login/login.data.json';
-import masterData from '../../Test-data/MasterData/master-data.data.json';
+import workActivitiesData from '../../Test-data/MasterData/work-activities.data.json';
 
 test.describe('Master Data — Work Activities', () => {
-  test.beforeEach(async ({ loginPage, page }) => {
-    Logger.testStart('Work Activities Test');
-    await loginPage.navigateToLoginPage();
-    await loginPage.verifyLoginPageLoaded();
-    const { username, password } = getEnvData(loginData.validCredentials);
-    await loginPage.login(username, password);
-    await page.waitForLoadState('networkidle', { timeout: 15000 });
-  });
+  // Shared across both tests — Test 1 sets it, Test 2 deletes it
+  let createdCode = '';
 
-  test.afterEach(async () => {
+  // ── Test 1: Full flow ───────────────────────────────────────────────────────
+  test('Work Activities: navigation, elements, add, edit', async ({ workActivitiesPage, page }) => {
+    Logger.testStart('Work Activities Test');
+
+    const { tableHeaders, newActivity } = getEnvData(workActivitiesData);
+    const suffix = Date.now().toString().slice(-6);
+    const code = `${newActivity.code}_${suffix}`;
+    createdCode = code;
+
+    // ── TC001: Navigate and verify URL ─────────────────────────────────────
+    await test.step('TC001: Navigate to Work Activities page and verify URL', async () => {
+      await workActivitiesPage.navigateToWorkActivities();
+      await expect(page).toHaveURL(/.*\/admin\/work-activities/);
+    });
+
+    // ── TC002: Page heading ─────────────────────────────────────────────────
+    await test.step('TC002: Verify page heading is "Work Activities"', async () => {
+      await workActivitiesPage.verifyPageHeading();
+    });
+
+    // ── TC003: Table headers ────────────────────────────────────────────────
+    await test.step('TC003: Verify all column headers are present', async () => {
+      await workActivitiesPage.verifyTableHeaders(tableHeaders);
+    });
+
+    // ── TC004: All page elements ────────────────────────────────────────────
+    await test.step('TC004: Verify heading, tip banner, add button, search, table and breadcrumbs', async () => {
+      await workActivitiesPage.verifyAllPageElements();
+    });
+
+    // ── TC005: Add form opens and can be cancelled ──────────────────────────
+    await test.step('TC005: Open Add form and cancel it', async () => {
+      await workActivitiesPage.clickAddActivity();
+      await workActivitiesPage.verifyAddFormVisible();
+      await workActivitiesPage.cancelAddForm();
+    });
+
+    // ── TC006: Add new activity ─────────────────────────────────────────────
+    await test.step('TC006: Add a new work activity and verify it appears in the table', async () => {
+      await workActivitiesPage.clickAddActivity();
+      await workActivitiesPage.fillAddForm({
+        code,
+        name: newActivity.name,
+      });
+      await workActivitiesPage.submitAddForm();
+      await workActivitiesPage.verifyRowExists(code);
+    });
+
+    // ── TC007: Edit the activity ────────────────────────────────────────────
+    await test.step('TC007: Edit the activity name and verify update', async () => {
+      await workActivitiesPage.clickEditByCode(code);
+      await workActivitiesPage.verifyEditFormVisible();
+      await workActivitiesPage.nameInput.clear();
+      await workActivitiesPage.fill(workActivitiesPage.nameInput, newActivity.updatedName);
+      await workActivitiesPage.submitEditForm();
+      await workActivitiesPage.verifyRowExists(code);
+    });
+
     Logger.testEnd('Work Activities Test', 'COMPLETED');
   });
 
-  test('TC001: Should navigate to Work Activities page and verify URL', async ({ workActivitiesPage, page }) => {
+  // ── Test 2: Cleanup ─────────────────────────────────────────────────────────
+  test('Work Activities: Cleanup — delete the activity created in Test 1', async ({ workActivitiesPage }) => {
+    Logger.testStart('Work Activities Cleanup');
+
     await test.step('Navigate to Work Activities page', async () => {
       await workActivitiesPage.navigateToWorkActivities();
     });
 
-    await test.step('Verify URL contains /admin/work-activities', async () => {
-      await expect(page).toHaveURL(/.*\/admin\/work-activities/);
-    });
-  });
-
-  test('TC002: Should display correct page heading', async ({ workActivitiesPage }) => {
-    await test.step('Navigate to Work Activities page', async () => {
-      await workActivitiesPage.navigateToWorkActivities();
-    });
-
-    await test.step('Verify page heading is "Work Activities"', async () => {
-      const { expectedHeading } = getEnvData(masterData.workActivities);
-      await workActivitiesPage.verifyElementVisible(workActivitiesPage.pageHeading);
-      await workActivitiesPage.verifyText(workActivitiesPage.pageHeading, expectedHeading);
-    });
-  });
-
-  test('TC003: Should display Add Activity and Delete All buttons', async ({ workActivitiesPage }) => {
-    await test.step('Navigate to Work Activities page', async () => {
-      await workActivitiesPage.navigateToWorkActivities();
-    });
-
-    await test.step('Verify Add Activity button is visible', async () => {
-      await workActivitiesPage.verifyAddActivityButtonVisible();
-    });
-
-    await test.step('Verify Delete All button is visible', async () => {
-      await workActivitiesPage.verifyDeleteAllButtonVisible();
-    });
-  });
-
-  test('TC004: Should display the work activities table with correct column headers', async ({ workActivitiesPage }) => {
-    await test.step('Navigate to Work Activities page', async () => {
-      await workActivitiesPage.navigateToWorkActivities();
-    });
-
-    await test.step('Verify all column headers are present', async () => {
-      const { tableHeaders } = getEnvData(masterData.workActivities);
-      for (const header of tableHeaders) {
-        await workActivitiesPage.verifyElementVisible(
-          workActivitiesPage.tableHeaders.filter({ hasText: header }),
-        );
+    await test.step('Delete the created activity and verify it is removed', async () => {
+      if (createdCode && (await workActivitiesPage.getRowByCode(createdCode).count()) > 0) {
+        await workActivitiesPage.clickDeleteByCode(createdCode);
+        await workActivitiesPage.verifyRowNotExists(createdCode);
       }
     });
-  });
 
-  test('TC005: Should display work activity rows in the table', async ({ workActivitiesPage }) => {
-    await test.step('Navigate to Work Activities page', async () => {
-      await workActivitiesPage.navigateToWorkActivities();
-    });
-
-    await test.step('Verify at least one work activity row is displayed', async () => {
-      const rowCount = await workActivitiesPage.getRowCount();
-      expect(rowCount).toBeGreaterThan(0);
-    });
-  });
-
-  test('TC006: Should verify all Work Activities page elements are present', async ({ workActivitiesPage }) => {
-    await test.step('Navigate to Work Activities page', async () => {
-      await workActivitiesPage.navigateToWorkActivities();
-    });
-
-    await test.step('Verify all page elements: heading, Add Activity button, Delete All button and table', async () => {
-      await workActivitiesPage.verifyAllPageElements();
-    });
+    Logger.testEnd('Work Activities Cleanup', 'COMPLETED');
   });
 });

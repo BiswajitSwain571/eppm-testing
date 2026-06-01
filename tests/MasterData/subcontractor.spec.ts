@@ -1,189 +1,101 @@
 import { test, expect } from '../../Fixtures/MasterData/subcontractor.fixture';
 import { Logger } from '../../Helpers/logger';
 import { getEnvData } from '../../Helpers/Environment/env.data.utility';
-import loginData from '../../Test-data/Login/login.data.json';
 import masterData from '../../Test-data/MasterData/master-data.data.json';
 
-test.describe('Master Data — Subcontractor', () => {
-  test.beforeEach(async ({ loginPage, page }) => {
-    Logger.testStart('Subcontractor Test');
-    await loginPage.navigateToLoginPage();
-    await loginPage.verifyLoginPageLoaded();
-    const { username, password } = getEnvData(loginData.validCredentials);
-    await loginPage.login(username, password);
-    await page.waitForLoadState('networkidle', { timeout: 15000 });
-  });
+test.describe('Master Data — Sub-Contractors', () => {
+  // Tracks the code created during the test so afterEach can always clean up
+  let createdCode = '';
 
-  test.afterEach(async () => {
+  test.afterEach(async ({ subcontractorPage }) => {
     Logger.testEnd('Subcontractor Test', 'COMPLETED');
+    if (!createdCode) return;
+    await subcontractorPage.navigateToSubcontractor();
+    if (await subcontractorPage.getRowByCode(createdCode).isVisible()) {
+      await subcontractorPage.clickDeleteByCode(createdCode);
+    }
+    createdCode = '';
   });
 
-  // ── Navigation ──────────────────────────────────────────────────────────────
+  test('Sub-Contractors: Full flow — navigation, elements, add, edit, search', async ({ subcontractorPage, page }) => {
+    Logger.testStart('Subcontractor Test');
 
-  test('TC001: SUB-POS-001: Should navigate to Subcontractor page and verify URL', async ({ subcontractorPage, page }) => {
-    await test.step('Navigate to Subcontractor page', async () => {
+    const { tableHeaders, testRecord } = getEnvData(masterData.subcontractor);
+    const suffix = Date.now().toString().slice(-6);
+    const code = `${testRecord.code}-${suffix}`;
+    createdCode = code; // register before creation so afterEach cleans up even if a step fails
+
+    // ── TC001: Navigate and verify URL ───────────────────────────────────────
+    await test.step('TC001: Navigate to Sub-Contractors page and verify URL', async () => {
       await subcontractorPage.navigateToSubcontractor();
+      await expect(page).toHaveURL(/.*\/admin\/sub-contractors/);
     });
 
-    await test.step('Verify URL contains /admin/subcontractors', async () => {
-      await expect(page).toHaveURL(/.*\/admin\/subcontractors/);
-    });
-  });
-
-  // ── Page elements ───────────────────────────────────────────────────────────
-
-  test('TC002: SUB-POS-002: Should display correct page heading', async ({ subcontractorPage }) => {
-    await test.step('Navigate to Subcontractor page', async () => {
-      await subcontractorPage.navigateToSubcontractor();
-    });
-
-    await test.step('Verify page heading contains "Subcontractor"', async () => {
+    // ── TC002: Page heading ──────────────────────────────────────────────────
+    await test.step('TC002: Verify page heading is "Sub-Contractors"', async () => {
       await subcontractorPage.verifyPageHeading();
     });
-  });
 
-  test('TC003: SUB-POS-003: Should display the subcontractor table with correct column headers', async ({ subcontractorPage }) => {
-    const { tableHeaders } = getEnvData(masterData.subcontractor);
-
-    await test.step('Navigate to Subcontractor page', async () => {
-      await subcontractorPage.navigateToSubcontractor();
-    });
-
-    await test.step('Verify all expected column headers are present', async () => {
+    // ── TC003: Table headers ─────────────────────────────────────────────────
+    await test.step('TC003: Verify all column headers are present', async () => {
       await subcontractorPage.verifyTableHeaders(tableHeaders);
     });
-  });
 
-  test('TC004: SUB-POS-004: Should display at least one subcontractor row in the table', async ({ subcontractorPage }) => {
-    await test.step('Navigate to Subcontractor page', async () => {
-      await subcontractorPage.navigateToSubcontractor();
-    });
-
-    await test.step('Verify table has at least one row', async () => {
+    // ── TC004: Table has rows ────────────────────────────────────────────────
+    await test.step('TC004: Verify table has at least one row', async () => {
       const rowCount = await subcontractorPage.getRowCount();
       expect(rowCount).toBeGreaterThan(0);
     });
-  });
 
-  test('TC005: SUB-POS-005: Should display Add Subcontractor button and open the add dialog', async ({ subcontractorPage }) => {
-    await test.step('Navigate to Subcontractor page', async () => {
-      await subcontractorPage.navigateToSubcontractor();
-    });
-
-    await test.step('Verify Add Subcontractor button is visible', async () => {
+    // ── TC005: Add dialog opens and can be cancelled ─────────────────────────
+    await test.step('TC005: Open Add dialog and cancel it', async () => {
       await subcontractorPage.verifyElementVisible(subcontractorPage.addSubcontractorButton);
-    });
-
-    await test.step('Click Add Subcontractor and verify dialog opens', async () => {
       await subcontractorPage.clickAddSubcontractor();
-      await subcontractorPage.verifyAddDialogElements();
-    });
-
-    await test.step('Cancel the dialog', async () => {
+      await subcontractorPage.verifyAddDialogVisible();
       await subcontractorPage.cancelDialog();
     });
-  });
 
-  test('TC006: SUB-POS-006: Should verify all page elements are present', async ({ subcontractorPage }) => {
-    await test.step('Navigate to Subcontractor page', async () => {
-      await subcontractorPage.navigateToSubcontractor();
-    });
-
-    await test.step('Verify heading, add button and table are all visible', async () => {
+    // ── TC006: All page elements visible ─────────────────────────────────────
+    await test.step('TC006: Verify heading, subtitle, add button, search, table and breadcrumbs', async () => {
       await subcontractorPage.verifyAllPageElements();
     });
-  });
 
-  // ── CRUD ────────────────────────────────────────────────────────────────────
-
-  test('TC007: SUB-POS-007: Should add a new subcontractor with valid data', async ({ subcontractorPage }) => {
-    await test.step('Navigate to Subcontractor page', async () => {
-      await subcontractorPage.navigateToSubcontractor();
+    // ── TC007: Add new sub-contractor ────────────────────────────────────────
+    await test.step('TC007: Add a new sub-contractor and verify it appears in the table', async () => {
+      await subcontractorPage.clickAddSubcontractor();
+      await subcontractorPage.verifyAddDialogVisible();
+      await subcontractorPage.fillAddForm({
+        code,
+        name: testRecord.name,
+        location: testRecord.location,
+        contactName: testRecord.contactName,
+        contactNumber: testRecord.contactNumber,
+        remarks: testRecord.remarks,
+      });
+      await subcontractorPage.submitAddForm();
+      await subcontractorPage.verifyRowExists(code);
     });
 
-    await test.step('Fill in and submit the add subcontractor form', async () => {
-      test.fixme();
-      // TODO: Click Add Subcontractor, fill Code/Name/Contact/Email/Phone, click Save
-      //       Verify the new row appears in the table
-    });
-  });
-
-  test('TC008: SUB-POS-008: Should edit an existing subcontractor\'s details', async ({ subcontractorPage }) => {
-    await test.step('Navigate to Subcontractor page', async () => {
-      await subcontractorPage.navigateToSubcontractor();
+    // ── TC008: Edit the sub-contractor ───────────────────────────────────────
+    await test.step('TC008: Edit the sub-contractor name and verify update', async () => {
+      await subcontractorPage.clickEditByCode(code);
+      await subcontractorPage.verifyEditDialogVisible();
+      await subcontractorPage.nameInput.clear();
+      await subcontractorPage.fill(subcontractorPage.nameInput, testRecord.updatedName);
+      await subcontractorPage.submitEditForm();
+      await subcontractorPage.verifyRowExists(code);
     });
 
-    await test.step('Edit the first subcontractor and save changes', async () => {
-      test.fixme();
-      // TODO: Click Edit on the first row, update Name or Contact, click Save
-      //       Verify the updated value is reflected in the table
+    // ── TC009: Search ────────────────────────────────────────────────────────
+    await test.step('TC009: Search filters rows and clear restores full list', async () => {
+      await subcontractorPage.searchSubcontractor(code);
+      const filtered = await subcontractorPage.getRowCount();
+      expect(filtered).toBe(1);
+      await subcontractorPage.verifyRowExists(code);
+
+      await subcontractorPage.clearSearch();
+      const restored = await subcontractorPage.getRowCount();
+      expect(restored).toBeGreaterThan(1);
     });
-  });
-
-  test('TC009: SUB-POS-009: Should delete a subcontractor and remove it from the list', async ({ subcontractorPage }) => {
-    await test.step('Navigate to Subcontractor page', async () => {
-      await subcontractorPage.navigateToSubcontractor();
-    });
-
-    await test.step('Delete a subcontractor and verify row count decreases', async () => {
-      test.fixme();
-      // TODO: Click Delete on a row, confirm the dialog, verify the row is removed
-    });
-  });
-
-  test('TC010: SUB-POS-010: Should toggle subcontractor active/inactive status', async ({ subcontractorPage }) => {
-    await test.step('Navigate to Subcontractor page', async () => {
-      await subcontractorPage.navigateToSubcontractor();
-    });
-
-    await test.step('Toggle status for the first subcontractor', async () => {
-      test.fixme();
-      // TODO: Click the status toggle/button on a row, verify status label changes
-    });
-  });
-
-  // ── Search ──────────────────────────────────────────────────────────────────
-
-  test('TC011: SUB-POS-011: Should filter the list when a search term is entered', async ({ subcontractorPage }) => {
-    await test.step('Navigate to Subcontractor page', async () => {
-      await subcontractorPage.navigateToSubcontractor();
-    });
-
-    await test.step('Search for a term and verify results narrow down', async () => {
-      test.fixme();
-      // TODO: Type a known name/code in the search box, verify only matching rows are shown
-    });
-  });
-
-  // ── Negative ────────────────────────────────────────────────────────────────
-
-  test('TC012: SUB-NEG-012: Should not save a subcontractor when required fields are empty', async ({ subcontractorPage }) => {
-    await test.step('Navigate to Subcontractor page', async () => {
-      await subcontractorPage.navigateToSubcontractor();
-    });
-
-    await test.step('Open add dialog, leave required fields blank, attempt to save', async () => {
-      test.fixme();
-      // TODO: Open dialog, click Save without filling Code/Name, verify validation error messages
-    });
-  });
-
-  test('TC013: SUB-NEG-013: Should reject a duplicate subcontractor code', async ({ subcontractorPage }) => {
-    await test.step('Navigate to Subcontractor page', async () => {
-      await subcontractorPage.navigateToSubcontractor();
-    });
-
-    await test.step('Add a subcontractor with an already-used code and verify error', async () => {
-      test.fixme();
-      // TODO: Enter an existing Code in the add form, click Save, verify duplicate-code error
-    });
-  });
-
-  // ── Integration ─────────────────────────────────────────────────────────────
-
-  test('TC014: SUB-INT-014: Should reflect subcontractor in the project assignment or unit-rate list', async () => {
-    test.fixme();
-    // TODO: Add a subcontractor in MasterData, navigate to a project or Unit Rate Master,
-    //       verify the subcontractor appears as a selectable option
   });
 });

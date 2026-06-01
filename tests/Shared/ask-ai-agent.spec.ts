@@ -1,9 +1,8 @@
 import { mergeTests } from '@playwright/test';
-import { test as askAiTest, expect } from '../../Fixtures/Shared/ask-ai.fixture';
+import { test as askAiTest } from '../../Fixtures/Shared/ask-ai.fixture';
 import { test as usersTest } from '../../Fixtures/Admin/users.fixture';
 import { Logger } from '../../Helpers/logger';
 import { getEnvData } from '../../Helpers/Environment/env.data.utility';
-import loginData from '../../Test-data/Login/login.data.json';
 import askAiData from '../../Test-data/Shared/ask-ai.data.json';
 
 const test = mergeTests(askAiTest, usersTest);
@@ -13,23 +12,11 @@ const globalData = getEnvData(askAiData.global);
 const pages      = askAiData.pages;
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Shared login helper used by both describe blocks
-// ─────────────────────────────────────────────────────────────────────────────
-async function loginAndWait({ loginPage, page }: { loginPage: any; page: any }): Promise<void> {
-  await loginPage.navigateToLoginPage();
-  await loginPage.verifyLoginPageLoaded();
-  const { username, password } = getEnvData(loginData.validCredentials);
-  await loginPage.login(username, password);
-  await page.waitForLoadState('load', { timeout: 15_000 });
-}
-
-// ─────────────────────────────────────────────────────────────────────────────
 // SUITE 1 — Global questions (tested on the Admin › Users page as a stable anchor)
 // ─────────────────────────────────────────────────────────────────────────────
 test.describe('Ask AI — Global (Portfolio Level)', () => {
-  test.beforeEach(async ({ loginPage, page, usersPage, askAiPage }) => {
+  test.beforeEach(async ({ usersPage, askAiPage }) => {
     Logger.testStart('Ask AI Global Test');
-    await loginAndWait({ loginPage, page });
     await usersPage.navigateToUsers();
     await askAiPage.openPanel();
   });
@@ -73,9 +60,8 @@ test.describe('Ask AI — Global (Portfolio Level)', () => {
 // ─────────────────────────────────────────────────────────────────────────────
 for (const pageConfig of pages) {
   test.describe(`Ask AI — ${pageConfig.name}`, () => {
-    test.beforeEach(async ({ loginPage, page, askAiPage }) => {
+    test.beforeEach(async ({ page, askAiPage }) => {
       Logger.testStart(`Ask AI: ${pageConfig.name}`);
-      await loginAndWait({ loginPage, page });
       await page.goto(pageConfig.url);
       await page.waitForLoadState('load', { timeout: 15_000 });
       await askAiPage.openPanel();

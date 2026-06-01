@@ -9,27 +9,17 @@
 import { test, expect } from '../../Fixtures/Plan/project-tabs.fixture';
 import { Logger } from '../../Helpers/logger';
 import { getEnvData } from '../../Helpers/Environment/env.data.utility';
-import loginData from '../../Test-data/Login/login.data.json';
 import dbsData from '../../Test-data/Plan/dbs.data.json';
 import actData from '../../Test-data/Plan/activities.data.json';
 
 const PROJECT_ID = getEnvData(dbsData.project).projectId;
 const DPR_DATE = getEnvData(dbsData.dates).withDpr;
 
-async function loginBeforeTest(loginPage: any, page: any): Promise<void> {
-  await loginPage.navigateToLoginPage();
-  await loginPage.verifyLoginPageLoaded();
-  const { username, password } = getEnvData(loginData.validCredentials);
-  await loginPage.login(username, password);
-  await page.waitForLoadState('networkidle', { timeout: 15000 });
-}
-
 // ── E2E Workflows ─────────────────────────────────────────────────────────────
 
 test.describe('E2E — Full Pipeline Workflows', () => {
-  test.beforeEach(async ({ loginPage, page }) => {
+  test.beforeEach(async () => {
     Logger.testStart('E2E Workflow Test');
-    await loginBeforeTest(loginPage, page);
   });
 
   test.afterEach(async () => {
