@@ -1,66 +1,113 @@
-import { Page, Locator } from '@playwright/test';
+import { Page, Locator, expect } from '@playwright/test';
 import { BasePage } from '../base.page';
 
 export class ProjectWbsPage extends BasePage {
-  // ── Header
+  // ── Project header ─────────────────────────────────────────────────────────
   readonly projectName: Locator;
   readonly projectCode: Locator;
   readonly openDashboardsButton: Locator;
 
-  // ── Tab navigation
+  // ── Breadcrumbs ────────────────────────────────────────────────────────────
+  readonly breadcrumbProjects: Locator;
+
+  // ── Tab navigation ─────────────────────────────────────────────────────────
   readonly wbsTab: Locator;
 
-  // ── Tip banner
+  // ── Tip banner ─────────────────────────────────────────────────────────────
   readonly tipBanner: Locator;
 
-  // ── Toolbar
+  // ── View toggle (Tree / List) ──────────────────────────────────────────────
+  readonly treeViewButton: Locator;
+  readonly listViewButton: Locator;
+
+  // ── Shared toolbar (visible in both views) ─────────────────────────────────
   readonly applyTemplateButton: Locator;
   readonly generateWithAiButton: Locator;
   readonly addWbsNodeButton: Locator;
 
-  // ── WBS tree
+  // ── Tree view ──────────────────────────────────────────────────────────────
   readonly wbsHeading: Locator;
-  readonly wbsTree: Locator;
   readonly editNodeButtons: Locator;
   readonly addChildNodeButtons: Locator;
   readonly deleteNodeButtons: Locator;
 
-  // ── Add WBS Node inline form
+  // ── Add WBS Node inline form (top-level, from toolbar) ────────────────────
   readonly addNodeFormLabel: Locator;
   readonly addNodeCodeInput: Locator;
   readonly addNodeNameInput: Locator;
   readonly addNodeCreateButton: Locator;
   readonly addNodeCancelButton: Locator;
 
-  // ── Edit WBS Node inline form
+  // ── Add child node inline form ─────────────────────────────────────────────
+  // Label says "Adding child under: <CODE> — <Name>"
+  readonly addChildFormLabel: Locator;
+  // Uses same code/name inputs (addNodeCodeInput / addNodeNameInput)
+
+  // ── Edit WBS Node inline form ──────────────────────────────────────────────
   readonly editNodeFormLabel: Locator;
   readonly editNodeNameInput: Locator;
   readonly editNodeCostAccountSelect: Locator;
   readonly editNodeSaveButton: Locator;
   readonly editNodeCancelButton: Locator;
 
-  // ── Generate WBS with AI dialog
+  // ── Apply Template modal ───────────────────────────────────────────────────
+  readonly applyTemplateHeading: Locator;
+  readonly templateBuildingButton: Locator;
+  readonly templatePowerButton: Locator;
+  readonly templateRoadButton: Locator;
+  readonly cancelTemplateButton: Locator;
+
+  // ── Generate WBS with AI dialog ────────────────────────────────────────────
   readonly generateWbsAiDialog: Locator;
   readonly generateWbsAiHeading: Locator;
   readonly generateWbsAiCloseButton: Locator;
   readonly fromScratchButton: Locator;
   readonly fromDocumentButton: Locator;
+  // From-scratch fields
   readonly wbsProjectTypeSelect: Locator;
-  readonly wbsDescriptionTextarea: Locator;
-  readonly wbsAdditionalContextTextarea: Locator;
+  readonly wbsDescribeInput: Locator;
+  readonly wbsAdditionalContextInput: Locator;
   readonly wbsTargetDepthSelect: Locator;
-  readonly cancelWbsAiButton: Locator;
   readonly generateWbsButton: Locator;
-  readonly generateFromDocumentWbsButton: Locator;
+  readonly cancelWbsAiButton: Locator;
+  // From-document fields
   readonly wbsDocumentUploadInput: Locator;
+  readonly wbsDocProjectTypeSelect: Locator;
+  readonly wbsDocTargetDepthSelect: Locator;
+  readonly generateFromDocumentWbsButton: Locator;
+
+  // ── List view sub-toolbar ──────────────────────────────────────────────────
+  readonly newPackageButton: Locator;
+  readonly filterButton: Locator;
+  readonly sortButton: Locator;
+  readonly groupBySelect: Locator;
+  readonly exportButton: Locator;
+
+  // ── List view stats bar ────────────────────────────────────────────────────
+  readonly listStatTotal: Locator;
+  readonly listStatDone: Locator;
+  readonly listStatInProgress: Locator;
+  readonly listStatPlanned: Locator;
+  readonly listStatAtRisk: Locator;
+  readonly listStatDelayed: Locator;
+
+  // ── List view table ────────────────────────────────────────────────────────
+  readonly listTable: Locator;
+  readonly listTableHeaders: Locator;
+  readonly listTableRows: Locator;
 
   constructor(page: Page) {
     super(page);
 
-    // Header
-    this.projectName = page.locator('h1').first();
-    this.projectCode = page.locator('h1 + p').first();
+    // Project header
+    this.projectName         = page.locator('h1').first();
+    this.projectCode         = page.locator('h1 + p').first();
     this.openDashboardsButton = page.getByRole('button', { name: 'Open dashboards' });
+
+    // Breadcrumbs
+    this.breadcrumbProjects = page
+      .getByRole('navigation', { name: 'Breadcrumbs' })
+      .getByRole('link', { name: 'Projects' });
 
     // Tab navigation
     this.wbsTab = page.getByRole('button', { name: 'WBS', exact: true });
@@ -68,180 +115,473 @@ export class ProjectWbsPage extends BasePage {
     // Tip banner
     this.tipBanner = page.locator('div').filter({ hasText: /Tip · Work Breakdown Structure/ }).first();
 
-    // Toolbar
-    this.applyTemplateButton = page.getByRole('button', { name: 'Apply Template' });
+    // View toggles
+    this.treeViewButton = page.getByRole('button', { name: 'Tree', exact: true });
+    this.listViewButton = page.getByRole('button', { name: 'List', exact: true });
+
+    // Shared toolbar
+    this.applyTemplateButton  = page.getByRole('button', { name: 'Apply Template' });
     this.generateWithAiButton = page.getByRole('button', { name: 'Generate with AI' });
-    this.addWbsNodeButton = page.getByRole('button', { name: 'Add WBS Node' });
+    this.addWbsNodeButton     = page.getByRole('button', { name: 'Add WBS Node' });
 
-    // WBS tree
-    this.wbsHeading = page.getByRole('heading', { name: 'Work Breakdown Structure', level: 2 });
-    this.wbsTree = page.locator('div').filter({ hasText: /Work Breakdown Structure/ }).last();
-    this.editNodeButtons = page.getByRole('button', { name: 'Edit node' });
+    // Tree view
+    this.wbsHeading         = page.getByRole('heading', { name: 'Work Breakdown Structure', level: 2 });
+    this.editNodeButtons     = page.getByRole('button', { name: 'Edit node' });
     this.addChildNodeButtons = page.getByRole('button', { name: 'Add child node' });
-    this.deleteNodeButtons = page.getByRole('button', { name: 'Delete node' });
+    this.deleteNodeButtons   = page.getByRole('button', { name: 'Delete node' });
 
-    // Add WBS Node inline form (visible after clicking "Add WBS Node")
-    this.addNodeFormLabel = page.locator('div').filter({ hasText: 'Adding top-level WBS node' }).first();
-    this.addNodeCodeInput = page.getByRole('textbox', { name: 'Code (e.g., PHASE-1)' });
-    this.addNodeNameInput = page.getByRole('textbox', { name: 'Name (e.g., Design Phase)' });
+    // Add WBS Node inline form
+    this.addNodeFormLabel    = page.locator('div').filter({ hasText: /^Adding top-level WBS node$/ }).first();
+    this.addNodeCodeInput    = page.getByPlaceholder('Code (e.g., PHASE-1)');
+    this.addNodeNameInput    = page.getByPlaceholder('Name (e.g., Design Phase)');
     this.addNodeCreateButton = page.getByRole('button', { name: 'Create' });
     this.addNodeCancelButton = page.getByRole('button', { name: 'Cancel' });
 
-    // Edit WBS Node inline form (visible after clicking "Edit node" on a WBS node)
-    this.editNodeFormLabel = page.locator('div').filter({ hasText: 'Edit WBS Node' }).first();
-    this.editNodeNameInput = page.getByText('Edit WBS Node').locator('xpath=..').getByRole('textbox');
-    this.editNodeCostAccountSelect = page.getByText('Edit WBS Node').locator('xpath=..').getByRole('combobox');
-    this.editNodeSaveButton = page.getByRole('button', { name: 'Save' });
-    this.editNodeCancelButton = page.getByRole('button', { name: 'Cancel' });
+    // Add child node inline form label (same inputs as above)
+    this.addChildFormLabel = page.locator('div').filter({ hasText: /^Adding child under:/ }).first();
+
+    // Edit WBS Node inline form
+    this.editNodeFormLabel        = page.locator('div').filter({ hasText: /^Edit WBS Node$/ }).first();
+    this.editNodeNameInput        = page.locator('div').filter({ hasText: /^Edit WBS Node$/ }).first().locator('xpath=..').getByRole('textbox');
+    this.editNodeCostAccountSelect = page.locator('div').filter({ hasText: /^Edit WBS Node$/ }).first().locator('xpath=..').getByRole('combobox');
+    this.editNodeSaveButton       = page.getByRole('button', { name: 'Save' });
+    this.editNodeCancelButton     = page.getByRole('button', { name: 'Cancel' });
+
+    // Apply Template modal
+    this.applyTemplateHeading   = page.getByRole('heading', { name: 'Select a WBS Template to Apply', level: 3 });
+    this.templateBuildingButton = page.getByRole('button', { name: /Building Construction Project/ });
+    this.templatePowerButton    = page.getByRole('button', { name: /Power Infrastructure Project/ });
+    this.templateRoadButton     = page.getByRole('button', { name: /Road Infrastructure Project/ });
+    this.cancelTemplateButton   = page.getByRole('button', { name: 'Cancel' });
 
     // Generate WBS with AI dialog
-    this.generateWbsAiDialog = page.getByRole('dialog', { name: 'Generate WBS with AI' });
-    this.generateWbsAiHeading = this.generateWbsAiDialog.getByRole('heading', { name: 'Generate WBS with AI' });
-    this.generateWbsAiCloseButton = this.generateWbsAiDialog.getByRole('button', { name: 'Close' });
-    this.fromScratchButton = this.generateWbsAiDialog.getByRole('button', { name: 'From scratch' });
-    this.fromDocumentButton = this.generateWbsAiDialog.getByRole('button', { name: 'From document' });
-    this.wbsProjectTypeSelect = this.generateWbsAiDialog.getByText('Project Type').locator('xpath=..').getByRole('combobox');
-    this.wbsDescriptionTextarea = this.generateWbsAiDialog.getByText('Description').locator('xpath=..').getByRole('textbox');
-    this.wbsAdditionalContextTextarea = this.generateWbsAiDialog.getByText('Additional context').locator('xpath=..').getByRole('textbox');
-    this.wbsTargetDepthSelect = this.generateWbsAiDialog.getByText('Target Depth').locator('xpath=..').getByRole('combobox');
-    this.cancelWbsAiButton = this.generateWbsAiDialog.getByRole('button', { name: 'Cancel' });
-    this.generateWbsButton = this.generateWbsAiDialog.getByRole('button', { name: 'Generate', exact: true });
+    this.generateWbsAiDialog         = page.getByRole('dialog', { name: 'Generate WBS with AI' });
+    this.generateWbsAiHeading        = this.generateWbsAiDialog.getByRole('heading', { name: 'Generate WBS with AI' });
+    this.generateWbsAiCloseButton    = this.generateWbsAiDialog.getByRole('button', { name: 'Close' });
+    this.fromScratchButton           = this.generateWbsAiDialog.getByRole('button', { name: 'From scratch' });
+    this.fromDocumentButton          = this.generateWbsAiDialog.getByRole('button', { name: 'From document' });
+    this.wbsProjectTypeSelect        = this.generateWbsAiDialog.getByRole('combobox').first();
+    this.wbsDescribeInput            = this.generateWbsAiDialog.getByRole('textbox').first();
+    this.wbsAdditionalContextInput   = this.generateWbsAiDialog.getByRole('textbox').last();
+    this.wbsTargetDepthSelect        = this.generateWbsAiDialog.getByRole('combobox').last();
+    this.generateWbsButton           = this.generateWbsAiDialog.getByRole('button', { name: 'Generate', exact: true });
+    this.cancelWbsAiButton           = this.generateWbsAiDialog.getByRole('button', { name: 'Cancel' });
+    this.wbsDocumentUploadInput      = this.generateWbsAiDialog.locator('input[type="file"]');
+    this.wbsDocProjectTypeSelect     = this.generateWbsAiDialog.getByRole('combobox').first();
+    this.wbsDocTargetDepthSelect     = this.generateWbsAiDialog.getByRole('combobox').last();
     this.generateFromDocumentWbsButton = this.generateWbsAiDialog.getByRole('button', { name: 'Generate from document' });
-    this.wbsDocumentUploadInput = this.generateWbsAiDialog.locator('input[type="file"]');
+
+    // List view sub-toolbar
+    this.newPackageButton = page.getByRole('button', { name: 'New Package' });
+    this.filterButton     = page.getByRole('button', { name: 'Filter' });
+    this.sortButton       = page.getByRole('button', { name: 'Sort' });
+    this.groupBySelect    = page.getByRole('combobox').filter({ hasText: /none|Phase|Parent WBS|Contractor/ });
+    this.exportButton     = page.getByRole('button', { name: 'Export' });
+
+    // List view stats bar
+    this.listStatTotal      = page.locator('div').filter({ hasText: /^TOTAL:/ }).first();
+    this.listStatDone       = page.locator('div').filter({ hasText: /^DONE:/ }).first();
+    this.listStatInProgress = page.locator('div').filter({ hasText: /^IN PROGRESS:/ }).first();
+    this.listStatPlanned    = page.locator('div').filter({ hasText: /^PLANNED:/ }).first();
+    this.listStatAtRisk     = page.locator('div').filter({ hasText: /^AT RISK:/ }).first();
+    this.listStatDelayed    = page.locator('div').filter({ hasText: /^DELAYED:/ }).first();
+
+    // List view table
+    this.listTable        = page.getByRole('table');
+    this.listTableHeaders = page.locator('table thead th');
+    this.listTableRows    = page.locator('table tbody tr');
   }
 
-  // ── Navigation
+  // ── Navigation ─────────────────────────────────────────────────────────────
 
   async navigateTo(projectId: string): Promise<void> {
     await this.goto(`/projects/${projectId}?tab=wbs`);
     await this.page.waitForLoadState('load', { timeout: 30000 });
-    await this.page.waitForLoadState('networkidle', { timeout: 15000 });
+    await this.wbsHeading.waitFor({ state: 'visible', timeout: 15000 });
   }
 
-  // ── Toolbar actions
-
-  async clickApplyTemplate(): Promise<void> {
-    await this.click(this.applyTemplateButton);
+  async navigateToListView(projectId: string): Promise<void> {
+    await this.goto(`/projects/${projectId}?tab=wbs&view=list`);
+    await this.page.waitForLoadState('load', { timeout: 30000 });
+    await this.listTable.waitFor({ state: 'visible', timeout: 15000 });
   }
 
-  async clickGenerateWithAi(): Promise<void> {
-    await this.click(this.generateWithAiButton);
+  // ── View switching ─────────────────────────────────────────────────────────
+
+  async switchToTreeView(): Promise<void> {
+    await this.treeViewButton.dispatchEvent('click');
+    await this.wbsHeading.waitFor({ state: 'visible', timeout: 10000 });
   }
 
-  async clickAddWbsNode(): Promise<void> {
-    await this.click(this.addWbsNodeButton);
+  async switchToListView(): Promise<void> {
+    await this.listViewButton.dispatchEvent('click');
+    await this.listTable.waitFor({ state: 'visible', timeout: 10000 });
   }
 
-  // ── Add WBS Node form actions
-
-  async fillAddWbsNodeForm(code: string, name: string): Promise<void> {
-    await this.fill(this.addNodeCodeInput, code);
-    await this.fill(this.addNodeNameInput, name);
+  async verifyTreeViewActive(): Promise<void> {
+    await expect(this.treeViewButton).toHaveAttribute('aria-pressed', 'true');
   }
 
-  async submitAddWbsNodeForm(): Promise<void> {
-    await this.click(this.addNodeCreateButton);
-    await this.page.waitForLoadState('networkidle', { timeout: 15000 });
+  async verifyListViewActive(): Promise<void> {
+    await expect(this.listViewButton).toHaveAttribute('aria-pressed', 'true');
   }
 
-  async cancelAddWbsNodeForm(): Promise<void> {
-    await this.click(this.addNodeCancelButton);
+  // ── Page element verifications ─────────────────────────────────────────────
+
+  async verifyPageHeader(projectName: string, projectCode: string): Promise<void> {
+    await expect(this.projectName).toContainText(projectName);
+    await expect(this.projectCode).toContainText(projectCode);
   }
 
-  async createWbsNode(code: string, name: string): Promise<void> {
-    await this.clickAddWbsNode();
-    await this.fillAddWbsNodeForm(code, name);
-    await this.submitAddWbsNodeForm();
+  async verifyTipBanner(): Promise<void> {
+    await this.verifyElementVisible(this.tipBanner);
   }
-
-  // ── Edit WBS Node form actions
-
-  async clickEditNodeByIndex(index: number = 0): Promise<void> {
-    await this.editNodeButtons.nth(index).click();
-  }
-
-  async editWbsNode(index: number, name: string, costAccount?: string): Promise<void> {
-    await this.clickEditNodeByIndex(index);
-    await this.editNodeNameInput.clear();
-    await this.fill(this.editNodeNameInput, name);
-    if (costAccount) {
-      await this.selectOption(this.editNodeCostAccountSelect, costAccount);
-    }
-    await this.click(this.editNodeSaveButton);
-    await this.page.waitForLoadState('networkidle', { timeout: 15000 });
-  }
-
-  async cancelEditWbsNode(): Promise<void> {
-    await this.click(this.editNodeCancelButton);
-  }
-
-  // ── Node tree actions
-
-  async clickAddChildNodeByIndex(index: number = 0): Promise<void> {
-    await this.addChildNodeButtons.nth(index).click();
-  }
-
-  async clickDeleteNodeByIndex(index: number = 0): Promise<void> {
-    await this.deleteNodeButtons.nth(index).click();
-  }
-
-  // ── Queries
-
-  async getWbsNodeCount(): Promise<number> {
-    return await this.editNodeButtons.count();
-  }
-
-  // ── Verifications
 
   async verifyWbsTabActive(): Promise<void> {
     await this.verifyElementVisible(this.wbsTab);
   }
 
-  async verifyWbsElements(): Promise<void> {
+  async verifySharedToolbar(): Promise<void> {
     await this.verifyElementVisible(this.applyTemplateButton);
     await this.verifyElementVisible(this.generateWithAiButton);
     await this.verifyElementVisible(this.addWbsNodeButton);
-    await this.verifyElementVisible(this.wbsHeading);
   }
 
-  // ── Generate WBS with AI dialog actions
+  async verifyTreeViewElements(): Promise<void> {
+    await this.verifyElementVisible(this.wbsHeading);
+    await this.verifySharedToolbar();
+  }
+
+  async verifyListViewElements(): Promise<void> {
+    await this.verifyElementVisible(this.listTable);
+    await this.verifyElementVisible(this.newPackageButton);
+  }
+
+  async verifyListTableHeaders(expectedHeaders: string[]): Promise<void> {
+    for (const header of expectedHeaders) {
+      await this.verifyElementVisible(
+        this.page.getByRole('columnheader', { name: header, exact: true }),
+      );
+    }
+  }
+
+  // ── Tree node helpers ──────────────────────────────────────────────────────
+
+  getTreeNodeByCode(code: string): Locator {
+    return this.page
+      .locator('div')
+      .filter({ hasText: code })
+      .filter({ has: this.page.getByRole('button', { name: 'Edit node' }) })
+      .first();
+  }
+
+  async verifyNodeExistsInTree(code: string): Promise<void> {
+    await expect(this.getTreeNodeByCode(code)).toBeVisible({ timeout: 10000 });
+  }
+
+  async verifyNodeNotExistsInTree(code: string): Promise<void> {
+    await expect(this.getTreeNodeByCode(code)).not.toBeVisible({ timeout: 10000 });
+  }
+
+  async getWbsNodeCount(): Promise<number> {
+    return await this.editNodeButtons.count();
+  }
+
+  // ── Add WBS Node (top-level) ───────────────────────────────────────────────
+
+  async clickAddWbsNode(): Promise<void> {
+    await this.addWbsNodeButton.dispatchEvent('click');
+    await this.addNodeFormLabel.waitFor({ state: 'visible', timeout: 10000 });
+  }
+
+  async verifyAddNodeFormVisible(): Promise<void> {
+    await this.verifyElementVisible(this.addNodeFormLabel);
+    await this.verifyElementVisible(this.addNodeCodeInput);
+    await this.verifyElementVisible(this.addNodeNameInput);
+    await this.verifyElementVisible(this.addNodeCreateButton);
+  }
+
+  async fillAddNodeForm(code: string, name: string): Promise<void> {
+    await this.fill(this.addNodeCodeInput, code);
+    await this.fill(this.addNodeNameInput, name);
+  }
+
+  async submitAddNodeForm(): Promise<void> {
+    await this.addNodeCreateButton.dispatchEvent('click');
+    await expect(this.addNodeFormLabel).not.toBeVisible({ timeout: 10000 });
+  }
+
+  async cancelAddNodeForm(): Promise<void> {
+    await this.addNodeCancelButton.dispatchEvent('click');
+    await expect(this.addNodeFormLabel).not.toBeVisible({ timeout: 5000 });
+  }
+
+  async createWbsNode(code: string, name: string): Promise<void> {
+    await this.clickAddWbsNode();
+    await this.fillAddNodeForm(code, name);
+    await this.submitAddNodeForm();
+  }
+
+  // ── Add child node ─────────────────────────────────────────────────────────
+
+  async clickAddChildNodeByCode(code: string): Promise<void> {
+    await this.getTreeNodeByCode(code)
+      .getByRole('button', { name: 'Add child node' })
+      .dispatchEvent('click');
+    await this.addChildFormLabel.waitFor({ state: 'visible', timeout: 10000 });
+  }
+
+  async verifyAddChildFormVisible(parentCode: string): Promise<void> {
+    await expect(this.addChildFormLabel).toContainText(parentCode);
+    await this.verifyElementVisible(this.addNodeCodeInput);
+    await this.verifyElementVisible(this.addNodeNameInput);
+  }
+
+  async submitAddChildForm(): Promise<void> {
+    await this.addNodeCreateButton.dispatchEvent('click');
+    await expect(this.addChildFormLabel).not.toBeVisible({ timeout: 10000 });
+  }
+
+  async cancelAddChildForm(): Promise<void> {
+    await this.addNodeCancelButton.dispatchEvent('click');
+    await expect(this.addChildFormLabel).not.toBeVisible({ timeout: 5000 });
+  }
+
+  async createChildNode(parentCode: string, code: string, name: string): Promise<void> {
+    await this.clickAddChildNodeByCode(parentCode);
+    await this.fillAddNodeForm(code, name);
+    await this.submitAddChildForm();
+  }
+
+  // ── Edit node ──────────────────────────────────────────────────────────────
+
+  async clickEditNodeByCode(code: string): Promise<void> {
+    await this.getTreeNodeByCode(code)
+      .getByRole('button', { name: 'Edit node' })
+      .dispatchEvent('click');
+    await this.editNodeFormLabel.waitFor({ state: 'visible', timeout: 10000 });
+  }
+
+  async verifyEditNodeFormVisible(): Promise<void> {
+    await this.verifyElementVisible(this.editNodeFormLabel);
+    await this.verifyElementVisible(this.editNodeNameInput);
+    await this.verifyElementVisible(this.editNodeCostAccountSelect);
+    await this.verifyElementVisible(this.editNodeSaveButton);
+  }
+
+  async fillEditNodeForm(name: string, costAccount?: string): Promise<void> {
+    await this.editNodeNameInput.clear();
+    await this.fill(this.editNodeNameInput, name);
+    if (costAccount) {
+      await this.selectOption(this.editNodeCostAccountSelect, costAccount);
+    }
+  }
+
+  async saveEditNode(): Promise<void> {
+    await this.editNodeSaveButton.dispatchEvent('click');
+    await expect(this.editNodeFormLabel).not.toBeVisible({ timeout: 10000 });
+  }
+
+  async cancelEditNode(): Promise<void> {
+    await this.editNodeCancelButton.dispatchEvent('click');
+    await expect(this.editNodeFormLabel).not.toBeVisible({ timeout: 5000 });
+  }
+
+  async editWbsNodeByCode(code: string, newName: string, costAccount?: string): Promise<void> {
+    await this.clickEditNodeByCode(code);
+    await this.fillEditNodeForm(newName, costAccount);
+    await this.saveEditNode();
+  }
+
+  async editWbsNode(index: number, name: string, costAccount?: string): Promise<void> {
+    await this.clickEditNodeByIndex(index);
+    await this.editNodeFormLabel.waitFor({ state: 'visible', timeout: 10000 });
+    await this.editNodeNameInput.clear();
+    await this.fill(this.editNodeNameInput, name);
+    if (costAccount) {
+      await this.selectOption(this.editNodeCostAccountSelect, costAccount);
+    }
+    await this.editNodeSaveButton.dispatchEvent('click');
+    await expect(this.editNodeFormLabel).not.toBeVisible({ timeout: 10000 });
+  }
+
+  // ── Delete node ────────────────────────────────────────────────────────────
+
+  async deleteNodeByCode(code: string): Promise<void> {
+    this.page.once('dialog', dialog => dialog.accept());
+    await this.getTreeNodeByCode(code)
+      .getByRole('button', { name: 'Delete node' })
+      .dispatchEvent('click');
+    await this.page.waitForTimeout(800);
+  }
+
+  // By index (legacy — prefer code-based methods above) ───────────────────────
+  async clickEditNodeByIndex(index: number = 0): Promise<void> {
+    await this.editNodeButtons.nth(index).dispatchEvent('click');
+  }
+
+  async clickAddChildNodeByIndex(index: number = 0): Promise<void> {
+    await this.addChildNodeButtons.nth(index).dispatchEvent('click');
+  }
+
+  async clickDeleteNodeByIndex(index: number = 0): Promise<void> {
+    this.page.once('dialog', dialog => dialog.accept());
+    await this.deleteNodeButtons.nth(index).dispatchEvent('click');
+    await this.page.waitForTimeout(800);
+  }
+
+  // ── Apply Template modal ───────────────────────────────────────────────────
+
+  async clickApplyTemplate(): Promise<void> {
+    await this.applyTemplateButton.dispatchEvent('click');
+    await this.applyTemplateHeading.waitFor({ state: 'visible', timeout: 10000 });
+  }
+
+  async verifyApplyTemplateModalVisible(): Promise<void> {
+    await this.verifyElementVisible(this.applyTemplateHeading);
+    await this.verifyElementVisible(this.templateBuildingButton);
+    await this.verifyElementVisible(this.templatePowerButton);
+    await this.verifyElementVisible(this.templateRoadButton);
+  }
+
+  async selectTemplate(templateName: 'Building' | 'Power' | 'Road'): Promise<void> {
+    const buttonMap = {
+      Building: this.templateBuildingButton,
+      Power:    this.templatePowerButton,
+      Road:     this.templateRoadButton,
+    };
+    await buttonMap[templateName].dispatchEvent('click');
+    await expect(this.applyTemplateHeading).not.toBeVisible({ timeout: 15000 });
+  }
+
+  async cancelApplyTemplate(): Promise<void> {
+    await this.cancelTemplateButton.dispatchEvent('click');
+    await expect(this.applyTemplateHeading).not.toBeVisible({ timeout: 5000 });
+  }
+
+  // ── Generate WBS with AI dialog ────────────────────────────────────────────
 
   async openGenerateWbsAiDialog(): Promise<void> {
-    await this.click(this.generateWithAiButton);
+    await this.generateWithAiButton.dispatchEvent('click');
     await this.generateWbsAiDialog.waitFor({ state: 'visible', timeout: 10000 });
   }
 
-  async clickFromScratch(): Promise<void> {
-    await this.click(this.fromScratchButton);
-  }
-
-  async clickFromDocument(): Promise<void> {
-    await this.click(this.fromDocumentButton);
-  }
-
-  async cancelGenerateWbsAiDialog(): Promise<void> {
-    await this.click(this.cancelWbsAiButton);
-    await this.generateWbsAiDialog.waitFor({ state: 'hidden', timeout: 10000 });
-  }
-
-  async closeGenerateWbsAiDialog(): Promise<void> {
-    await this.click(this.generateWbsAiCloseButton);
-    await this.generateWbsAiDialog.waitFor({ state: 'hidden', timeout: 10000 });
-  }
-
   async verifyGenerateWbsAiDialogOpen(): Promise<void> {
-    await this.verifyElementVisible(this.generateWbsAiDialog);
     await this.verifyElementVisible(this.generateWbsAiHeading);
     await this.verifyElementVisible(this.fromScratchButton);
     await this.verifyElementVisible(this.fromDocumentButton);
   }
 
+  async switchToFromScratchTab(): Promise<void> {
+    await this.fromScratchButton.dispatchEvent('click');
+    await this.wbsProjectTypeSelect.waitFor({ state: 'visible', timeout: 5000 });
+  }
+
+  async switchToFromDocumentTab(): Promise<void> {
+    await this.fromDocumentButton.dispatchEvent('click');
+    await this.wbsDocumentUploadInput.waitFor({ state: 'attached', timeout: 5000 });
+  }
+
   async verifyFromScratchModeElements(): Promise<void> {
     await this.verifyElementVisible(this.wbsProjectTypeSelect);
-    await this.verifyElementVisible(this.wbsDescriptionTextarea);
-    await this.verifyElementVisible(this.wbsAdditionalContextTextarea);
+    await this.verifyElementVisible(this.wbsDescribeInput);
+    await this.verifyElementVisible(this.wbsAdditionalContextInput);
     await this.verifyElementVisible(this.wbsTargetDepthSelect);
-    await this.verifyElementVisible(this.cancelWbsAiButton);
     await this.verifyElementVisible(this.generateWbsButton);
+    await this.verifyElementVisible(this.cancelWbsAiButton);
   }
+
+  async verifyFromDocumentModeElements(): Promise<void> {
+    await this.verifyElementVisible(this.generateFromDocumentWbsButton);
+    await this.verifyElementVisible(this.cancelWbsAiButton);
+  }
+
+  async cancelGenerateWbsAiDialog(): Promise<void> {
+    await this.cancelWbsAiButton.dispatchEvent('click');
+    await this.generateWbsAiDialog.waitFor({ state: 'hidden', timeout: 10000 });
+  }
+
+  async closeGenerateWbsAiDialog(): Promise<void> {
+    await this.generateWbsAiCloseButton.dispatchEvent('click');
+    await this.generateWbsAiDialog.waitFor({ state: 'hidden', timeout: 10000 });
+  }
+
+  // ── List view toolbar ──────────────────────────────────────────────────────
+
+  async clickNewPackage(): Promise<void> {
+    await this.newPackageButton.dispatchEvent('click');
+  }
+
+  async setGroupBy(option: '— none —' | 'Phase' | 'Parent WBS' | 'Contractor'): Promise<void> {
+    await this.groupBySelect.selectOption(option);
+  }
+
+  // ── List view stats ────────────────────────────────────────────────────────
+
+  async getListStatValue(stat: 'TOTAL' | 'DONE' | 'IN PROGRESS' | 'PLANNED' | 'AT RISK' | 'DELAYED'): Promise<string> {
+    const statMap: Record<string, Locator> = {
+      'TOTAL':       this.listStatTotal,
+      'DONE':        this.listStatDone,
+      'IN PROGRESS': this.listStatInProgress,
+      'PLANNED':     this.listStatPlanned,
+      'AT RISK':     this.listStatAtRisk,
+      'DELAYED':     this.listStatDelayed,
+    };
+    return (await statMap[stat].textContent()) ?? '';
+  }
+
+  async verifyListStatVisible(stat: 'TOTAL' | 'DONE' | 'IN PROGRESS' | 'PLANNED' | 'AT RISK' | 'DELAYED'): Promise<void> {
+    const statMap: Record<string, Locator> = {
+      'TOTAL':       this.listStatTotal,
+      'DONE':        this.listStatDone,
+      'IN PROGRESS': this.listStatInProgress,
+      'PLANNED':     this.listStatPlanned,
+      'AT RISK':     this.listStatAtRisk,
+      'DELAYED':     this.listStatDelayed,
+    };
+    await this.verifyElementVisible(statMap[stat]);
+  }
+
+  async verifyAllListStats(): Promise<void> {
+    await this.verifyElementVisible(this.listStatTotal);
+    await this.verifyElementVisible(this.listStatDone);
+    await this.verifyElementVisible(this.listStatInProgress);
+    await this.verifyElementVisible(this.listStatPlanned);
+    await this.verifyElementVisible(this.listStatAtRisk);
+    await this.verifyElementVisible(this.listStatDelayed);
+  }
+
+  // ── List view table helpers ────────────────────────────────────────────────
+
+  getListRowByCode(code: string): Locator {
+    return this.listTableRows.filter({ hasText: code });
+  }
+
+  async getListRowCount(): Promise<number> {
+    return await this.listTableRows.count();
+  }
+
+  async verifyRowExistsInList(code: string): Promise<void> {
+    await expect(this.getListRowByCode(code)).toBeVisible({ timeout: 10000 });
+  }
+
+  async verifyRowNotExistsInList(code: string): Promise<void> {
+    await expect(this.getListRowByCode(code)).not.toBeVisible({ timeout: 10000 });
+  }
+
+  async clickOpenActivitiesForPackage(code: string): Promise<void> {
+    await this.getListRowByCode(code)
+      .getByRole('button', { name: 'Open activities for this work package' })
+      .dispatchEvent('click');
+  }
+
+  // ── Backward-compat aliases ────────────────────────────────────────────────
+
+  async verifyWbsElements(): Promise<void> { await this.verifyTreeViewElements(); }
+  async fillAddWbsNodeForm(code: string, name: string): Promise<void> { await this.fillAddNodeForm(code, name); }
+  async submitAddWbsNodeForm(): Promise<void> { await this.submitAddNodeForm(); }
+  async cancelAddWbsNodeForm(): Promise<void> { await this.cancelAddNodeForm(); }
+  async cancelEditWbsNode(): Promise<void> { await this.cancelEditNode(); }
+  async clickFromScratch(): Promise<void> { await this.switchToFromScratchTab(); }
+  async clickFromDocument(): Promise<void> { await this.switchToFromDocumentTab(); }
 }

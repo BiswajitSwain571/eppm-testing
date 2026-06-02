@@ -4,6 +4,21 @@
     "staging":    { "projectId": "459e7dca-b5ca-4672-92d6-ebdc69ef5381", "projectCode": "TEST0001" },
     "production": { "projectId": "459e7dca-b5ca-4672-92d6-ebdc69ef5381", "projectCode": "TEST0001" }
   },
+  "page": {
+    "local":      { "projectId": "24d88599-0297-4430-b19b-a1cee5d98abb", "projectName": "TestE2E", "projectCode": "TEST001" },
+    "staging":    { "projectId": "24d88599-0297-4430-b19b-a1cee5d98abb", "projectName": "TestE2E", "projectCode": "TEST001" },
+    "production": { "projectId": "24d88599-0297-4430-b19b-a1cee5d98abb", "projectName": "TestE2E", "projectCode": "TEST001" }
+  },
+  "listViewHeaders": {
+    "local":      ["#", "Work Package / Task", "Contractor", "Start", "Dur", "Progress", "Budget", "Activities", "SPI", "CPI", "Days Behind", "Float", "Status"],
+    "staging":    ["#", "Work Package / Task", "Contractor", "Start", "Dur", "Progress", "Budget", "Activities", "SPI", "CPI", "Days Behind", "Float", "Status"],
+    "production": ["#", "Work Package / Task", "Contractor", "Start", "Dur", "Progress", "Budget", "Activities", "SPI", "CPI", "Days Behind", "Float", "Status"]
+  },
+  "templates": {
+    "local":      ["Building Construction Project", "Power Infrastructure Project", "Road Infrastructure Project"],
+    "staging":    ["Building Construction Project", "Power Infrastructure Project", "Road Infrastructure Project"],
+    "production": ["Building Construction Project", "Power Infrastructure Project", "Road Infrastructure Project"]
+  },
   "addNode": {
     "local":      { "code": "AUTO-WBS-001", "name": "Automation Top-Level WBS Node" },
     "staging":    { "code": "AUTO-WBS-001", "name": "Automation Top-Level WBS Node" },

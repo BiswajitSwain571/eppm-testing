@@ -7,7 +7,11 @@ export class ProjectGeneralExpensesPage extends BasePage {
   readonly projectCode: Locator;
   readonly openDashboardsButton: Locator;
 
-  // ── Tab navigation
+  // ── Breadcrumbs
+  readonly breadcrumbProjects: Locator;
+  readonly breadcrumbGeneralExpenses: Locator;
+
+  // ── Tab navigation (sub-nav label — not a button on this page)
   readonly generalExpensesTab: Locator;
 
   // ── Tip banner
@@ -30,13 +34,17 @@ export class ProjectGeneralExpensesPage extends BasePage {
   constructor(page: Page) {
     super(page);
 
-    // Header
-    this.projectName = page.locator('h1').first();
-    this.projectCode = page.locator('h1 + p').first();
+    // Header — h1 on this page is "General Expenses", not the project name
+    this.projectName          = page.locator('h1').first();
+    this.projectCode          = page.locator('h1 + p').first();
     this.openDashboardsButton = page.getByRole('button', { name: 'Open dashboards' });
 
-    // Tab navigation
-    this.generalExpensesTab = page.getByRole('button', { name: 'General Expenses', exact: true });
+    // Breadcrumbs (top app-bar navigation)
+    this.breadcrumbProjects         = page.getByRole('navigation', { name: 'Breadcrumbs' }).getByRole('link', { name: 'Projects' });
+    this.breadcrumbGeneralExpenses  = page.getByRole('navigation', { name: 'Breadcrumbs' }).getByText('General Expenses');
+
+    // Sub-nav current-page label (generic text, not a button)
+    this.generalExpensesTab = page.getByRole('navigation', { name: 'Breadcrumbs' }).getByText('General Expenses');
 
     // Tip banner
     this.tipBanner = page.locator('div').filter({ hasText: /Tip · Section G — General Expenses/ }).first();
@@ -45,15 +53,15 @@ export class ProjectGeneralExpensesPage extends BasePage {
     this.generalExpensesHeading = page.getByRole('heading', { name: 'General Expenses', level: 1 });
 
     // Plan Items section
-    this.planItemsHeading = page.getByRole('heading', { name: /Plan items/ });
-    this.planItemsTable = this.planItemsHeading.locator('xpath=../..').getByRole('table');
-    this.planTotalDisplay = page.locator('div, p, span').filter({ hasText: /Plan total/ }).first();
+    this.planItemsHeading  = page.getByRole('heading', { name: /Plan items/ });
+    this.planItemsTable    = this.planItemsHeading.locator('xpath=../..').getByRole('table');
+    this.planTotalDisplay  = page.locator('div, span').filter({ hasText: /Plan total/ }).first();
 
     // Monthly Actuals section
     this.monthlyActualsHeading = page.getByRole('heading', { name: 'Monthly actuals' });
-    this.monthInput = page.locator('input[type="month"]');
-    this.actualsTable = this.monthlyActualsHeading.locator('xpath=../..').getByRole('table');
-    this.actualsTotalDisplay = page.locator('div, p, span').filter({ hasText: /Actuals total|Monthly total|Total actuals/ }).first();
+    this.monthInput            = page.locator('input[type="month"]');
+    this.actualsTable          = this.monthlyActualsHeading.locator('xpath=../..').getByRole('table');
+    this.actualsTotalDisplay   = page.locator('div, span').filter({ hasText: /^Total:/ }).first();
   }
 
   // ── Navigation
@@ -198,6 +206,22 @@ export class ProjectGeneralExpensesPage extends BasePage {
     await this.verifyElementVisible(this.monthlyActualsHeading);
     await this.verifyElementVisible(this.actualsTable);
     await this.verifyElementVisible(this.monthInput);
+  }
+
+  async verifyPlanItemsTableHeaders(headers: string[]): Promise<void> {
+    for (const header of headers) {
+      await this.verifyElementVisible(
+        this.planItemsTable.getByRole('columnheader', { name: header }),
+      );
+    }
+  }
+
+  async verifyActualsTableHeaders(headers: string[]): Promise<void> {
+    for (const header of headers) {
+      await this.verifyElementVisible(
+        this.actualsTable.getByRole('columnheader', { name: header }),
+      );
+    }
   }
 
   async verifyPlanItemsCount(expectedCount: number): Promise<void> {

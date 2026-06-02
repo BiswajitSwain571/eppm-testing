@@ -1,0 +1,17 @@
+{
+  "page": {
+    "local":      { "projectId": "24d88599-0297-4430-b19b-a1cee5d98abb", "projectName": "TestE2E", "projectCode": "TEST001" },
+    "staging":    { "projectId": "24d88599-0297-4430-b19b-a1cee5d98abb", "projectName": "TestE2E", "projectCode": "TEST001" },
+    "production": { "projectId": "24d88599-0297-4430-b19b-a1cee5d98abb", "projectName": "TestE2E", "projectCode": "TEST001" }
+  },
+  "tableHeaders": {
+    "local":      { "headers": ["Date", "Material", "Unit", "Opening", "Received", "Consumed", "Closing", "Wastage %", "Issued By", "Received By", "Entered by", "Remarks", "Actions"] },
+    "staging":    { "headers": ["Date", "Material", "Unit", "Opening", "Received", "Consumed", "Closing", "Wastage %", "Issued By", "Received By", "Entered by", "Remarks", "Actions"] },
+    "production": { "headers": ["Date", "Material", "Unit", "Opening", "Received", "Consumed", "Closing", "Wastage %", "Issued By", "Received By", "Entered by", "Remarks", "Actions"] }
+  },
+  "enteredByRoleOptions": {
+    "local":      { "options": ["All roles", "SUPERVISOR", "STOREKEEPER", "SITE_MANAGER", "ENGINEER", "PROJECT_MANAGER", "FOREMAN"] },
+    "staging":    { "options": ["All roles", "SUPERVISOR", "STOREKEEPER", "SITE_MANAGER", "ENGINEER", "PROJECT_MANAGER", "FOREMAN"] },
+    "production": { "options": ["All roles", "SUPERVISOR", "STOREKEEPER", "SITE_MANAGER", "ENGINEER", "PROJECT_MANAGER", "FOREMAN"] }
+  }
+}

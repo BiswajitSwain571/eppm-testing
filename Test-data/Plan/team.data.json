@@ -1,0 +1,12 @@
+{
+  "page": {
+    "local":      { "projectId": "24d88599-0297-4430-b19b-a1cee5d98abb", "projectName": "TestE2E", "projectCode": "TEST001" },
+    "staging":    { "projectId": "24d88599-0297-4430-b19b-a1cee5d98abb", "projectName": "TestE2E", "projectCode": "TEST001" },
+    "production": { "projectId": "24d88599-0297-4430-b19b-a1cee5d98abb", "projectName": "TestE2E", "projectCode": "TEST001" }
+  },
+  "roles": {
+    "local":      ["Project Manager", "Construction Manager", "Site Manager", "Engineer", "Supervisor", "Quantity Surveyor", "Safety Officer"],
+    "staging":    ["Project Manager", "Construction Manager", "Site Manager", "Engineer", "Supervisor", "Quantity Surveyor", "Safety Officer"],
+    "production": ["Project Manager", "Construction Manager", "Site Manager", "Engineer", "Supervisor", "Quantity Surveyor", "Safety Officer"]
+  }
+}

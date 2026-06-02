@@ -7,7 +7,11 @@ export class ProjectDbsPage extends BasePage {
   readonly projectCode: Locator;
   readonly openDashboardsButton: Locator;
 
-  // ── Tab navigation (project-level)
+  // ── Breadcrumbs
+  readonly breadcrumbProjects: Locator;
+  readonly breadcrumbDbs: Locator;
+
+  // ── Tab navigation (sub-nav label — not a button on this page)
   readonly dbsTab: Locator;
 
   // ── Tip banner
@@ -116,15 +120,19 @@ export class ProjectDbsPage extends BasePage {
     this.projectCode = page.locator('h1 + p').first();
     this.openDashboardsButton = page.getByRole('button', { name: 'Open dashboards' });
 
-    // Project-level tab
-    this.dbsTab = page.getByRole('button', { name: 'DBS', exact: true });
+    // Breadcrumbs
+    this.breadcrumbProjects = page.getByRole('navigation', { name: 'Breadcrumbs' }).getByRole('link', { name: 'Projects' });
+    this.breadcrumbDbs      = page.getByRole('navigation', { name: 'Breadcrumbs' }).getByText('DBS');
+
+    // Sub-nav current-page label (generic text, not a button)
+    this.dbsTab = page.getByRole('navigation', { name: 'Breadcrumbs' }).getByText('DBS');
 
     // Tip banner
     this.tipBanner = page.locator('div').filter({ hasText: /Tip · Daily Balance Sheet \(DBS\)/ }).first();
 
     // Page header & date/period controls
     this.dbsHeading = page.getByRole('heading', { name: 'Daily Balance Sheet', level: 1 });
-    this.dbsSubtitle = page.locator('p').filter({ hasText: /Daily Balance Sheet.*supervisor.*engineer.*project rollup/ });
+    this.dbsSubtitle = page.locator('p').filter({ hasText: /supervisor.*engineer.*project rollup/ }).first();
     this.dateInput = page.getByText('Date').locator('xpath=..').getByRole('textbox');
     this.dayPeriodButton = page.getByRole('button', { name: 'Day', exact: true });
     this.weekPeriodButton = page.getByRole('button', { name: 'Week', exact: true });

@@ -1,8 +1,23 @@
 {
+  "page": {
+    "local":      { "projectId": "24d88599-0297-4430-b19b-a1cee5d98abb", "projectName": "TestE2E", "projectCode": "TEST001" },
+    "staging":    { "projectId": "24d88599-0297-4430-b19b-a1cee5d98abb", "projectName": "TestE2E", "projectCode": "TEST001" },
+    "production": { "projectId": "24d88599-0297-4430-b19b-a1cee5d98abb", "projectName": "TestE2E", "projectCode": "TEST001" }
+  },
   "project": {
-    "local":      { "projectId": "0ac16788-7074-4df6-8db7-914ead405b2d", "projectName": "DPR-DBS E2E Demo Run 2026-05-21", "projectCode": "DEMO-E2E-20260521" },
-    "staging":    { "projectId": "0ac16788-7074-4df6-8db7-914ead405b2d", "projectName": "DPR-DBS E2E Demo Run 2026-05-21", "projectCode": "DEMO-E2E-20260521" },
-    "production": { "projectId": "0ac16788-7074-4df6-8db7-914ead405b2d", "projectName": "DPR-DBS E2E Demo Run 2026-05-21", "projectCode": "DEMO-E2E-20260521" }
+    "local":      { "projectId": "24d88599-0297-4430-b19b-a1cee5d98abb", "projectName": "TestE2E", "projectCode": "TEST001" },
+    "staging":    { "projectId": "24d88599-0297-4430-b19b-a1cee5d98abb", "projectName": "TestE2E", "projectCode": "TEST001" },
+    "production": { "projectId": "24d88599-0297-4430-b19b-a1cee5d98abb", "projectName": "TestE2E", "projectCode": "TEST001" }
+  },
+  "planItemsHeaders": {
+    "local":      ["#", "Description", "Unit", "Rate", "Plan Qty", "Plan Amount", "Formula"],
+    "staging":    ["#", "Description", "Unit", "Rate", "Plan Qty", "Plan Amount", "Formula"],
+    "production": ["#", "Description", "Unit", "Rate", "Plan Qty", "Plan Amount", "Formula"]
+  },
+  "actualsHeaders": {
+    "local":      ["#", "Description", "Plan Amount", "Achieved Qty", "Achieved Amount", "Notes"],
+    "staging":    ["#", "Description", "Plan Amount", "Achieved Qty", "Achieved Amount", "Notes"],
+    "production": ["#", "Description", "Plan Amount", "Achieved Qty", "Achieved Amount", "Notes"]
   },
   "planItems": {
     "local": {
@@ -31,29 +46,8 @@
     }
   },
   "monthlyActuals": {
-    "local": {
-      "month": "2026-05",
-      "alternateMonth": "2026-06",
-      "editRowIndex": 2,
-      "achievedQty": 3,
-      "achievedAmount": 15000,
-      "notes": "Automation test note"
-    },
-    "staging": {
-      "month": "2026-05",
-      "alternateMonth": "2026-06",
-      "editRowIndex": 2,
-      "achievedQty": 3,
-      "achievedAmount": 15000,
-      "notes": "Automation test note"
-    },
-    "production": {
-      "month": "2026-05",
-      "alternateMonth": "2026-06",
-      "editRowIndex": 2,
-      "achievedQty": 3,
-      "achievedAmount": 15000,
-      "notes": "Automation test note"
-    }
+    "local":      { "editRowIndex": 2, "achievedQty": 3, "achievedAmount": 15000, "notes": "Automation test note" },
+    "staging":    { "editRowIndex": 2, "achievedQty": 3, "achievedAmount": 15000, "notes": "Automation test note" },
+    "production": { "editRowIndex": 2, "achievedQty": 3, "achievedAmount": 15000, "notes": "Automation test note" }
   }
 }

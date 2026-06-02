@@ -7,7 +7,11 @@ export class ProjectCapacityUtilPage extends BasePage {
   readonly projectCode: Locator;
   readonly openDashboardsButton: Locator;
 
-  // ── Tab navigation
+  // ── Breadcrumbs
+  readonly breadcrumbProjects: Locator;
+  readonly breadcrumbCapacityUtil: Locator;
+
+  // ── Tab navigation (sub-nav label — not a button on this page)
   readonly capacityUtilTab: Locator;
 
   // ── Tip banner & Info message
@@ -48,40 +52,40 @@ export class ProjectCapacityUtilPage extends BasePage {
   constructor(page: Page) {
     super(page);
 
-    // Header
-    this.projectName = page.locator('h1').first();
-    this.projectCode = page.locator('h1 + p').first();
+    // Header — h1 on this page is "Capacity Utilization", not the project name
+    this.projectName          = page.locator('h1').first();
+    this.projectCode          = page.locator('h1 + p').first();
     this.openDashboardsButton = page.getByRole('button', { name: 'Open dashboards' });
 
-    // Tab navigation
-    this.capacityUtilTab = page.getByRole('button', { name: 'Capacity Util.', exact: true });
+    // Breadcrumbs (top app-bar navigation)
+    this.breadcrumbProjects      = page.getByRole('navigation', { name: 'Breadcrumbs' }).getByRole('link', { name: 'Projects' });
+    this.breadcrumbCapacityUtil  = page.getByRole('navigation', { name: 'Breadcrumbs' }).getByText('Capacity Utilization');
 
-    // Tip banner (always present)
+    // Sub-nav current-page label (generic text, not a button)
+    this.capacityUtilTab = page.getByRole('navigation', { name: 'Breadcrumbs' }).getByText('Capacity Utilization');
+
+    // Tip banner
     this.tipBanner = page.locator('div').filter({ hasText: /Tip · Capacity Utilization/ }).first();
 
-    // Info message (always present, above filters)
-    this.infoMessage = page.locator('p, div').filter({
-      hasText: /This view is computed from Daily Outputs/,
-    }).first();
+    // Info message
+    this.infoMessage = page.locator('p').filter({ hasText: /This view is computed from Daily Outputs/ }).first();
 
     // Page header
-    this.capacityUtilHeading = page.getByRole('heading', { name: 'Capacity Utilization', level: 1 });
-    this.exportCsvButton = page.getByRole('button', { name: 'Export CSV' });
+    this.capacityUtilHeading  = page.getByRole('heading', { name: 'Capacity Utilization', level: 1 });
+    this.exportCsvButton      = page.getByRole('button', { name: 'Export CSV' });
     this.recordDailyOutputLink = page.getByRole('link', { name: 'Record Daily Output' });
 
-    // Filters
-    this.fromDateInput = page.locator('input[type="date"]').first();
-    this.toDateInput = page.locator('input[type="date"]').nth(1);
-    this.groupBySelect = page.getByText('Group By').locator('xpath=..').getByRole('combobox');
-    this.normTypeSelect = page.getByText('Norm Type').locator('xpath=..').getByRole('combobox');
+    // Filters — text-based locators to avoid relying on input[type="date"]
+    this.fromDateInput   = page.getByText('From').locator('xpath=..').getByRole('textbox');
+    this.toDateInput     = page.getByText('To').locator('xpath=..').getByRole('textbox');
+    this.groupBySelect   = page.getByText('Group By').locator('xpath=..').getByRole('combobox');
+    this.normTypeSelect  = page.getByText('Norm Type').locator('xpath=..').getByRole('combobox');
     this.supervisorSelect = page.getByText('Supervisor').locator('xpath=..').getByRole('combobox');
-    this.workDaysInput = page.locator('input[type="number"]').first();
-    this.compareButton = page.getByRole('button', { name: 'Compare' });
+    this.workDaysInput   = page.getByRole('spinbutton', { name: /Work days/ });
+    this.compareButton   = page.getByRole('button', { name: 'Compare' });
 
-    // Color band legend — exact text from live UI
-    this.colorBandLegend = page.locator('div, p').filter({
-      hasText: /Efficiency % color bands/,
-    }).first();
+    // Color band legend
+    this.colorBandLegend = page.locator('*').filter({ hasText: /Efficiency % color bands/ }).first();
 
     // Manpower Utilization section
     this.manpowerHeading = page.getByRole('heading', { name: 'Manpower Utilization', level: 3 });
@@ -94,9 +98,7 @@ export class ProjectCapacityUtilPage extends BasePage {
     this.manpowerTotalRow = this.manpowerTable.locator('tbody tr').filter({
       has: page.locator('td', { hasText: /^Total$/ }),
     });
-    this.manpowerEmptyState = page.locator('div, p').filter({
-      hasText: 'No manpower utilization data in this date range.',
-    }).first();
+    this.manpowerEmptyState = page.getByText('No manpower utilization data in this date range.');
 
     // Equipment Utilization section
     this.equipmentHeading = page.getByRole('heading', { name: 'Equipment Utilization', level: 3 });
@@ -109,9 +111,7 @@ export class ProjectCapacityUtilPage extends BasePage {
     this.equipmentTotalRow = this.equipmentTable.locator('tbody tr').filter({
       has: page.locator('td', { hasText: /^Total$/ }),
     });
-    this.equipmentEmptyState = page.locator('div, p').filter({
-      hasText: 'No equipment utilization data in this date range.',
-    }).first();
+    this.equipmentEmptyState = page.getByText('No equipment utilization data in this date range.');
   }
 
   // ── Navigation

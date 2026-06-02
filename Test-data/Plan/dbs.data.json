@@ -1,4 +1,9 @@
 {
+  "page": {
+    "local":      { "projectId": "24d88599-0297-4430-b19b-a1cee5d98abb", "projectName": "TestE2E", "projectCode": "TEST001" },
+    "staging":    { "projectId": "24d88599-0297-4430-b19b-a1cee5d98abb", "projectName": "TestE2E", "projectCode": "TEST001" },
+    "production": { "projectId": "24d88599-0297-4430-b19b-a1cee5d98abb", "projectName": "TestE2E", "projectCode": "TEST001" }
+  },
   "project": {
     "local":      { "projectId": "459e7dca-b5ca-4672-92d6-ebdc69ef5381", "projectCode": "TEST0001" },
     "staging":    { "projectId": "459e7dca-b5ca-4672-92d6-ebdc69ef5381", "projectCode": "TEST0001" },

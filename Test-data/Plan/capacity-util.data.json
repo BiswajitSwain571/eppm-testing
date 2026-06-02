@@ -1,18 +1,13 @@
 {
+  "page": {
+    "local":      { "projectId": "24d88599-0297-4430-b19b-a1cee5d98abb", "projectName": "TestE2E", "projectCode": "TEST001" },
+    "staging":    { "projectId": "24d88599-0297-4430-b19b-a1cee5d98abb", "projectName": "TestE2E", "projectCode": "TEST001" },
+    "production": { "projectId": "24d88599-0297-4430-b19b-a1cee5d98abb", "projectName": "TestE2E", "projectCode": "TEST001" }
+  },
   "project": {
-    "local":      { "projectId": "459e7dca-b5ca-4672-92d6-ebdc69ef5381", "projectName": "TestE2E", "projectCode": "TEST0001" },
-    "staging":    { "projectId": "459e7dca-b5ca-4672-92d6-ebdc69ef5381", "projectName": "TestE2E", "projectCode": "TEST0001" },
-    "production": { "projectId": "459e7dca-b5ca-4672-92d6-ebdc69ef5381", "projectName": "TestE2E", "projectCode": "TEST0001" }
-  },
-  "projectOmanKh": {
-    "local":      { "projectId": "c382cb00-4aaf-43aa-a44f-568a02fdaec8", "projectName": "OMAN-KH", "projectCode": "OMAN-KH" },
-    "staging":    { "projectId": "c382cb00-4aaf-43aa-a44f-568a02fdaec8", "projectName": "OMAN-KH", "projectCode": "OMAN-KH" },
-    "production": { "projectId": "c382cb00-4aaf-43aa-a44f-568a02fdaec8", "projectName": "OMAN-KH", "projectCode": "OMAN-KH" }
-  },
-  "projectNh16": {
-    "local":      { "projectId": "c73329de-09cc-4f3a-8bf1-05f893e0f5bb", "projectName": "NH16-BBSR-6L", "projectCode": "NH16-BBSR-6L" },
-    "staging":    { "projectId": "c73329de-09cc-4f3a-8bf1-05f893e0f5bb", "projectName": "NH16-BBSR-6L", "projectCode": "NH16-BBSR-6L" },
-    "production": { "projectId": "c73329de-09cc-4f3a-8bf1-05f893e0f5bb", "projectName": "NH16-BBSR-6L", "projectCode": "NH16-BBSR-6L" }
+    "local":      { "projectId": "24d88599-0297-4430-b19b-a1cee5d98abb", "projectName": "TestE2E", "projectCode": "TEST001" },
+    "staging":    { "projectId": "24d88599-0297-4430-b19b-a1cee5d98abb", "projectName": "TestE2E", "projectCode": "TEST001" },
+    "production": { "projectId": "24d88599-0297-4430-b19b-a1cee5d98abb", "projectName": "TestE2E", "projectCode": "TEST001" }
   },
   "dateFilter": {
     "local":      { "from": "2026-05-01", "to": "2026-05-31", "narrowFrom": "2026-05-21", "narrowTo": "2026-05-21" },
@@ -20,24 +15,9 @@
     "production": { "from": "2026-05-01", "to": "2026-05-31", "narrowFrom": "2026-05-21", "narrowTo": "2026-05-21" }
   },
   "filters": {
-    "local": {
-      "groupByOptions": ["Resource Type", "Specific Resource"],
-      "normTypeOptions": ["All", "Equipment", "Manpower"],
-      "workDays": 26,
-      "alternateWorkDays": 22
-    },
-    "staging": {
-      "groupByOptions": ["Resource Type", "Specific Resource"],
-      "normTypeOptions": ["All", "Equipment", "Manpower"],
-      "workDays": 26,
-      "alternateWorkDays": 22
-    },
-    "production": {
-      "groupByOptions": ["Resource Type", "Specific Resource"],
-      "normTypeOptions": ["All", "Equipment", "Manpower"],
-      "workDays": 26,
-      "alternateWorkDays": 22
-    }
+    "local":      { "groupByOptions": ["Resource Type", "Specific Resource"], "normTypeOptions": ["All", "Equipment", "Manpower"], "workDays": 26, "alternateWorkDays": 22 },
+    "staging":    { "groupByOptions": ["Resource Type", "Specific Resource"], "normTypeOptions": ["All", "Equipment", "Manpower"], "workDays": 26, "alternateWorkDays": 22 },
+    "production": { "groupByOptions": ["Resource Type", "Specific Resource"], "normTypeOptions": ["All", "Equipment", "Manpower"], "workDays": 26, "alternateWorkDays": 22 }
   },
   "tableColumns": {
     "local":      { "headers": ["Role", "Rate / Day", "For the Day", "For the Month", "Cumulative"] },
@@ -45,90 +25,18 @@
     "production": { "headers": ["Role", "Rate / Day", "For the Day", "For the Month", "Cumulative"] }
   },
   "demoProject": {
-    "local": {
-      "projectId": "0ac16788-7074-4df6-8db7-914ead405b2d",
-      "hasMnpData": true,
-      "hasEqData": true,
-      "tracksProductivity": false,
-      "supervisors": ["Biswa Tester", "Rahul Anand"],
-      "mnpRoles": ["Mason", "Helper"],
-      "eqRoles": ["Wheel Loader", "Excavator"]
-    },
-    "staging": {
-      "projectId": "0ac16788-7074-4df6-8db7-914ead405b2d",
-      "hasMnpData": true,
-      "hasEqData": true,
-      "tracksProductivity": false,
-      "supervisors": ["Biswa Tester", "Rahul Anand"],
-      "mnpRoles": ["Mason", "Helper"],
-      "eqRoles": ["Wheel Loader", "Excavator"]
-    },
-    "production": {
-      "projectId": "0ac16788-7074-4df6-8db7-914ead405b2d",
-      "hasMnpData": true,
-      "hasEqData": true,
-      "tracksProductivity": false,
-      "supervisors": ["Biswa Tester", "Rahul Anand"],
-      "mnpRoles": ["Mason", "Helper"],
-      "eqRoles": ["Wheel Loader", "Excavator"]
-    }
+    "local":      { "projectId": "0ac16788-7074-4df6-8db7-914ead405b2d", "hasMnpData": true, "hasEqData": true, "tracksProductivity": false, "supervisors": ["Biswa Tester", "Rahul Anand"], "mnpRoles": ["Mason", "Helper"], "eqRoles": ["Wheel Loader", "Excavator"] },
+    "staging":    { "projectId": "0ac16788-7074-4df6-8db7-914ead405b2d", "hasMnpData": true, "hasEqData": true, "tracksProductivity": false, "supervisors": ["Biswa Tester", "Rahul Anand"], "mnpRoles": ["Mason", "Helper"], "eqRoles": ["Wheel Loader", "Excavator"] },
+    "production": { "projectId": "0ac16788-7074-4df6-8db7-914ead405b2d", "hasMnpData": true, "hasEqData": true, "tracksProductivity": false, "supervisors": ["Biswa Tester", "Rahul Anand"], "mnpRoles": ["Mason", "Helper"], "eqRoles": ["Wheel Loader", "Excavator"] }
   },
   "omanKhProject": {
-    "local": {
-      "projectId": "c382cb00-4aaf-43aa-a44f-568a02fdaec8",
-      "hasMnpData": true,
-      "hasEqData": false,
-      "tracksProductivity": true,
-      "supervisors": ["Biswa Tester", "Rahul Anand"],
-      "mnpRoles": ["Mason", "Brickworker"],
-      "eqRoles": []
-    },
-    "staging": {
-      "projectId": "c382cb00-4aaf-43aa-a44f-568a02fdaec8",
-      "hasMnpData": true,
-      "hasEqData": false,
-      "tracksProductivity": true,
-      "supervisors": ["Biswa Tester", "Rahul Anand"],
-      "mnpRoles": ["Mason", "Brickworker"],
-      "eqRoles": []
-    },
-    "production": {
-      "projectId": "c382cb00-4aaf-43aa-a44f-568a02fdaec8",
-      "hasMnpData": true,
-      "hasEqData": false,
-      "tracksProductivity": true,
-      "supervisors": ["Biswa Tester", "Rahul Anand"],
-      "mnpRoles": ["Mason", "Brickworker"],
-      "eqRoles": []
-    }
+    "local":      { "projectId": "c382cb00-4aaf-43aa-a44f-568a02fdaec8", "hasMnpData": true, "hasEqData": false, "tracksProductivity": true, "supervisors": ["Biswa Tester", "Rahul Anand"], "mnpRoles": ["Mason", "Brickworker"], "eqRoles": [] },
+    "staging":    { "projectId": "c382cb00-4aaf-43aa-a44f-568a02fdaec8", "hasMnpData": true, "hasEqData": false, "tracksProductivity": true, "supervisors": ["Biswa Tester", "Rahul Anand"], "mnpRoles": ["Mason", "Brickworker"], "eqRoles": [] },
+    "production": { "projectId": "c382cb00-4aaf-43aa-a44f-568a02fdaec8", "hasMnpData": true, "hasEqData": false, "tracksProductivity": true, "supervisors": ["Biswa Tester", "Rahul Anand"], "mnpRoles": ["Mason", "Brickworker"], "eqRoles": [] }
   },
   "nh16Project": {
-    "local": {
-      "projectId": "c73329de-09cc-4f3a-8bf1-05f893e0f5bb",
-      "hasMnpData": false,
-      "hasEqData": false,
-      "tracksProductivity": false,
-      "supervisors": [],
-      "mnpRoles": [],
-      "eqRoles": []
-    },
-    "staging": {
-      "projectId": "c73329de-09cc-4f3a-8bf1-05f893e0f5bb",
-      "hasMnpData": false,
-      "hasEqData": false,
-      "tracksProductivity": false,
-      "supervisors": [],
-      "mnpRoles": [],
-      "eqRoles": []
-    },
-    "production": {
-      "projectId": "c73329de-09cc-4f3a-8bf1-05f893e0f5bb",
-      "hasMnpData": false,
-      "hasEqData": false,
-      "tracksProductivity": false,
-      "supervisors": [],
-      "mnpRoles": [],
-      "eqRoles": []
-    }
+    "local":      { "projectId": "c73329de-09cc-4f3a-8bf1-05f893e0f5bb", "hasMnpData": false, "hasEqData": false, "tracksProductivity": false, "supervisors": [], "mnpRoles": [], "eqRoles": [] },
+    "staging":    { "projectId": "c73329de-09cc-4f3a-8bf1-05f893e0f5bb", "hasMnpData": false, "hasEqData": false, "tracksProductivity": false, "supervisors": [], "mnpRoles": [], "eqRoles": [] },
+    "production": { "projectId": "c73329de-09cc-4f3a-8bf1-05f893e0f5bb", "hasMnpData": false, "hasEqData": false, "tracksProductivity": false, "supervisors": [], "mnpRoles": [], "eqRoles": [] }
   }
 }

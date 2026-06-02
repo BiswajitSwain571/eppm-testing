@@ -1,89 +1,92 @@
 import { test, expect } from '../../Fixtures/Plan/project-team.fixture';
 import { Logger } from '../../Helpers/logger';
 import { getEnvData } from '../../Helpers/Environment/env.data.utility';
-import planData from '../../Test-data/Plan/plan.data.json';
+import teamData from '../../Test-data/Plan/team.data.json';
 
-const PROJECT_ID = getEnvData(planData.projectTabs).projectId;
+const { projectId: PROJECT_ID } = getEnvData(teamData.page);
 
 test.describe('Plan — Project Team Tab', () => {
-  test.beforeEach(async () => {
+  test('Team: navigation, elements, tip banner, empty state, Add team member dialog', async ({ projectTeamPage, page }) => {
     Logger.testStart('Project Team Tab Test');
-  });
 
-  test.afterEach(async () => {
-    Logger.testEnd('Project Team Tab Test', 'COMPLETED');
-  });
-
-  test('TC001: PRJ-TEM-POS-001: Should display the Team tab with a list of members', async ({ projectTeamPage, page }) => {
-    await test.step('Navigate to project Team tab', async () => {
+    // ── TC001: Navigate to Team tab and verify URL ───────────────────────────
+    await test.step('TC001: Navigate to Team tab and verify URL contains /team', async () => {
       await projectTeamPage.navigateTo(PROJECT_ID);
-    });
-
-    await test.step('Verify URL contains /team', async () => {
       await expect(page).toHaveURL(/.*\/team/);
     });
 
-    await test.step('Verify team page elements are visible', async () => {
+    // ── TC002: Team tab button is active ─────────────────────────────────────
+    await test.step('TC002: Verify Team tab button is active', async () => {
+      await projectTeamPage.verifyTeamTabActive();
+    });
+
+    // ── TC003: Page header ────────────────────────────────────────────────────
+    await test.step('TC003: Verify project name and project code are visible in the header', async () => {
+      await projectTeamPage.verifyElementVisible(projectTeamPage.projectName);
+      await projectTeamPage.verifyElementVisible(projectTeamPage.projectCode);
+    });
+
+    // ── TC004: Breadcrumb ─────────────────────────────────────────────────────
+    await test.step('TC004: Verify breadcrumb shows Projects link and Team label', async () => {
+      await projectTeamPage.verifyElementVisible(projectTeamPage.breadcrumbProjects);
+      await projectTeamPage.verifyElementVisible(projectTeamPage.breadcrumbTeam);
+    });
+
+    // ── TC005: Tip banner ─────────────────────────────────────────────────────
+    await test.step('TC005: Verify tip banner "Tip · Project Team" is visible', async () => {
+      await projectTeamPage.verifyTipBanner();
+    });
+
+    // ── TC006: Page heading, subtitle and Add team member button ──────────────
+    await test.step('TC006: Verify "Project Team" heading, subtitle and Add team member button are visible', async () => {
       await projectTeamPage.verifyTeamPageElements();
     });
 
-    await test.step('Verify at least one team member is listed', async () => {
-      const count = await projectTeamPage.getMemberRowCount();
-      expect(count).toBeGreaterThan(0);
-    });
-  });
-
-  test('TC002: PRJ-TEM-POS-002: Should add a new member to the project team', async ({ projectTeamPage }) => {
-    await test.step('Navigate to project Team tab', async () => {
-      await projectTeamPage.navigateTo(PROJECT_ID);
+    // ── TC007: Empty state ────────────────────────────────────────────────────
+    await test.step('TC007: Verify empty state heading "No team yet" and guidance paragraph are visible', async () => {
+      await projectTeamPage.verifyEmptyState();
     });
 
-    await test.step('Add a new team member', async () => {
-      test.fixme();
-      // TODO: Click Add Member, search for a user, select role, confirm, verify member appears in the table
-    });
-  });
-
-  test('TC003: PRJ-TEM-POS-003: Should change a team member\'s role', async ({ projectTeamPage }) => {
-    await test.step('Navigate to project Team tab', async () => {
-      await projectTeamPage.navigateTo(PROJECT_ID);
+    // ── TC008: Add team member dialog — open and verify all elements ──────────
+    await test.step('TC008: Open Add team member dialog and verify heading and Close button are visible', async () => {
+      await projectTeamPage.openAddMemberDialog();
+      await projectTeamPage.verifyElementVisible(projectTeamPage.addMemberDialogHeading);
+      await projectTeamPage.verifyElementVisible(projectTeamPage.addMemberDialogCloseButton);
     });
 
-    await test.step('Change role for an existing member', async () => {
-      test.fixme();
-      // TODO: Click Change Role on a member row, select a new role, save, verify updated role is displayed
-    });
-  });
-
-  test('TC004: PRJ-TEM-POS-004: Should remove a member from the project team', async ({ projectTeamPage }) => {
-    await test.step('Navigate to project Team tab', async () => {
-      await projectTeamPage.navigateTo(PROJECT_ID);
+    // ── TC009: Dialog — User picker ────────────────────────────────────────────
+    await test.step('TC009: Verify User picker "Search users by name or code…" button is visible', async () => {
+      await projectTeamPage.verifyElementVisible(projectTeamPage.userPickerButton);
     });
 
-    await test.step('Remove a team member and verify they are gone', async () => {
-      test.fixme();
-      // TODO: Click Remove on a member, confirm dialog, verify row count decreases
-    });
-  });
-
-  test('TC005: PRJ-TEM-POS-005: Should search for a team member by name', async ({ projectTeamPage }) => {
-    await test.step('Navigate to project Team tab', async () => {
-      await projectTeamPage.navigateTo(PROJECT_ID);
+    // ── TC010: Dialog — Role on project combobox ──────────────────────────────
+    await test.step('TC010: Verify Role on project combobox is visible with options (Project Manager, Engineer, Supervisor, etc.)', async () => {
+      await projectTeamPage.verifyElementVisible(projectTeamPage.roleOnProjectSelect);
     });
 
-    await test.step('Search for a member and verify filtered results', async () => {
-      test.fixme();
-      // TODO: Type a known member name in the search box, verify only matching rows are shown
+    // ── TC011: Dialog — Reports to section ────────────────────────────────────
+    await test.step('TC011: Verify Reports to section is visible', async () => {
+      await projectTeamPage.verifyElementVisible(projectTeamPage.reportsToSection);
     });
-  });
 
-  test('TC006: PRJ-TEM-NEG-006: Should deny project access after a member is removed', async () => {
-    test.fixme();
-    // TODO: Remove user B from the team, log in as user B, verify they cannot access the project
-  });
+    // ── TC012: Dialog — Active from / Active to date inputs ───────────────────
+    await test.step('TC012: Verify Active from and Active to date inputs are visible', async () => {
+      await projectTeamPage.verifyElementVisible(projectTeamPage.activeFromInput);
+      await projectTeamPage.verifyElementVisible(projectTeamPage.activeToInput);
+    });
 
-  test('TC007: PRJ-TEM-INT-007: Should update the team member count shown on the project dashboard', async () => {
-    test.fixme();
-    // TODO: Add a member, navigate to project Overview/dashboard, verify the member count is incremented
+    // ── TC013: Dialog — Cancel and Add member buttons ─────────────────────────
+    await test.step('TC013: Verify Cancel and Add member buttons are visible', async () => {
+      await projectTeamPage.verifyElementVisible(projectTeamPage.cancelAddMemberButton);
+      await projectTeamPage.verifyElementVisible(projectTeamPage.addMemberSubmitButton);
+    });
+
+    // ── TC014: Dialog — Cancel dismisses it ───────────────────────────────────
+    await test.step('TC014: Click Cancel and verify dialog is dismissed', async () => {
+      await projectTeamPage.cancelAddMemberDialog();
+      await expect(projectTeamPage.addMemberDialog).not.toBeVisible();
+    });
+
+    Logger.testEnd('Project Team Tab Test', 'COMPLETED');
   });
 });

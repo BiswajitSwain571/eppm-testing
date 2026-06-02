@@ -1,0 +1,17 @@
+{
+  "page": {
+    "local":      { "projectId": "24d88599-0297-4430-b19b-a1cee5d98abb", "projectName": "TestE2E", "projectCode": "TEST001" },
+    "staging":    { "projectId": "24d88599-0297-4430-b19b-a1cee5d98abb", "projectName": "TestE2E", "projectCode": "TEST001" },
+    "production": { "projectId": "24d88599-0297-4430-b19b-a1cee5d98abb", "projectName": "TestE2E", "projectCode": "TEST001" }
+  },
+  "periodTable": {
+    "local":      { "headers": ["Period", "Budget (INR)", "Actual (INR)", "Variance (INR)", "Earned Value (INR)", "Planned Value (INR)"] },
+    "staging":    { "headers": ["Period", "Budget (INR)", "Actual (INR)", "Variance (INR)", "Earned Value (INR)", "Planned Value (INR)"] },
+    "production": { "headers": ["Period", "Budget (INR)", "Actual (INR)", "Variance (INR)", "Earned Value (INR)", "Planned Value (INR)"] }
+  },
+  "forecastOptions": {
+    "local":      { "options": ["Linear", "CPI-Based", "SPI×CPI Composite"] },
+    "staging":    { "options": ["Linear", "CPI-Based", "SPI×CPI Composite"] },
+    "production": { "options": ["Linear", "CPI-Based", "SPI×CPI Composite"] }
+  }
+}

@@ -7,6 +7,10 @@ export class ProjectBoqPage extends BasePage {
   readonly projectCode: Locator;
   readonly openDashboardsButton: Locator;
 
+  // ── Breadcrumbs
+  readonly breadcrumbProjects: Locator;
+  readonly breadcrumbBoq: Locator;
+
   // ── Tab navigation
   readonly boqTab: Locator;
 
@@ -64,6 +68,10 @@ export class ProjectBoqPage extends BasePage {
     this.projectName = page.locator('h1').first();
     this.projectCode = page.locator('h1 + p').first();
     this.openDashboardsButton = page.getByRole('button', { name: 'Open dashboards' });
+
+    // Breadcrumbs
+    this.breadcrumbProjects = page.getByRole('navigation', { name: 'Breadcrumbs' }).getByRole('link', { name: 'Projects' });
+    this.breadcrumbBoq      = page.getByRole('navigation', { name: 'Breadcrumbs' }).getByText('BOQ');
 
     // Tab navigation
     this.boqTab = page.getByRole('button', { name: 'BOQ', exact: true });
@@ -265,6 +273,14 @@ export class ProjectBoqPage extends BasePage {
     await this.verifyElementVisible(this.addFormBoqRateInput);
     await this.verifyElementVisible(this.addFormBudgetedRateInput);
     await this.verifyElementVisible(this.saveItemButton);
+  }
+
+  async verifyTableHeaders(expectedHeaders: string[]): Promise<void> {
+    for (const header of expectedHeaders) {
+      await this.verifyElementVisible(
+        this.page.getByRole('columnheader', { name: header }),
+      );
+    }
   }
 
   async verifyRowExists(itemNo: string): Promise<void> {

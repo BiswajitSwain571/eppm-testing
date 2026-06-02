@@ -7,7 +7,11 @@ export class ProjectDprPage extends BasePage {
   readonly projectCode: Locator;
   readonly openDashboardsButton: Locator;
 
-  // ── Tab navigation
+  // ── Breadcrumbs
+  readonly breadcrumbProjects: Locator;
+  readonly breadcrumbDpr: Locator;
+
+  // ── Tab navigation (sub-nav label — not a button on this page)
   readonly dprTab: Locator;
 
   // ── Tip banner
@@ -19,6 +23,9 @@ export class ProjectDprPage extends BasePage {
   readonly fromDateInput: Locator;
   readonly toDateInput: Locator;
   readonly refreshButton: Locator;
+
+  // ── Empty state
+  readonly emptyStateMessage: Locator;
 
   // ── DPR card list
   readonly dprCards: Locator;
@@ -55,6 +62,7 @@ export class ProjectDprPage extends BasePage {
   readonly manpowerTabButton: Locator;
   readonly equipmentTabButton: Locator;
   readonly materialTabButton: Locator;
+  readonly subContractorTabButton: Locator;
   readonly issuesTabButton: Locator;
 
   // ── Sub-tab add buttons
@@ -63,9 +71,10 @@ export class ProjectDprPage extends BasePage {
   readonly addMaterialButton: Locator;
   readonly addIssueButton: Locator;
 
-  // ── Other dialog actions
+  // ── Other dialog areas
   readonly safetyDelayButton: Locator;
   readonly addPhotosButton: Locator;
+  readonly summarySection: Locator;
   readonly saveDprButton: Locator;
   readonly cancelDprButton: Locator;
 
@@ -78,78 +87,88 @@ export class ProjectDprPage extends BasePage {
   constructor(page: Page) {
     super(page);
 
-    // Header
-    this.projectName = page.locator('h1').first();
-    this.projectCode = page.locator('h1 + p').first();
+    // Header — h1 on this page is "Daily Progress Report", not the project name
+    this.projectName          = page.locator('h1').first();
+    this.projectCode          = page.locator('h1 + p').first();
     this.openDashboardsButton = page.getByRole('button', { name: 'Open dashboards' });
 
-    // Tab navigation
-    this.dprTab = page.getByRole('button', { name: 'DPR', exact: true });
+    // Breadcrumbs (top app-bar navigation)
+    this.breadcrumbProjects = page.getByRole('navigation', { name: 'Breadcrumbs' }).getByRole('link', { name: 'Projects' });
+    this.breadcrumbDpr      = page.getByRole('navigation', { name: 'Breadcrumbs' }).getByText('DPR');
+
+    // Sub-nav current-page label (generic text, not a button)
+    this.dprTab = page.getByRole('navigation', { name: 'Breadcrumbs' }).getByText('DPR');
 
     // Tip banner
     this.tipBanner = page.locator('div').filter({ hasText: /Tip · Daily Progress Report/ }).first();
 
     // Page header & controls
-    this.dprHeading = page.getByRole('heading', { name: 'Daily Progress Report', level: 1 });
-    this.addDprButton = page.getByRole('button', { name: 'Add DPR' });
+    this.dprHeading    = page.getByRole('heading', { name: 'Daily Progress Report', level: 1 });
+    this.addDprButton  = page.getByRole('button', { name: 'Add DPR' });
     this.fromDateInput = page.getByText('From').locator('xpath=..').getByRole('textbox');
-    this.toDateInput = page.getByText('To').locator('xpath=..').getByRole('textbox');
+    this.toDateInput   = page.getByText('To').locator('xpath=..').getByRole('textbox');
     this.refreshButton = page.getByRole('button', { name: 'Refresh' });
 
-    // DPR card list (day-grouped cards)
-    this.dprCards = page.locator('article');
-    this.activityButtons = page.locator('article').getByRole('button');
+    // Empty state
+    this.emptyStateMessage = page.locator('p').filter({ hasText: /No daily progress logged in this range/ }).first();
+
+    // DPR card list
+    this.dprCards         = page.locator('article');
+    this.activityButtons  = page.locator('article').getByRole('button');
 
     // DPR card actions
-    this.editWorkFrontButton = page.getByRole('button', { name: 'Edit work front' });
+    this.editWorkFrontButton   = page.getByRole('button', { name: 'Edit work front' });
     this.deleteWorkFrontButton = page.getByRole('button', { name: 'Delete work front' });
 
-    // Add DPR dialog (scoped to the dialog element)
-    this.addDprDialog = page.getByRole('dialog', { name: 'Add DPR' });
-    this.dialogHeading = this.addDprDialog.getByRole('heading', { name: 'Add DPR', level: 2 });
-    this.dialogCloseButton = this.addDprDialog.getByRole('button', { name: 'Close' });
-    this.voiceFillButton = this.addDprDialog.getByRole('button', { name: 'Voice fill' });
-    this.supervisorSearchButton = this.addDprDialog.getByRole('button', { name: 'Search supervisor…' });
-    this.activitySearchButton = this.addDprDialog.getByRole('button', { name: 'Search activity…' });
-    this.activitySearchInput = this.addDprDialog.getByRole('textbox', { name: 'Search activity…' });
-    this.dprDateInput = this.addDprDialog.getByText('Date').locator('xpath=..').getByRole('textbox');
-    this.shiftSelect = this.addDprDialog.getByText('Shift').locator('xpath=..').getByRole('combobox');
-    this.contractorInput = this.addDprDialog.getByRole('textbox', { name: 'Lead contractor' });
-    this.weatherSelect = this.addDprDialog.getByText('Weather').locator('xpath=..').getByRole('combobox');
-    this.startTimeInput = this.addDprDialog.getByText('Start time').locator('xpath=..').getByRole('textbox');
-    this.endTimeInput = this.addDprDialog.getByText('End time').locator('xpath=..').getByRole('textbox');
-    this.boqItemButton = this.addDprDialog.getByRole('button', { name: /Optional — link to BOQ/ });
-    this.chainageFromInput = this.addDprDialog.getByRole('textbox', { name: '145+000' });
-    this.chainageToInput = this.addDprDialog.getByRole('textbox', { name: '145+200' });
-    this.sideSelect = this.addDprDialog.getByText('Side').locator('xpath=..').getByRole('combobox');
-    this.landmarkInput = this.addDprDialog.getByRole('textbox', { name: 'Near Main Road junction' });
-    this.workdoneQuantityInput = this.addDprDialog.getByRole('spinbutton').first();
-    this.unitSelect = this.addDprDialog.getByText('Unit').locator('xpath=..').getByRole('combobox');
-    this.remarksInput = this.addDprDialog.getByText('Remarks').locator('xpath=..').getByRole('textbox');
+    // Add DPR dialog (scoped to dialog element)
+    this.addDprDialog            = page.getByRole('dialog', { name: 'Add DPR' });
+    this.dialogHeading           = this.addDprDialog.getByRole('heading', { name: 'Add DPR', level: 2 });
+    this.dialogCloseButton       = this.addDprDialog.getByRole('button', { name: 'Close' });
+    this.voiceFillButton         = this.addDprDialog.getByRole('button', { name: 'Voice fill' });
+    this.supervisorSearchButton  = this.addDprDialog.getByRole('button', { name: 'Search supervisor…' });
+    this.activitySearchButton    = this.addDprDialog.getByRole('button', { name: 'Search activity…' });
+    this.activitySearchInput     = this.addDprDialog.getByRole('textbox', { name: 'Search activity…' });
+    this.dprDateInput            = this.addDprDialog.getByText('Date').locator('xpath=..').getByRole('textbox');
+    this.shiftSelect             = this.addDprDialog.getByText('Shift').locator('xpath=..').getByRole('combobox');
+    this.contractorInput         = this.addDprDialog.getByRole('textbox', { name: 'Lead contractor' });
+    this.weatherSelect           = this.addDprDialog.getByText('Weather').locator('xpath=..').getByRole('combobox');
+    this.startTimeInput          = this.addDprDialog.getByText('Start time').locator('xpath=..').getByRole('textbox');
+    this.endTimeInput            = this.addDprDialog.getByText('End time').locator('xpath=..').getByRole('textbox');
+    // BOQ button label changes depending on whether BOQ items are defined
+    this.boqItemButton           = this.addDprDialog.getByRole('button', { name: /BOQ/ });
+    this.chainageFromInput       = this.addDprDialog.getByRole('textbox', { name: '145+000' });
+    this.chainageToInput         = this.addDprDialog.getByRole('textbox', { name: '145+200' });
+    this.sideSelect              = this.addDprDialog.getByText('Side').locator('xpath=..').getByRole('combobox');
+    this.landmarkInput           = this.addDprDialog.getByRole('textbox', { name: 'Near Main Road junction' });
+    this.workdoneQuantityInput   = this.addDprDialog.getByRole('spinbutton').first();
+    this.unitSelect              = this.addDprDialog.getByText('Unit').locator('xpath=..').getByRole('combobox');
+    this.remarksInput            = this.addDprDialog.getByText('Remarks').locator('xpath=..').getByRole('textbox');
 
     // Sub-tabs
-    this.manpowerTabButton = this.addDprDialog.getByRole('button', { name: /Manpower/ });
-    this.equipmentTabButton = this.addDprDialog.getByRole('button', { name: /Equipment/ });
-    this.materialTabButton = this.addDprDialog.getByRole('button', { name: /Material/ });
-    this.issuesTabButton = this.addDprDialog.getByRole('button', { name: /Issues/ });
+    this.manpowerTabButton      = this.addDprDialog.getByRole('button', { name: /Manpower/ });
+    this.equipmentTabButton     = this.addDprDialog.getByRole('button', { name: /Equipment/ });
+    this.materialTabButton      = this.addDprDialog.getByRole('button', { name: /^Material/ });
+    this.subContractorTabButton = this.addDprDialog.getByRole('button', { name: /Sub-Contractor/ });
+    this.issuesTabButton        = this.addDprDialog.getByRole('button', { name: /Issues/ });
 
     // Sub-tab add buttons
-    this.addManpowerButton = this.addDprDialog.getByRole('button', { name: 'Add manpower' });
+    this.addManpowerButton  = this.addDprDialog.getByRole('button', { name: 'Add manpower' });
     this.addEquipmentButton = this.addDprDialog.getByRole('button', { name: 'Add equipment' });
-    this.addMaterialButton = this.addDprDialog.getByRole('button', { name: 'Add material' });
-    this.addIssueButton = this.addDprDialog.getByRole('button', { name: 'Add issue' });
+    this.addMaterialButton  = this.addDprDialog.getByRole('button', { name: 'Add material' });
+    this.addIssueButton     = this.addDprDialog.getByRole('button', { name: 'Add issue' });
 
-    // Other dialog actions
+    // Other dialog areas
     this.safetyDelayButton = this.addDprDialog.getByRole('button', { name: 'Safety & Delay' });
-    this.addPhotosButton = this.addDprDialog.getByRole('button', { name: 'Add photos' });
-    this.saveDprButton = this.addDprDialog.getByRole('button', { name: 'Save DPR' });
-    this.cancelDprButton = this.addDprDialog.getByRole('button', { name: 'Cancel' });
+    this.addPhotosButton   = this.addDprDialog.getByRole('button', { name: 'Add photos' });
+    this.summarySection    = this.addDprDialog.locator('div').filter({ hasText: /Day cost/ }).first();
+    this.saveDprButton     = this.addDprDialog.getByRole('button', { name: 'Save DPR' });
+    this.cancelDprButton   = this.addDprDialog.getByRole('button', { name: 'Cancel' });
 
     // Aliases
-    this.newDprButton = this.addDprButton;
-    this.dprTable = page.locator('article').first();
-    this.dprTableRows = page.locator('article button');
-    this.dateFilter = this.fromDateInput;
+    this.newDprButton  = this.addDprButton;
+    this.dprTable      = page.locator('article').first();
+    this.dprTableRows  = page.locator('article button');
+    this.dateFilter    = this.fromDateInput;
   }
 
   // ── Navigation
@@ -163,17 +182,17 @@ export class ProjectDprPage extends BasePage {
   // ── Dialog open / close
 
   async clickAddDpr(): Promise<void> {
-    await this.click(this.addDprButton);
+    await this.addDprButton.dispatchEvent('click');
     await this.addDprDialog.waitFor({ state: 'visible', timeout: 10000 });
   }
 
   async closeDprDialog(): Promise<void> {
-    await this.click(this.dialogCloseButton);
+    await this.dialogCloseButton.dispatchEvent('click');
     await this.addDprDialog.waitFor({ state: 'hidden', timeout: 10000 });
   }
 
   async cancelDprDialog(): Promise<void> {
-    await this.click(this.cancelDprButton);
+    await this.cancelDprButton.dispatchEvent('click');
     await this.addDprDialog.waitFor({ state: 'hidden', timeout: 10000 });
   }
 
@@ -186,7 +205,7 @@ export class ProjectDprPage extends BasePage {
     await this.page.waitForLoadState('networkidle', { timeout: 15000 });
   }
 
-  // ── Activity selection (click button → textbox appears → type → pick from dropdown)
+  // ── Activity selection
 
   async selectActivity(activityName: string): Promise<void> {
     await this.click(this.activitySearchButton);
@@ -214,19 +233,19 @@ export class ProjectDprPage extends BasePage {
     unit?: string;
     remarks?: string;
   }): Promise<void> {
-    if (data.date) await this.dprDateInput.fill(data.date);
-    if (data.shift) await this.selectOption(this.shiftSelect, data.shift);
-    if (data.contractor) await this.fill(this.contractorInput, data.contractor);
-    if (data.weather) await this.selectOption(this.weatherSelect, data.weather);
-    if (data.startTime) await this.fill(this.startTimeInput, data.startTime);
-    if (data.endTime) await this.fill(this.endTimeInput, data.endTime);
-    if (data.chainageFrom) await this.fill(this.chainageFromInput, data.chainageFrom);
-    if (data.chainageTo) await this.fill(this.chainageToInput, data.chainageTo);
-    if (data.side) await this.selectOption(this.sideSelect, data.side);
-    if (data.landmark) await this.fill(this.landmarkInput, data.landmark);
+    if (data.date)                     await this.dprDateInput.fill(data.date);
+    if (data.shift)                    await this.selectOption(this.shiftSelect, data.shift);
+    if (data.contractor)               await this.fill(this.contractorInput, data.contractor);
+    if (data.weather)                  await this.selectOption(this.weatherSelect, data.weather);
+    if (data.startTime)                await this.fill(this.startTimeInput, data.startTime);
+    if (data.endTime)                  await this.fill(this.endTimeInput, data.endTime);
+    if (data.chainageFrom)             await this.fill(this.chainageFromInput, data.chainageFrom);
+    if (data.chainageTo)               await this.fill(this.chainageToInput, data.chainageTo);
+    if (data.side)                     await this.selectOption(this.sideSelect, data.side);
+    if (data.landmark)                 await this.fill(this.landmarkInput, data.landmark);
     if (data.workdoneQuantity !== undefined) await this.workdoneQuantityInput.fill(String(data.workdoneQuantity));
-    if (data.unit) await this.selectOption(this.unitSelect, data.unit);
-    if (data.remarks) await this.fill(this.remarksInput, data.remarks);
+    if (data.unit)                     await this.selectOption(this.unitSelect, data.unit);
+    if (data.remarks)                  await this.fill(this.remarksInput, data.remarks);
   }
 
   async saveDpr(): Promise<void> {
@@ -234,8 +253,7 @@ export class ProjectDprPage extends BasePage {
     await this.page.waitForLoadState('networkidle', { timeout: 15000 });
   }
 
-  // ── Manpower section row helpers (active within Manpower tab)
-  // Table columns: Role · Category / Grade | Nos | Hrs | Shift | (delete)
+  // ── Manpower row helpers
 
   getManpowerRow(rowIndex: number = 0): Locator {
     return this.addDprDialog.locator('table').filter({
@@ -266,19 +284,12 @@ export class ProjectDprPage extends BasePage {
   async addManpowerRow(data: { nos?: number; hrs?: number; shift?: 'Day' | 'Night' } = {}): Promise<void> {
     await this.click(this.addManpowerButton);
     const rowIndex = (await this.addDprDialog.locator('table').locator('tbody tr').count()) - 1;
-    if (data.nos !== undefined) {
-      await this.getManpowerNosInput(rowIndex).fill(String(data.nos));
-    }
-    if (data.hrs !== undefined) {
-      await this.getManpowerHrsInput(rowIndex).fill(String(data.hrs));
-    }
-    if (data.shift) {
-      await this.selectOption(this.getManpowerShiftSelect(rowIndex), data.shift);
-    }
+    if (data.nos !== undefined)  await this.getManpowerNosInput(rowIndex).fill(String(data.nos));
+    if (data.hrs !== undefined)  await this.getManpowerHrsInput(rowIndex).fill(String(data.hrs));
+    if (data.shift)              await this.selectOption(this.getManpowerShiftSelect(rowIndex), data.shift);
   }
 
-  // ── Equipment section row helpers (active within Equipment tab)
-  // Table columns: Equipment · Make / Model | Fleet # | Ownership | Nos | Hrs | Shift | (delete)
+  // ── Equipment row helpers
 
   getEquipmentRow(rowIndex: number = 0): Locator {
     return this.addDprDialog.locator('table').filter({
@@ -317,25 +328,14 @@ export class ProjectDprPage extends BasePage {
   async addEquipmentRow(data: { fleetNo?: string; ownership?: string; nos?: number; hrs?: number; shift?: 'Day' | 'Night' } = {}): Promise<void> {
     await this.click(this.addEquipmentButton);
     const rowIndex = (await this.addDprDialog.locator('table').locator('tbody tr').count()) - 1;
-    if (data.fleetNo) {
-      await this.getEquipmentFleetInput(rowIndex).fill(data.fleetNo);
-    }
-    if (data.ownership) {
-      await this.selectOption(this.getEquipmentOwnershipSelect(rowIndex), data.ownership);
-    }
-    if (data.nos !== undefined) {
-      await this.getEquipmentNosInput(rowIndex).fill(String(data.nos));
-    }
-    if (data.hrs !== undefined) {
-      await this.getEquipmentHrsInput(rowIndex).fill(String(data.hrs));
-    }
-    if (data.shift) {
-      await this.selectOption(this.getEquipmentShiftSelect(rowIndex), data.shift);
-    }
+    if (data.fleetNo)              await this.getEquipmentFleetInput(rowIndex).fill(data.fleetNo);
+    if (data.ownership)            await this.selectOption(this.getEquipmentOwnershipSelect(rowIndex), data.ownership);
+    if (data.nos !== undefined)    await this.getEquipmentNosInput(rowIndex).fill(String(data.nos));
+    if (data.hrs !== undefined)    await this.getEquipmentHrsInput(rowIndex).fill(String(data.hrs));
+    if (data.shift)                await this.selectOption(this.getEquipmentShiftSelect(rowIndex), data.shift);
   }
 
-  // ── Material section row helpers (active within Material tab)
-  // Table columns: Material · Spec / Grade | Qty | (delete)
+  // ── Material row helpers
 
   getMaterialRow(rowIndex: number = 0): Locator {
     return this.addDprDialog.locator('table').filter({
@@ -363,8 +363,7 @@ export class ProjectDprPage extends BasePage {
     }
   }
 
-  // ── Issues section row helpers (active within Issues tab)
-  // Table columns: Title | Reason | Severity | Status | Assigned to | Description | (delete)
+  // ── Issues row helpers
 
   getIssueRow(rowIndex: number = 0): Locator {
     return this.addDprDialog.locator('table').filter({
@@ -409,10 +408,10 @@ export class ProjectDprPage extends BasePage {
   } = {}): Promise<void> {
     await this.click(this.addIssueButton);
     const rowIndex = (await this.addDprDialog.locator('table').locator('tbody tr').count()) - 1;
-    if (data.title) await this.getIssueTitleInput(rowIndex).fill(data.title);
-    if (data.reason) await this.selectOption(this.getIssueReasonSelect(rowIndex), data.reason);
-    if (data.severity) await this.selectOption(this.getIssueSeveritySelect(rowIndex), data.severity);
-    if (data.status) await this.selectOption(this.getIssueStatusSelect(rowIndex), data.status);
+    if (data.title)     await this.getIssueTitleInput(rowIndex).fill(data.title);
+    if (data.reason)    await this.selectOption(this.getIssueReasonSelect(rowIndex), data.reason);
+    if (data.severity)  await this.selectOption(this.getIssueSeveritySelect(rowIndex), data.severity);
+    if (data.status)    await this.selectOption(this.getIssueStatusSelect(rowIndex), data.status);
     if (data.description) await this.getIssueDescriptionInput(rowIndex).fill(data.description);
   }
 
@@ -444,8 +443,7 @@ export class ProjectDprPage extends BasePage {
   }
 
   async getManpowerRowCount(): Promise<number> {
-    const rows = await this.addDprDialog.locator('table').locator('tbody tr').count();
-    return rows;
+    return await this.addDprDialog.locator('table').locator('tbody tr').count();
   }
 
   // ── Verifications
@@ -478,6 +476,7 @@ export class ProjectDprPage extends BasePage {
     await this.verifyElementVisible(this.manpowerTabButton);
     await this.verifyElementVisible(this.equipmentTabButton);
     await this.verifyElementVisible(this.materialTabButton);
+    await this.verifyElementVisible(this.subContractorTabButton);
     await this.verifyElementVisible(this.issuesTabButton);
     await this.verifyElementVisible(this.saveDprButton);
     await this.verifyElementVisible(this.cancelDprButton);
