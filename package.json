@@ -15,6 +15,7 @@
     "test:login": "playwright test --project=login",
     "test:admin": "playwright test --project=admin",
     "test:plan": "playwright test --project=plan",
+    "test:projects": "playwright test --project=projects",
     "test:execute": "playwright test --project=execute",
     "test:resources": "playwright test --project=resources",
     "test:master-data": "playwright test --project=master-data",

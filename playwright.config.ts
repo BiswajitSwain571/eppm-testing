@@ -47,10 +47,17 @@ export default defineConfig({
       use: chrome,
     },
 
-    // ── Plan ─────────────────────────────────────────────────────────────────
+    // ── Plan (programme-level pages: dashboard, portfolios, EPS, OBS, tasks) ─
     {
       name: 'plan',
       testMatch: 'tests/Plan/**/*.spec.ts',
+      use: chrome,
+    },
+
+    // ── Projects (individual project tab specs) ───────────────────────────────
+    {
+      name: 'projects',
+      testMatch: 'tests/Projects/**/*.spec.ts',
       use: chrome,
     },
 
