@@ -122,5 +122,10 @@
     "local":      { "activityCode": "AUTO-ACT-01", "activityName": "Automation Test Activity", "activityType": "Task Dependent", "startDate": "2026-06-01", "finishDate": "2026-06-30" },
     "staging":    { "activityCode": "AUTO-ACT-01", "activityName": "Automation Test Activity", "activityType": "Task Dependent", "startDate": "2026-06-01", "finishDate": "2026-06-30" },
     "production": { "activityCode": "AUTO-ACT-01", "activityName": "Automation Test Activity", "activityType": "Task Dependent", "startDate": "2026-06-01", "finishDate": "2026-06-30" }
+  },
+  "overviewProject": {
+    "local":      { "projectId": "24d88599-0297-4430-b19b-a1cee5d98abb", "projectName": "TestE2E", "projectCode": "TEST001" },
+    "staging":    { "projectId": "24d88599-0297-4430-b19b-a1cee5d98abb", "projectName": "TestE2E", "projectCode": "TEST001" },
+    "production": { "projectId": "24d88599-0297-4430-b19b-a1cee5d98abb", "projectName": "TestE2E", "projectCode": "TEST001" }
   }
 }

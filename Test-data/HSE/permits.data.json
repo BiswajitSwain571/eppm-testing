@@ -1,0 +1,43 @@
+{
+  "permits": {
+    "local": {
+      "expectedHeading": "Workers Permit Dashboard",
+      "tableHeaders": ["Permit No", "Title", "Type", "Project", "Issued To", "Valid From", "Valid To", "Status", "Actions"],
+      "statusFilters": ["All", "Active", "Pending", "Expired", "Revoked", "Rejected"],
+      "permitTypes": ["Hot Work", "Cold Work", "Confined Space", "Electrical", "Working at Height", "Excavation"],
+      "newPermit": {
+        "title": "Test Hot Work Permit",
+        "type": "Hot Work",
+        "issuedTo": "Test Worker",
+        "location": "Block A - Level 2",
+        "notes": "Automated test permit"
+      }
+    },
+    "staging": {
+      "expectedHeading": "Workers Permit Dashboard",
+      "tableHeaders": ["Permit No", "Title", "Type", "Project", "Issued To", "Valid From", "Valid To", "Status", "Actions"],
+      "statusFilters": ["All", "Active", "Pending", "Expired", "Revoked", "Rejected"],
+      "permitTypes": ["Hot Work", "Cold Work", "Confined Space", "Electrical", "Working at Height", "Excavation"],
+      "newPermit": {
+        "title": "Test Hot Work Permit",
+        "type": "Hot Work",
+        "issuedTo": "Test Worker",
+        "location": "Block A - Level 2",
+        "notes": "Automated test permit"
+      }
+    },
+    "production": {
+      "expectedHeading": "Workers Permit Dashboard",
+      "tableHeaders": ["Permit No", "Title", "Type", "Project", "Issued To", "Valid From", "Valid To", "Status", "Actions"],
+      "statusFilters": ["All", "Active", "Pending", "Expired", "Revoked", "Rejected"],
+      "permitTypes": ["Hot Work", "Cold Work", "Confined Space", "Electrical", "Working at Height", "Excavation"],
+      "newPermit": {
+        "title": "Test Hot Work Permit",
+        "type": "Hot Work",
+        "issuedTo": "Test Worker",
+        "location": "Block A - Level 2",
+        "notes": "Automated test permit"
+      }
+    }
+  }
+}

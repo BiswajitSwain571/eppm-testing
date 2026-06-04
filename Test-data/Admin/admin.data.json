@@ -75,8 +75,8 @@
     "production": { "expectedHeading": "User Defined Fields", "entityFilters": ["Activity", "Resource Assignment", "WBS", "Project"], "scopeFilters": ["Global (org-wide)", "Per-project"] }
   },
   "settings": {
-    "local":      { "expectedHeading": "Settings", "tabs": ["Global Settings", "Currencies", "AI Providers"] },
-    "staging":    { "expectedHeading": "Settings", "tabs": ["Global Settings", "Currencies", "AI Providers"] },
-    "production": { "expectedHeading": "Settings", "tabs": ["Global Settings", "Currencies", "AI Providers"] }
+    "local":      { "expectedHeading": "Settings", "tabs": ["Global Settings", "Currencies", "AI Providers", "Themes"], "currencyTableHeaders": ["Code", "Name", "Symbol", "Exchange Rate", "Actions"] },
+    "staging":    { "expectedHeading": "Settings", "tabs": ["Global Settings", "Currencies", "AI Providers", "Themes"], "currencyTableHeaders": ["Code", "Name", "Symbol", "Exchange Rate", "Actions"] },
+    "production": { "expectedHeading": "Settings", "tabs": ["Global Settings", "Currencies", "AI Providers", "Themes"], "currencyTableHeaders": ["Code", "Name", "Symbol", "Exchange Rate", "Actions"] }
   }
 }
