@@ -27,12 +27,6 @@ export default defineConfig({
   },
 
   projects: [
-    // ── All tests (default) ──────────────────────────────────────────────────
-    {
-      name: 'all',
-      use: chrome,
-    },
-
     // ── Login ────────────────────────────────────────────────────────────────
     {
       name: 'login',

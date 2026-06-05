@@ -150,6 +150,7 @@ export class OBSPage extends BasePage {
 
   async deleteNode(nodeCode: string): Promise<void> {
     await this.clickNode(nodeCode);
+    this.page.once('dialog', dialog => dialog.accept());
     await this.click(this.nodeDetailsDeleteButton);
     await this.page.waitForTimeout(2000);
   }

@@ -158,14 +158,13 @@ export class CalendarsPage extends BasePage {
     }
 
     await this.click(this.createCalendarButton);
-    // networkidle ensures the list has refreshed before we check for the new row
-    await this.page.waitForLoadState('networkidle', { timeout: 15000 });
+    await this.page.waitForURL(/\/admin\/calendars$/, { timeout: 15000 });
 
-    await this.verifyCalendarInTable(data.name);
+    await this.verifyCalendarInTable(data.code);
   }
 
-  async verifyCalendarInTable(name: string): Promise<void> {
-    const row = this.tableRows.filter({ hasText: name });
+  async verifyCalendarInTable(identifier: string): Promise<void> {
+    const row = this.tableRows.filter({ hasText: identifier }).first();
     await this.verifyElementVisible(row);
   }
 

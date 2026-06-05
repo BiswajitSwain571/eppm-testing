@@ -49,6 +49,27 @@ export class ResourceRolesPage extends BasePage {
   readonly breadcrumbHome: Locator;
   readonly breadcrumbAdmin: Locator;
 
+  // ── Configure Rates / Variants detail page ────────────────────────────────
+  readonly backToRolesLink: Locator;
+
+  // Manpower — "Add Rate" form
+  readonly addRateButton: Locator;
+  readonly rateCategorySelect: Locator;
+  readonly rateGradeSelect: Locator;
+
+  // Equipment / Material — "Add Variant" form (shared where labels match)
+  readonly addVariantButton: Locator;
+  readonly variantMakeInput: Locator;        // Equipment only
+  readonly variantModelInput: Locator;       // Equipment only
+  readonly variantStdOutputInput: Locator;   // Equipment only, optional
+  readonly variantSpecGradeInput: Locator;   // Material only
+
+  // Shared by all three variant/rate forms
+  readonly rateUnitSelect: Locator;
+  readonly rateValueInput: Locator;
+  readonly rateCreateButton: Locator;
+  readonly rateCancelButton: Locator;
+
   constructor(page: Page) {
     super(page);
 
@@ -92,6 +113,20 @@ export class ResourceRolesPage extends BasePage {
 
     this.breadcrumbHome  = page.getByRole('navigation', { name: 'Breadcrumbs' }).getByRole('link', { name: 'Home' });
     this.breadcrumbAdmin = page.getByRole('navigation', { name: 'Breadcrumbs' }).getByRole('link', { name: 'Admin' });
+
+    this.backToRolesLink       = page.getByRole('link', { name: 'Back to roles' });
+    this.addRateButton         = page.getByRole('button', { name: 'Add Rate' });
+    this.rateCategorySelect    = page.getByRole('combobox', { name: 'Category *' });
+    this.rateGradeSelect       = page.getByRole('combobox', { name: 'Grade *' });
+    this.addVariantButton      = page.getByRole('button', { name: 'Add Variant' });
+    this.variantMakeInput      = page.getByRole('textbox', { name: 'Make *' });
+    this.variantModelInput     = page.getByRole('textbox', { name: 'Model *' });
+    this.variantStdOutputInput = page.getByRole('spinbutton', { name: /Standard Output/ });
+    this.variantSpecGradeInput = page.getByRole('textbox', { name: 'Spec / Grade *' });
+    this.rateUnitSelect        = page.getByRole('combobox', { name: 'Unit *' });
+    this.rateValueInput        = page.getByRole('spinbutton', { name: 'Rate *' });
+    this.rateCreateButton      = page.getByRole('button', { name: 'Create' });
+    this.rateCancelButton      = page.getByRole('button', { name: 'Cancel' });
   }
 
   // ── Navigation ─────────────────────────────────────────────────────────────
@@ -252,5 +287,121 @@ export class ResourceRolesPage extends BasePage {
     this.page.once('dialog', dialog => dialog.accept());
     await this.getRowByCode(code).getByRole('button', { name: 'Delete' }).dispatchEvent('click');
     await this.page.waitForTimeout(800);
+  }
+
+  // ── Configure Rates ────────────────────────────────────────────────────────
+  async clickConfigureRatesByCode(code: string): Promise<void> {
+    await this.getRowByCode(code).getByRole('link', { name: 'Configure rates' }).click();
+    await this.page.waitForLoadState('load');
+    await this.page.waitForTimeout(500);
+  }
+
+  async verifyRatesPageHeading(type: 'Manpower' | 'Equipment' | 'Material'): Promise<void> {
+    const headingMap: Record<string, string> = {
+      Manpower: 'Manpower Rates',
+      Equipment: 'Equipment Variants',
+      Material: 'Material Variants',
+    };
+    await this.verifyElementVisible(
+      this.page.getByRole('heading', { name: headingMap[type], level: 3 })
+    );
+  }
+
+  async clickAddRateButton(): Promise<void> {
+    await this.click(this.addRateButton);
+    await this.rateCategorySelect.waitFor({ state: 'visible', timeout: 10000 });
+  }
+
+  async clickAddVariantButton(): Promise<void> {
+    await this.click(this.addVariantButton);
+    await this.rateCreateButton.waitFor({ state: 'visible', timeout: 10000 });
+  }
+
+  async fillEquipmentVariantForm(data: {
+    make: string;
+    model: string;
+    unit?: string;
+    rate: string;
+  }): Promise<void> {
+    await this.fill(this.variantMakeInput, data.make);
+    await this.fill(this.variantModelInput, data.model);
+    if (data.unit) await this.rateUnitSelect.selectOption({ label: data.unit });
+    await this.rateValueInput.fill(data.rate);
+  }
+
+  async fillMaterialVariantForm(data: {
+    spec: string;
+    unit?: string;
+    rate: string;
+  }): Promise<void> {
+    await this.fill(this.variantSpecGradeInput, data.spec);
+    if (data.unit) await this.rateUnitSelect.selectOption({ label: data.unit });
+    await this.rateValueInput.fill(data.rate);
+  }
+
+  async verifyEquipmentVariantRowExists(make: string): Promise<void> {
+    await this.verifyElementVisible(
+      this.page.locator('table tbody tr').filter({ hasText: make })
+    );
+  }
+
+  async verifyMaterialVariantRowExists(spec: string): Promise<void> {
+    await this.verifyElementVisible(
+      this.page.locator('table tbody tr').filter({ hasText: spec })
+    );
+  }
+
+  async fillRateForm(data: {
+    category?: string;
+    grade?: string;
+    unit?: string;
+    rate: string;
+  }): Promise<void> {
+    if (data.category) {
+      await this.rateCategorySelect.selectOption({ label: data.category });
+    } else {
+      await this.rateCategorySelect.selectOption({ index: 1 });
+    }
+    if (data.grade) {
+      await this.rateGradeSelect.selectOption({ label: data.grade });
+    } else {
+      await this.rateGradeSelect.selectOption({ index: 1 });
+    }
+    if (data.unit) {
+      await this.rateUnitSelect.selectOption({ label: data.unit });
+    }
+    await this.rateValueInput.fill(data.rate);
+  }
+
+  async getSelectedRateCategory(): Promise<string> {
+    return await this.rateCategorySelect.evaluate(
+      (el: HTMLSelectElement) => el.options[el.selectedIndex]?.text ?? ''
+    );
+  }
+
+  async submitRateForm(): Promise<void> {
+    await this.click(this.rateCreateButton);
+    await this.page.waitForTimeout(1000);
+  }
+
+  getRateRowByCategory(category: string): Locator {
+    return this.page.locator('table tbody tr').filter({ hasText: category });
+  }
+
+  async verifyRateRowExists(category: string): Promise<void> {
+    await this.verifyElementVisible(this.getRateRowByCategory(category));
+  }
+
+  async deleteRateByCategory(category: string): Promise<void> {
+    this.page.once('dialog', d => d.accept());
+    await this.getRateRowByCategory(category)
+      .getByRole('button', { name: 'Delete' })
+      .dispatchEvent('click');
+    await this.page.waitForTimeout(800);
+  }
+
+  async clickBackToRoles(): Promise<void> {
+    await this.click(this.backToRolesLink);
+    await this.tableRows.first().waitFor({ state: 'visible', timeout: 15000 });
   }
 }

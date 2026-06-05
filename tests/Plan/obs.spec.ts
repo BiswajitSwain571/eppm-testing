@@ -12,86 +12,107 @@ test.describe('Plan — OBS', () => {
     Logger.testEnd('OBS Test', 'COMPLETED');
   });
 
-  test('TC001: Should navigate to OBS page and verify all page elements are present', async ({ obsPage, page }) => {
-    await obsPage.navigateToOBS();
-    await expect(page).toHaveURL(/.*\/obs/);
-    await obsPage.verifyPageHeading();
-    await obsPage.verifySectionHeading();
-    await obsPage.verifyTipParagraph();
-    await obsPage.verifyToolbarButtonsVisible();
-    await obsPage.verifySearchInputVisible();
-    await obsPage.verifyAllPageElements();
+  test('TC001: Should display OBS page with all elements and verify form open/cancel behaviour', async ({ obsPage, page }) => {
+    await test.step('Navigate to OBS page', async () => {
+      await obsPage.navigateToOBS();
+      await expect(page).toHaveURL(/.*\/obs/);
+    });
+
+    await test.step('Verify page heading and tip', async () => {
+      await obsPage.verifyPageHeading();
+      await obsPage.verifySectionHeading();
+      await obsPage.verifyTipParagraph();
+    });
+
+    await test.step('Verify toolbar buttons and search input', async () => {
+      await obsPage.verifyToolbarButtonsVisible();
+      await obsPage.verifySearchInputVisible();
+    });
+
+    await test.step('Verify node form opens when Add Root Node is clicked', async () => {
+      await obsPage.clickAddRootNode();
+      await obsPage.verifyNodeFormOpen();
+    });
+
+    await test.step('Verify node form closes when Cancel is clicked', async () => {
+      await obsPage.cancelNodeForm();
+      await obsPage.verifyNodeFormClosed();
+    });
   });
 
-  test('TC002: Should open the node form when Add Root Node is clicked', async ({ obsPage }) => {
-    await obsPage.navigateToOBS();
-    await obsPage.clickAddRootNode();
-    await obsPage.verifyNodeFormOpen();
-  });
-
-  test('TC003: Should close the node form when Cancel is clicked', async ({ obsPage }) => {
-    await obsPage.navigateToOBS();
-    await obsPage.clickAddRootNode();
-    await obsPage.verifyNodeFormOpen();
-    await obsPage.cancelNodeForm();
-    await obsPage.verifyNodeFormClosed();
-  });
-
-  test('TC004: Should create the Construction Organization root OBS node', async ({ obsPage }) => {
+  test('TC002: Should create parent and child OBS nodes', async ({ obsPage }) => {
     const { constructionNodes } = getEnvData(obsData);
-    const { root } = constructionNodes;
-    const uniqueCode = `${root.code}-${Date.now().toString().slice(-6)}`;
-
-    await obsPage.navigateToOBS();
-    await obsPage.clickAddRootNode();
-    await obsPage.fillNodeForm({ code: uniqueCode, name: root.name, description: root.description });
-    await obsPage.saveNodeForm();
-    await obsPage.verifyNodeInTree(root.name);
-  });
-
-  test('TC005: Should create Engineering Department as a child of Construction Organization', async ({ obsPage }) => {
-    const { constructionNodes } = getEnvData(obsData);
-    const { root, engineering } = constructionNodes;
+    const { root, engineering, projectManagement } = constructionNodes;
     const suffix = Date.now().toString().slice(-6);
+    const rootCode = `${root.code}-${suffix}`;
 
-    await obsPage.navigateToOBS();
-    await obsPage.clickAddRootNode();
-    await obsPage.fillNodeForm({ code: `${root.code}-${suffix}`, name: root.name });
-    await obsPage.saveNodeForm();
-    await obsPage.verifyNodeInTree(root.name);
-    await obsPage.clickAddChildNode(`${root.code}-${suffix}`);
-    await obsPage.fillNodeForm({ code: `${engineering.code}-${suffix}`, name: engineering.name, description: engineering.description });
-    await obsPage.saveNodeForm();
-    await obsPage.verifyNodeInTree(engineering.name);
+    await test.step('Navigate to OBS page', async () => {
+      await obsPage.navigateToOBS();
+    });
+
+    await test.step('Create parent (root) node', async () => {
+      await obsPage.clickAddRootNode();
+      await obsPage.fillNodeForm({ code: rootCode, name: root.name, description: root.description });
+      await obsPage.saveNodeForm();
+      await obsPage.verifyNodeInTree(root.name);
+    });
+
+    await test.step('Create Engineering Department child node', async () => {
+      await obsPage.clickAddChildNode(rootCode);
+      await obsPage.fillNodeForm({
+        code: `${engineering.code}-${suffix}`,
+        name: engineering.name,
+        description: engineering.description,
+      });
+      await obsPage.saveNodeForm();
+      await obsPage.verifyNodeInTree(engineering.name);
+    });
+
+    await test.step('Create Project Management child node', async () => {
+      await obsPage.clickAddChildNode(rootCode);
+      await obsPage.fillNodeForm({
+        code: `${projectManagement.code}-${suffix}`,
+        name: projectManagement.name,
+        description: projectManagement.description,
+      });
+      await obsPage.saveNodeForm();
+      await obsPage.verifyNodeInTree(projectManagement.name);
+    });
   });
 
-  test('TC006: Should create Project Management as a child of Construction Organization', async ({ obsPage }) => {
+  test('TC003: Should delete child and parent OBS nodes (cleanup)', async ({ obsPage }) => {
     const { constructionNodes } = getEnvData(obsData);
-    const { root, projectManagement } = constructionNodes;
+    const { nodeToDelete, engineering } = constructionNodes;
     const suffix = Date.now().toString().slice(-6);
+    const parentCode = `${nodeToDelete.code}-${suffix}`;
+    const childCode = `${engineering.code}-${suffix}`;
 
-    await obsPage.navigateToOBS();
-    await obsPage.clickAddRootNode();
-    await obsPage.fillNodeForm({ code: `${root.code}-${suffix}`, name: root.name });
-    await obsPage.saveNodeForm();
-    await obsPage.verifyNodeInTree(root.name);
-    await obsPage.clickAddChildNode(`${root.code}-${suffix}`);
-    await obsPage.fillNodeForm({ code: `${projectManagement.code}-${suffix}`, name: projectManagement.name, description: projectManagement.description });
-    await obsPage.saveNodeForm();
-    await obsPage.verifyNodeInTree(projectManagement.name);
-  });
+    await test.step('Navigate to OBS page', async () => {
+      await obsPage.navigateToOBS();
+    });
 
-  test('TC007: Should delete an OBS node', async ({ obsPage }) => {
-    const { constructionNodes } = getEnvData(obsData);
-    const { nodeToDelete } = constructionNodes;
-    const uniqueCode = `${nodeToDelete.code}-${Date.now().toString().slice(-6)}`;
+    await test.step('Create parent node for cleanup', async () => {
+      await obsPage.clickAddRootNode();
+      await obsPage.fillNodeForm({ code: parentCode, name: nodeToDelete.name, description: nodeToDelete.description });
+      await obsPage.saveNodeForm();
+      await obsPage.verifyNodeInTree(nodeToDelete.name);
+    });
 
-    await obsPage.navigateToOBS();
-    await obsPage.clickAddRootNode();
-    await obsPage.fillNodeForm({ code: uniqueCode, name: nodeToDelete.name, description: nodeToDelete.description });
-    await obsPage.saveNodeForm();
-    await obsPage.verifyNodeInTree(nodeToDelete.name);
-    await obsPage.deleteNode(uniqueCode);
-    await obsPage.verifyNodeNotInTree(uniqueCode);
+    await test.step('Create child node under parent for cleanup', async () => {
+      await obsPage.clickAddChildNode(parentCode);
+      await obsPage.fillNodeForm({ code: childCode, name: engineering.name, description: engineering.description });
+      await obsPage.saveNodeForm();
+      await obsPage.verifyNodeInTree(engineering.name);
+    });
+
+    await test.step('Delete child node and verify removal', async () => {
+      await obsPage.deleteNode(childCode);
+      await obsPage.verifyNodeNotInTree(childCode);
+    });
+
+    await test.step('Delete parent node and verify removal', async () => {
+      await obsPage.deleteNode(parentCode);
+      await obsPage.verifyNodeNotInTree(parentCode);
+    });
   });
 });

@@ -9,6 +9,33 @@
       "name": "Automation Test Role",
       "resourceType": "MANPOWER",
       "updatedName": "Automation Test Role (Updated)"
+    },
+    "equipmentRole": {
+      "code": "AUTO-EQUIP",
+      "name": "Automation Equipment Role",
+      "resourceType": "EQUIPMENT"
+    },
+    "materialRole": {
+      "code": "AUTO-MATL",
+      "name": "Automation Material Role",
+      "resourceType": "MATERIAL"
+    },
+    "manpowerRateConfig": {
+      "category": "Carpenter",
+      "grade": "Grade A",
+      "unit": "Day",
+      "rate": "150"
+    },
+    "equipmentRateConfig": {
+      "make": "Caterpillar",
+      "model": "320D",
+      "unit": "Day",
+      "rate": "500"
+    },
+    "materialRateConfig": {
+      "spec": "OPC 53",
+      "unit": "MT",
+      "rate": "250"
     }
   },
   "staging": {
@@ -21,6 +48,33 @@
       "name": "Automation Test Role",
       "resourceType": "MANPOWER",
       "updatedName": "Automation Test Role (Updated)"
+    },
+    "equipmentRole": {
+      "code": "AUTO-EQUIP",
+      "name": "Automation Equipment Role",
+      "resourceType": "EQUIPMENT"
+    },
+    "materialRole": {
+      "code": "AUTO-MATL",
+      "name": "Automation Material Role",
+      "resourceType": "MATERIAL"
+    },
+    "manpowerRateConfig": {
+      "category": "Carpenter",
+      "grade": "Grade A",
+      "unit": "Day",
+      "rate": "150"
+    },
+    "equipmentRateConfig": {
+      "make": "Caterpillar",
+      "model": "320D",
+      "unit": "Day",
+      "rate": "500"
+    },
+    "materialRateConfig": {
+      "spec": "OPC 53",
+      "unit": "MT",
+      "rate": "250"
     }
   },
   "production": {
@@ -33,6 +87,33 @@
       "name": "Automation Test Role",
       "resourceType": "MANPOWER",
       "updatedName": "Automation Test Role (Updated)"
+    },
+    "equipmentRole": {
+      "code": "AUTO-EQUIP",
+      "name": "Automation Equipment Role",
+      "resourceType": "EQUIPMENT"
+    },
+    "materialRole": {
+      "code": "AUTO-MATL",
+      "name": "Automation Material Role",
+      "resourceType": "MATERIAL"
+    },
+    "manpowerRateConfig": {
+      "category": "Carpenter",
+      "grade": "Grade A",
+      "unit": "Day",
+      "rate": "150"
+    },
+    "equipmentRateConfig": {
+      "make": "Caterpillar",
+      "model": "320D",
+      "unit": "Day",
+      "rate": "500"
+    },
+    "materialRateConfig": {
+      "spec": "OPC 53",
+      "unit": "MT",
+      "rate": "250"
     }
   }
 }

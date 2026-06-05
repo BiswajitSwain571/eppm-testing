@@ -171,7 +171,7 @@ export class GradesPage extends BasePage {
   // Delete uses native window.confirm() — register handler before clicking
   async deleteByCode(code: string): Promise<void> {
     this.page.once('dialog', dialog => dialog.accept());
-    await this.getRowByCode(code).getByRole('button', { name: 'Delete' }).dispatchEvent('click');
-    await this.page.waitForTimeout(800);
+    await this.getRowByCode(code).getByRole('button', { name: 'Delete' }).click();
+    await this.page.waitForLoadState('domcontentloaded', { timeout: 10000 });
   }
 }

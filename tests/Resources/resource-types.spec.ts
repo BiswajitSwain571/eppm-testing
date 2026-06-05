@@ -92,7 +92,7 @@ test.describe('Resources — Resource Types', () => {
     });
 
     await test.step('Delete the created resource type and verify it is removed', async () => {
-      if (await resourceTypesPage.getRowByCode(createdCode).isVisible()) {
+      if (createdCode && await resourceTypesPage.getRowByCode(createdCode).isVisible()) {
         await resourceTypesPage.clickDeleteByCode(createdCode);
         await resourceTypesPage.verifyRowNotExists(createdCode);
       }
