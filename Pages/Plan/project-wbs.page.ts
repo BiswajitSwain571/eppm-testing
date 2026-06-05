@@ -52,12 +52,14 @@ export class ProjectWbsPage extends BasePage {
 
   // ── Apply Template modal ───────────────────────────────────────────────────
   readonly applyTemplateHeading: Locator;
+  readonly applyTemplateInfoText: Locator;
   readonly templateBuildingButton: Locator;
   readonly templatePowerButton: Locator;
   readonly templateRoadButton: Locator;
   readonly cancelTemplateButton: Locator;
 
   // ── Generate WBS with AI dialog ────────────────────────────────────────────
+  readonly fromDocumentUploadArea: Locator;
   readonly generateWbsAiDialog: Locator;
   readonly generateWbsAiHeading: Locator;
   readonly generateWbsAiCloseButton: Locator;
@@ -149,17 +151,24 @@ export class ProjectWbsPage extends BasePage {
 
     // Apply Template modal
     this.applyTemplateHeading   = page.getByRole('heading', { name: 'Select a WBS Template to Apply', level: 3 });
+    this.applyTemplateInfoText  = page.locator('p').filter({ hasText: /This will create WBS nodes from the template structure/ }).first();
     this.templateBuildingButton = page.getByRole('button', { name: /Building Construction Project/ });
     this.templatePowerButton    = page.getByRole('button', { name: /Power Infrastructure Project/ });
     this.templateRoadButton     = page.getByRole('button', { name: /Road Infrastructure Project/ });
     this.cancelTemplateButton   = page.getByRole('button', { name: 'Cancel' });
 
     // Generate WBS with AI dialog
-    this.generateWbsAiDialog         = page.getByRole('dialog', { name: 'Generate WBS with AI' });
+    this.generateWbsAiDialog = page.locator('[role="dialog"]').filter({
+      has: page.getByRole('heading', { name: 'Generate WBS with AI' }),
+    });
+    this.fromDocumentUploadArea = this.generateWbsAiDialog
+      .locator('p')
+      .filter({ hasText: /Drop a file here or click to browse/ })
+      .first();
     this.generateWbsAiHeading        = this.generateWbsAiDialog.getByRole('heading', { name: 'Generate WBS with AI' });
     this.generateWbsAiCloseButton    = this.generateWbsAiDialog.getByRole('button', { name: 'Close' });
-    this.fromScratchButton           = this.generateWbsAiDialog.getByRole('button', { name: 'From scratch' });
-    this.fromDocumentButton          = this.generateWbsAiDialog.getByRole('button', { name: 'From document' });
+    this.fromScratchButton           = this.generateWbsAiDialog.getByRole('button', { name: 'From scratch', exact: true });
+    this.fromDocumentButton          = this.generateWbsAiDialog.getByRole('button', { name: 'From document', exact: true });
     this.wbsProjectTypeSelect        = this.generateWbsAiDialog.getByRole('combobox').first();
     this.wbsDescribeInput            = this.generateWbsAiDialog.getByRole('textbox').first();
     this.wbsAdditionalContextInput   = this.generateWbsAiDialog.getByRole('textbox').last();
@@ -169,7 +178,7 @@ export class ProjectWbsPage extends BasePage {
     this.wbsDocumentUploadInput      = this.generateWbsAiDialog.locator('input[type="file"]');
     this.wbsDocProjectTypeSelect     = this.generateWbsAiDialog.getByRole('combobox').first();
     this.wbsDocTargetDepthSelect     = this.generateWbsAiDialog.getByRole('combobox').last();
-    this.generateFromDocumentWbsButton = this.generateWbsAiDialog.getByRole('button', { name: 'Generate from document' });
+    this.generateFromDocumentWbsButton = this.generateWbsAiDialog.getByRole('button', { name: 'Generate from document', exact: true });
 
     // List view sub-toolbar
     this.newPackageButton = page.getByRole('button', { name: 'New Package' });
@@ -178,13 +187,13 @@ export class ProjectWbsPage extends BasePage {
     this.groupBySelect    = page.getByRole('combobox').filter({ hasText: /none|Phase|Parent WBS|Contractor/ });
     this.exportButton     = page.getByRole('button', { name: 'Export' });
 
-    // List view stats bar
-    this.listStatTotal      = page.locator('div').filter({ hasText: /^TOTAL:/ }).first();
-    this.listStatDone       = page.locator('div').filter({ hasText: /^DONE:/ }).first();
-    this.listStatInProgress = page.locator('div').filter({ hasText: /^IN PROGRESS:/ }).first();
-    this.listStatPlanned    = page.locator('div').filter({ hasText: /^PLANNED:/ }).first();
-    this.listStatAtRisk     = page.locator('div').filter({ hasText: /^AT RISK:/ }).first();
-    this.listStatDelayed    = page.locator('div').filter({ hasText: /^DELAYED:/ }).first();
+    // List view stats bar — use '*' because stat items may be span, not div
+    this.listStatTotal      = page.locator('*').filter({ hasText: /^TOTAL:/ }).first();
+    this.listStatDone       = page.locator('*').filter({ hasText: /^DONE:/ }).first();
+    this.listStatInProgress = page.locator('*').filter({ hasText: /^IN PROGRESS:/ }).first();
+    this.listStatPlanned    = page.locator('*').filter({ hasText: /^PLANNED:/ }).first();
+    this.listStatAtRisk     = page.locator('*').filter({ hasText: /^AT RISK:/ }).first();
+    this.listStatDelayed    = page.locator('*').filter({ hasText: /^DELAYED:/ }).first();
 
     // List view table
     this.listTable        = page.getByRole('table');
@@ -268,10 +277,10 @@ export class ProjectWbsPage extends BasePage {
   // ── Tree node helpers ──────────────────────────────────────────────────────
 
   getTreeNodeByCode(code: string): Locator {
+    // cursor-pointer class is only on leaf node rows, not on outer containers
     return this.page
-      .locator('div')
-      .filter({ hasText: code })
-      .filter({ has: this.page.getByRole('button', { name: 'Edit node' }) })
+      .locator('[class*="cursor-pointer"]')
+      .filter({ has: this.page.getByText(code, { exact: true }) })
       .first();
   }
 
@@ -492,8 +501,27 @@ export class ProjectWbsPage extends BasePage {
   }
 
   async verifyFromDocumentModeElements(): Promise<void> {
+    await this.verifyElementVisible(this.fromDocumentUploadArea);
+    await this.verifyElementVisible(this.wbsDocProjectTypeSelect);
+    await this.verifyElementVisible(this.wbsDocTargetDepthSelect);
     await this.verifyElementVisible(this.generateFromDocumentWbsButton);
     await this.verifyElementVisible(this.cancelWbsAiButton);
+  }
+
+  async verifyFromDocumentDefaultState(): Promise<void> {
+    await this.verifyElementVisible(this.fromDocumentUploadArea);
+  }
+
+  // ── Apply Template helpers ─────────────────────────────────────────────────
+
+  async verifyApplyTemplateInfoText(): Promise<void> {
+    await this.verifyElementVisible(this.applyTemplateInfoText);
+  }
+
+  // ── Tree node name verification ────────────────────────────────────────────
+
+  async verifyNodeNameInTree(code: string, name: string): Promise<void> {
+    await expect(this.getTreeNodeByCode(code)).toContainText(name, { timeout: 10000 });
   }
 
   async cancelGenerateWbsAiDialog(): Promise<void> {

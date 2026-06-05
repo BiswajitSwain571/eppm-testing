@@ -33,5 +33,10 @@
     "local":      { "updatedName": "Updated Automation WBS Node" },
     "staging":    { "updatedName": "Updated Automation WBS Node" },
     "production": { "updatedName": "Updated Automation WBS Node" }
+  },
+  "editChildNode": {
+    "local":      { "updatedName": "Updated Automation Child Node" },
+    "staging":    { "updatedName": "Updated Automation Child Node" },
+    "production": { "updatedName": "Updated Automation Child Node" }
   }
 }

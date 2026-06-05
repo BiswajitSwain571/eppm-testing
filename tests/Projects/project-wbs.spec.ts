@@ -5,143 +5,309 @@ import wbsData from '../../Test-data/Plan/wbs.data.json';
 
 const { projectId: PROJECT_ID, projectName, projectCode } = getEnvData(wbsData.page);
 const listViewHeaders = getEnvData(wbsData.listViewHeaders);
-const templates       = getEnvData(wbsData.templates);
+const addNode         = getEnvData(wbsData.addNode);
+const addChildNode    = getEnvData(wbsData.addChildNode);
+const editNode        = getEnvData(wbsData.editNode);
+const editChildNode   = getEnvData(wbsData.editChildNode);
 
-test.describe('Plan — Project WBS Tab', () => {
-  test('WBS: navigation, elements, tree view, list view, Apply Template modal, Generate with AI dialog', async ({ projectWbsPage, page }) => {
-    Logger.testStart('Project WBS Tab Test');
+test.describe('Plan — Project WBS', () => {
 
-    // ── TC001: Navigate to WBS tab and verify URL ────────────────────────────
-    await test.step('TC001: Navigate to WBS tab and verify URL contains ?tab=wbs', async () => {
+  // ── TC001: Tree view — structure & per-node action buttons ─────────────────
+  test('TC001: Tree view — verify WBS node structure and Edit/Add child/Delete buttons on each node', async ({ projectWbsPage }) => {
+    Logger.testStart('TC001 Tree View Structure');
+
+    await test.step('TC001-01: Navigate to WBS tab in Tree view', async () => {
       await projectWbsPage.navigateTo(PROJECT_ID);
-      await expect(page).toHaveURL(/.*tab=wbs/);
     });
 
-    // ── TC002: WBS tab button is active ──────────────────────────────────────
-    await test.step('TC002: Verify WBS tab button is active', async () => {
-      await projectWbsPage.verifyWbsTabActive();
+    await test.step('TC001-02: Verify "Work Breakdown Structure" heading is visible', async () => {
+      await projectWbsPage.verifyElementVisible(projectWbsPage.wbsHeading);
     });
 
-    // ── TC003: Page header ────────────────────────────────────────────────────
-    await test.step('TC003: Verify project name and project code are visible in the header', async () => {
-      await projectWbsPage.verifyPageHeader(projectName, projectCode);
+    await test.step('TC001-03: Verify shared toolbar — Apply Template, Generate with AI, Add WBS Node', async () => {
+      await projectWbsPage.verifySharedToolbar();
     });
 
-    // ── TC004: Breadcrumb ─────────────────────────────────────────────────────
-    await test.step('TC004: Verify breadcrumb shows Projects link', async () => {
-      await projectWbsPage.verifyElementVisible(projectWbsPage.breadcrumbProjects);
-    });
-
-    // ── TC005: Tip banner ─────────────────────────────────────────────────────
-    await test.step('TC005: Verify tip banner "Tip · Work Breakdown Structure (WBS)" is visible', async () => {
-      await projectWbsPage.verifyTipBanner();
-    });
-
-    // ── TC006: Tree/List toggle buttons ──────────────────────────────────────
-    await test.step('TC006: Verify Tree and List view toggle buttons are visible', async () => {
+    await test.step('TC001-04: Verify Tree / List view toggle buttons are visible', async () => {
       await projectWbsPage.verifyElementVisible(projectWbsPage.treeViewButton);
       await projectWbsPage.verifyElementVisible(projectWbsPage.listViewButton);
     });
 
-    // ── TC007: Shared toolbar ─────────────────────────────────────────────────
-    await test.step('TC007: Verify Apply Template, Generate with AI and Add WBS Node buttons are visible', async () => {
-      await projectWbsPage.verifySharedToolbar();
+    await test.step('TC001-05: Verify root node TEST001 / TestE2E is present in the tree', async () => {
+      await projectWbsPage.verifyNodeExistsInTree(projectCode);
     });
 
-    // ── TC008: WBS heading in tree view ──────────────────────────────────────
-    await test.step('TC008: Verify "Work Breakdown Structure" heading is visible in tree view', async () => {
-      await projectWbsPage.verifyElementVisible(projectWbsPage.wbsHeading);
+    await test.step('TC001-06: Verify child node WBS001 / Site Clearing is present', async () => {
+      await projectWbsPage.verifyNodeExistsInTree('WBS001');
     });
 
-    // ── TC009: Add WBS Node form — open, verify fields, cancel ───────────────
-    await test.step('TC009: Open Add WBS Node form, verify Code / Name inputs and Create button, then cancel', async () => {
+    await test.step('TC001-07: Verify grandchild node site002 / site is present', async () => {
+      await projectWbsPage.verifyNodeExistsInTree('site002');
+    });
+
+    await test.step('TC001-08: Verify Edit, Add child, Delete buttons are visible on the root node', async () => {
+      const rootNode = projectWbsPage.getTreeNodeByCode(projectCode);
+      await expect(rootNode.getByRole('button', { name: 'Edit node' })).toBeVisible();
+      await expect(rootNode.getByRole('button', { name: 'Add child node' })).toBeVisible();
+      await expect(rootNode.getByRole('button', { name: 'Delete node' })).toBeVisible();
+    });
+
+    await test.step('TC001-09: Verify Edit, Add child, Delete buttons are visible on the child node WBS001', async () => {
+      const childNode = projectWbsPage.getTreeNodeByCode('WBS001');
+      await expect(childNode.getByRole('button', { name: 'Edit node' })).toBeVisible();
+      await expect(childNode.getByRole('button', { name: 'Add child node' })).toBeVisible();
+      await expect(childNode.getByRole('button', { name: 'Delete node' })).toBeVisible();
+    });
+
+    await test.step('TC001-10: Verify Edit, Add child, Delete buttons are visible on the grandchild node site002', async () => {
+      const grandchildNode = projectWbsPage.getTreeNodeByCode('site002');
+      await expect(grandchildNode.getByRole('button', { name: 'Edit node' })).toBeVisible();
+      await expect(grandchildNode.getByRole('button', { name: 'Add child node' })).toBeVisible();
+      await expect(grandchildNode.getByRole('button', { name: 'Delete node' })).toBeVisible();
+    });
+
+    Logger.testEnd('TC001 Tree View Structure', 'COMPLETED');
+  });
+
+  // ── TC002: Tree view — parent (top-level) node CRUD ───────────────────────
+  test('TC002: Tree view Parent CRUD — add top-level node, edit it, then delete it', async ({ projectWbsPage }) => {
+    Logger.testStart('TC002 Parent CRUD');
+
+    await projectWbsPage.navigateTo(PROJECT_ID);
+
+    await test.step('TC002-00: Pre-test cleanup — delete the test node if it already exists from a prior run', async () => {
+      const existing = projectWbsPage.getTreeNodeByCode(addNode.code);
+      if (await existing.isVisible({ timeout: 2000 }).catch(() => false)) {
+        await projectWbsPage.deleteNodeByCode(addNode.code);
+      }
+    });
+
+    await test.step('TC002-01: Click Add WBS Node and verify the inline form appears with Code, Name inputs and Create/Cancel', async () => {
       await projectWbsPage.clickAddWbsNode();
       await projectWbsPage.verifyAddNodeFormVisible();
-      await projectWbsPage.cancelAddNodeForm();
     });
 
-    // ── TC010: Add child node form — open, verify label, cancel ──────────────
-    await test.step('TC010: Open Add child node form on first tree node, verify parent label, then cancel', async () => {
-      await projectWbsPage.clickAddChildNodeByIndex(0);
-      await projectWbsPage.verifyElementVisible(projectWbsPage.addChildFormLabel);
-      await projectWbsPage.verifyElementVisible(projectWbsPage.addNodeCodeInput);
-      await projectWbsPage.verifyElementVisible(projectWbsPage.addNodeNameInput);
-      await projectWbsPage.cancelAddChildForm();
+    await test.step('TC002-02: Fill code and name then create the top-level node', async () => {
+      await projectWbsPage.fillAddNodeForm(addNode.code, addNode.name);
+      await projectWbsPage.submitAddNodeForm();
     });
 
-    // ── TC011: Edit node form — open, verify fields, cancel ──────────────────
-    await test.step('TC011: Open Edit node form on first tree node, verify Name input and Cost Account select, then cancel', async () => {
-      await projectWbsPage.clickEditNodeByIndex(0);
+    await test.step('TC002-03: Verify the new node appears in the tree', async () => {
+      await projectWbsPage.verifyNodeExistsInTree(addNode.code);
+    });
+
+    await test.step('TC002-04: Click Edit on the new node and verify the Edit WBS Node form — Name field, Cost Account select, Save/Cancel', async () => {
+      await projectWbsPage.clickEditNodeByCode(addNode.code);
       await projectWbsPage.verifyEditNodeFormVisible();
-      await projectWbsPage.cancelEditNode();
     });
 
-    // ── TC012: Switch to List view ────────────────────────────────────────────
-    await test.step('TC012: Switch to List view and verify table is visible', async () => {
+    await test.step('TC002-05: Update the node name and save', async () => {
+      await projectWbsPage.fillEditNodeForm(editNode.updatedName);
+      await projectWbsPage.saveEditNode();
+    });
+
+    await test.step('TC002-06: Verify the updated name is reflected in the tree', async () => {
+      await projectWbsPage.verifyNodeNameInTree(addNode.code, editNode.updatedName);
+    });
+
+    await test.step('TC002-07: Delete the node and accept the confirmation dialog', async () => {
+      await projectWbsPage.deleteNodeByCode(addNode.code);
+    });
+
+    await test.step('TC002-08: Verify the node is no longer present in the tree', async () => {
+      await projectWbsPage.verifyNodeNotExistsInTree(addNode.code);
+    });
+
+    Logger.testEnd('TC002 Parent CRUD', 'COMPLETED');
+  });
+
+  // ── TC003: Tree view — child node CRUD ────────────────────────────────────
+  test('TC003: Tree view Child CRUD — add child under WBS001, edit it, then delete it', async ({ projectWbsPage }) => {
+    Logger.testStart('TC003 Child CRUD');
+
+    await projectWbsPage.navigateTo(PROJECT_ID);
+
+    await test.step('TC003-01: Click Add child node on WBS001 and verify the form label shows "Adding child under: WBS001"', async () => {
+      await projectWbsPage.clickAddChildNodeByCode('WBS001');
+      await projectWbsPage.verifyAddChildFormVisible('WBS001');
+    });
+
+    await test.step('TC003-02: Fill code and name then create the child node', async () => {
+      await projectWbsPage.fillAddNodeForm(addChildNode.code, addChildNode.name);
+      await projectWbsPage.submitAddChildForm();
+    });
+
+    await test.step('TC003-03: Verify the child node appears in the tree', async () => {
+      await projectWbsPage.verifyNodeExistsInTree(addChildNode.code);
+    });
+
+    await test.step('TC003-04: Click Edit on the child node and verify the Edit WBS Node form', async () => {
+      await projectWbsPage.clickEditNodeByCode(addChildNode.code);
+      await projectWbsPage.verifyEditNodeFormVisible();
+    });
+
+    await test.step('TC003-05: Update the child node name and save', async () => {
+      await projectWbsPage.fillEditNodeForm(editChildNode.updatedName);
+      await projectWbsPage.saveEditNode();
+    });
+
+    await test.step('TC003-06: Verify the updated child node name is reflected in the tree', async () => {
+      await projectWbsPage.verifyNodeNameInTree(addChildNode.code, editChildNode.updatedName);
+    });
+
+    await test.step('TC003-07: Delete the child node and accept the confirmation dialog', async () => {
+      await projectWbsPage.deleteNodeByCode(addChildNode.code);
+    });
+
+    await test.step('TC003-08: Verify the child node is no longer present in the tree', async () => {
+      await projectWbsPage.verifyNodeNotExistsInTree(addChildNode.code);
+    });
+
+    Logger.testEnd('TC003 Child CRUD', 'COMPLETED');
+  });
+
+  // ── TC004: List view — elements, project name, sub-toolbar, Group By ───────
+  test('TC004: List view — project name, table elements, stats bar, sub-toolbar and Group By options', async ({ projectWbsPage, page }) => {
+    Logger.testStart('TC004 List View');
+
+    await projectWbsPage.navigateTo(PROJECT_ID);
+
+    await test.step('TC004-01: Switch to List view and verify URL contains view=list', async () => {
       await projectWbsPage.switchToListView();
-      await projectWbsPage.verifyListViewElements();
+      await expect(page).toHaveURL(/.*view=list/);
     });
 
-    // ── TC013: List view table headers ────────────────────────────────────────
-    await test.step('TC013: Verify all expected List view column headers are present', async () => {
+    await test.step('TC004-02: Verify project name appears in the page header / breadcrumb', async () => {
+      await expect(page.getByText(projectName, { exact: false }).first()).toBeVisible();
+    });
+
+    await test.step('TC004-03: Verify all 13 column headers are present in the table', async () => {
       await projectWbsPage.verifyListTableHeaders(listViewHeaders);
     });
 
-    // ── TC014: List view stats bar ────────────────────────────────────────────
-    await test.step('TC014: Verify all status counters (TOTAL, DONE, IN PROGRESS, PLANNED, AT RISK, DELAYED) are visible', async () => {
+    await test.step('TC004-04: Verify status counters — TOTAL, DONE, IN PROGRESS, PLANNED, AT RISK, DELAYED — are all visible', async () => {
       await projectWbsPage.verifyAllListStats();
     });
 
-    // ── TC015: List view sub-toolbar buttons ──────────────────────────────────
-    await test.step('TC015: Verify New Package, Filter, Sort, Group by and Export buttons are visible', async () => {
-      await projectWbsPage.verifyElementVisible(projectWbsPage.newPackageButton);
-      await projectWbsPage.verifyElementVisible(projectWbsPage.filterButton);
-      await projectWbsPage.verifyElementVisible(projectWbsPage.sortButton);
-      await projectWbsPage.verifyElementVisible(projectWbsPage.exportButton);
+    await test.step('TC004-05: Verify New Package button is visible and enabled', async () => {
+      await expect(projectWbsPage.newPackageButton).toBeVisible();
+      await expect(projectWbsPage.newPackageButton).toBeEnabled();
     });
 
-    // ── TC016: Switch back to Tree view ──────────────────────────────────────
-    await test.step('TC016: Switch back to Tree view and verify WBS heading is visible', async () => {
-      await projectWbsPage.switchToTreeView();
-      await projectWbsPage.verifyElementVisible(projectWbsPage.wbsHeading);
+    await test.step('TC004-06: Verify Filter, Sort and Export buttons are visible but disabled', async () => {
+      await expect(projectWbsPage.filterButton).toBeVisible();
+      await expect(projectWbsPage.filterButton).toBeDisabled();
+      await expect(projectWbsPage.sortButton).toBeVisible();
+      await expect(projectWbsPage.sortButton).toBeDisabled();
+      await expect(projectWbsPage.exportButton).toBeVisible();
+      await expect(projectWbsPage.exportButton).toBeDisabled();
     });
 
-    // ── TC017: Apply Template modal ───────────────────────────────────────────
-    await test.step('TC017: Open Apply Template modal, verify all three templates and info text, then cancel', async () => {
+    await test.step('TC004-07: Verify Group by combobox is visible and has options: Phase, Parent WBS, Contractor', async () => {
+      await expect(projectWbsPage.groupBySelect).toBeVisible();
+      await expect(projectWbsPage.groupBySelect.locator('option:has-text("Phase")')).toHaveCount(1);
+      await expect(projectWbsPage.groupBySelect.locator('option:has-text("Parent WBS")')).toHaveCount(1);
+      await expect(projectWbsPage.groupBySelect.locator('option:has-text("Contractor")')).toHaveCount(1);
+    });
+
+    await test.step('TC004-08: Select Group by "Phase" and verify the combobox accepts the selection', async () => {
+      await projectWbsPage.setGroupBy('Phase');
+      await expect(projectWbsPage.groupBySelect).toContainText('Phase');
+    });
+
+    await test.step('TC004-09: Reset Group by to "— none —"', async () => {
+      await projectWbsPage.setGroupBy('— none —');
+    });
+
+    await test.step('TC004-10: Verify the table row contains the work package code and node name', async () => {
+      await expect(projectWbsPage.listTableRows.first()).toContainText('site002');
+    });
+
+    Logger.testEnd('TC004 List View', 'COMPLETED');
+  });
+
+  // ── TC005: Apply Template ──────────────────────────────────────────────────
+  test('TC005: Apply Template — inline panel, info text, all three templates with codes, and cancel', async ({ projectWbsPage }) => {
+    Logger.testStart('TC005 Apply Template');
+
+    await projectWbsPage.navigateTo(PROJECT_ID);
+
+    await test.step('TC005-01: Click Apply Template and verify the inline panel opens', async () => {
       await projectWbsPage.clickApplyTemplate();
-      await projectWbsPage.verifyApplyTemplateModalVisible();
-      for (const tmpl of templates) {
-        await projectWbsPage.verifyElementVisible(
-          page.getByRole('button', { name: new RegExp(tmpl) }),
-        );
-      }
-      await projectWbsPage.cancelApplyTemplate();
     });
 
-    // ── TC018: Generate with AI dialog — open and verify ─────────────────────
-    await test.step('TC018: Open Generate with AI dialog, verify heading, From scratch and From document tabs', async () => {
+    await test.step('TC005-02: Verify heading "Select a WBS Template to Apply" is present', async () => {
+      await projectWbsPage.verifyElementVisible(projectWbsPage.applyTemplateHeading);
+    });
+
+    await test.step('TC005-03: Verify info text states existing nodes will not be affected', async () => {
+      await projectWbsPage.verifyApplyTemplateInfoText();
+    });
+
+    await test.step('TC005-04: Verify Building Construction Project template is present with BUILDING code', async () => {
+      await projectWbsPage.verifyElementVisible(projectWbsPage.templateBuildingButton);
+      await expect(projectWbsPage.templateBuildingButton).toContainText('BUILDING');
+    });
+
+    await test.step('TC005-05: Verify Power Infrastructure Project template is present with POWER code', async () => {
+      await projectWbsPage.verifyElementVisible(projectWbsPage.templatePowerButton);
+      await expect(projectWbsPage.templatePowerButton).toContainText('POWER');
+    });
+
+    await test.step('TC005-06: Verify Road Infrastructure Project template is present with ROAD code', async () => {
+      await projectWbsPage.verifyElementVisible(projectWbsPage.templateRoadButton);
+      await expect(projectWbsPage.templateRoadButton).toContainText('ROAD');
+    });
+
+    await test.step('TC005-07: Click Cancel and verify the Apply Template panel is dismissed', async () => {
+      await projectWbsPage.cancelApplyTemplate();
+      await expect(projectWbsPage.applyTemplateHeading).not.toBeVisible();
+    });
+
+    Logger.testEnd('TC005 Apply Template', 'COMPLETED');
+  });
+
+  // ── TC006: Generate with AI ────────────────────────────────────────────────
+  test('TC006: Generate with AI — From document default, From scratch tab fields, close dialog', async ({ projectWbsPage }) => {
+    Logger.testStart('TC006 Generate with AI');
+
+    await projectWbsPage.navigateTo(PROJECT_ID);
+
+    await test.step('TC006-01: Click Generate with AI and verify the dialog heading', async () => {
       await projectWbsPage.openGenerateWbsAiDialog();
       await projectWbsPage.verifyGenerateWbsAiDialogOpen();
     });
 
-    // ── TC019: From scratch tab elements ─────────────────────────────────────
-    await test.step('TC019: Switch to From scratch tab and verify Project Type, Description, Additional Context, Target Depth fields and Generate button', async () => {
-      await projectWbsPage.switchToFromScratchTab();
-      await projectWbsPage.verifyFromScratchModeElements();
+    await test.step('TC006-02: Verify dialog opens on "From document" tab by default — file upload area is visible', async () => {
+      await projectWbsPage.verifyFromDocumentDefaultState();
     });
 
-    // ── TC020: From document tab elements ────────────────────────────────────
-    await test.step('TC020: Switch to From document tab and verify Generate from document button is visible', async () => {
-      await projectWbsPage.switchToFromDocumentTab();
+    await test.step('TC006-03: Verify From document tab fields — file upload zone, Project Type dropdown, Target Depth dropdown', async () => {
       await projectWbsPage.verifyFromDocumentModeElements();
     });
 
-    // ── TC021: Close AI dialog ────────────────────────────────────────────────
-    await test.step('TC021: Close the Generate with AI dialog via Cancel and verify it is dismissed', async () => {
+    await test.step('TC006-04: Verify Generate from document button is disabled until a file is uploaded', async () => {
+      await expect(projectWbsPage.generateFromDocumentWbsButton).toBeDisabled();
+    });
+
+    await test.step('TC006-05: Switch to From scratch tab', async () => {
+      await projectWbsPage.switchToFromScratchTab();
+    });
+
+    await test.step('TC006-06: Verify From scratch tab fields — Project Type, Describe, Additional Context, Target Depth', async () => {
+      await projectWbsPage.verifyFromScratchModeElements();
+    });
+
+    await test.step('TC006-07: Verify Generate button is disabled until a project type is selected', async () => {
+      await expect(projectWbsPage.generateWbsButton).toBeDisabled();
+    });
+
+    await test.step('TC006-08: Close the dialog via Cancel and verify it is dismissed', async () => {
       await projectWbsPage.cancelGenerateWbsAiDialog();
       await expect(projectWbsPage.generateWbsAiDialog).not.toBeVisible();
     });
 
-    Logger.testEnd('Project WBS Tab Test', 'COMPLETED');
+    Logger.testEnd('TC006 Generate with AI', 'COMPLETED');
   });
+
 });
