@@ -38,5 +38,10 @@
     "local":      { "updatedName": "Updated Automation Child Node" },
     "staging":    { "updatedName": "Updated Automation Child Node" },
     "production": { "updatedName": "Updated Automation Child Node" }
+  },
+  "project2": {
+    "local":      { "projectId": "3e91e185-adb1-4823-ab23-74ad5c58296b", "projectName": "Testing Project2", "projectCode": "Proj002" },
+    "staging":    { "projectId": "3e91e185-adb1-4823-ab23-74ad5c58296b", "projectName": "Testing Project2", "projectCode": "Proj002" },
+    "production": { "projectId": "3e91e185-adb1-4823-ab23-74ad5c58296b", "projectName": "Testing Project2", "projectCode": "Proj002" }
   }
 }

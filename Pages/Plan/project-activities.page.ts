@@ -231,11 +231,13 @@ export class ProjectActivitiesPage extends BasePage {
     this.manageRelationshipsButton = page.getByRole('button', { name: 'Manage Relationships' });
 
     // Generate Activities with AI dialog
-    this.generateActivitiesAiDialog        = page.getByRole('dialog', { name: 'Generate Activities with AI' });
+    this.generateActivitiesAiDialog        = page.locator('[role="dialog"]').filter({
+      has: page.getByRole('heading', { name: 'Generate Activities with AI' }),
+    });
     this.generateActivitiesAiHeading       = this.generateActivitiesAiDialog.getByRole('heading', { name: 'Generate Activities with AI' });
     this.generateActivitiesAiCloseButton   = this.generateActivitiesAiDialog.getByRole('button', { name: 'Close' });
     this.activitiesAiFromScratchButton     = this.generateActivitiesAiDialog.getByRole('button', { name: 'From scratch' });
-    this.activitiesAiFromDocumentButton    = this.generateActivitiesAiDialog.getByRole('button', { name: 'From document' });
+    this.activitiesAiFromDocumentButton    = this.generateActivitiesAiDialog.getByRole('button', { name: 'From document', exact: true });
     this.activitiesAiDescriptionTextarea   = this.generateActivitiesAiDialog.getByRole('textbox').first();
     this.activitiesAiAdditionalContextTextarea = this.generateActivitiesAiDialog.getByRole('textbox').last();
     this.aiTargetActivityCountInput        = this.generateActivitiesAiDialog.getByRole('spinbutton').first();
@@ -263,15 +265,15 @@ export class ProjectActivitiesPage extends BasePage {
     this.newActivitySubtitle             = page.locator('p').filter({ hasText: 'Create a new activity for this project' });
     this.activityCodeInput               = page.getByPlaceholder('e.g., ACT-001');
     this.activityNameInput               = page.getByPlaceholder('e.g., Design Phase');
-    this.activityTypeSelect              = page.locator('div').filter({ hasText: /^Activity Type$/ }).first().locator('xpath=..').getByRole('combobox');
-    this.durationTypeSelect              = page.locator('div').filter({ hasText: /^Duration Type$/ }).first().locator('xpath=..').getByRole('combobox');
-    this.percentCompleteTypeSelect       = page.locator('div').filter({ hasText: /^% Complete Type$/ }).first().locator('xpath=..').getByRole('combobox');
+    this.activityTypeSelect              = page.locator('*').filter({ hasText: /^Activity Type$/ }).first().locator('xpath=..').getByRole('combobox');
+    this.durationTypeSelect              = page.locator('*').filter({ hasText: /^Duration Type$/ }).first().locator('xpath=..').getByRole('combobox');
+    this.percentCompleteTypeSelect       = page.locator('*').filter({ hasText: /^% Complete Type$/ }).first().locator('xpath=..').getByRole('combobox');
     this.durationInput                   = page.getByRole('spinbutton');
     this.wbsNodePicker                   = page.getByRole('button', { name: 'Search WBS nodes...' });
-    this.supervisorPicker                = page.locator('div').filter({ hasText: /^Supervisor$/ }).first().locator('xpath=..').getByRole('button', { name: '— none —' });
-    this.plannedStartDateInput           = page.locator('div').filter({ hasText: /^Planned Start Date$/ }).first().locator('xpath=..').getByRole('textbox');
-    this.plannedFinishDateInput          = page.locator('div').filter({ hasText: /^Planned Finish Date$/ }).first().locator('xpath=..').getByRole('textbox');
-    this.workActivityMasterPicker        = page.locator('div').filter({ hasText: /^Work Activity \(master\)$/ }).first().locator('xpath=..').getByRole('button', { name: '— none —' });
+    this.supervisorPicker                = page.locator('*').filter({ hasText: /^Supervisor$/ }).first().locator('xpath=..').getByRole('button', { name: '— none —' });
+    this.plannedStartDateInput           = page.locator('input[name="plannedStartDate"]');
+    this.plannedFinishDateInput          = page.locator('input[name="plannedFinishDate"]');
+    this.workActivityMasterPicker        = page.locator('*').filter({ hasText: /^Work Activity \(master\)$/ }).first().locator('xpath=..').getByRole('button', { name: '— none —' });
     this.createNewWorkActivityMasterButton = page.getByRole('button', { name: 'Create new master' });
     this.calendarSelect                  = page.locator('div').filter({ hasText: /^Calendar$/ }).first().locator('xpath=..').getByRole('combobox');
     this.preliminaryItemCheckbox         = page.getByRole('checkbox', { name: /Preliminary item/ });
@@ -279,9 +281,9 @@ export class ProjectActivitiesPage extends BasePage {
     this.cancelButton                    = page.getByRole('button', { name: 'Cancel' });
 
     // Activity detail — header
-    // h1.nth(0) = project name ("TestE2E"), h1.nth(1) = activity code ("ACT_001")
-    this.activityDetailCode  = page.locator('h1').nth(1);
-    this.activityDetailName  = page.locator('h1').nth(1).locator('xpath=following-sibling::p').first();
+    // The detail page has a single h1 which is the activity code
+    this.activityDetailCode  = page.locator('h1').first();
+    this.activityDetailName  = page.locator('h1').first().locator('xpath=following-sibling::p').first();
     // Draft badge (status indicator next to Lock/Edit buttons — NOT a button)
     this.draftBadge          = page.locator('*').filter({ hasText: /📝/ }).filter({ hasText: /Draft/ }).first();
     this.lockButton          = page.getByRole('button', { name: 'Lock' });
@@ -306,14 +308,14 @@ export class ProjectActivitiesPage extends BasePage {
 
     // Activity detail — Dates section headings and field labels
     this.datesHeading        = page.getByRole('heading', { name: 'Dates', level: 3 });
-    this.plannedStartLabel   = page.locator('div').filter({ hasText: /^Planned Start$/ }).first();
-    this.plannedFinishLabel  = page.locator('div').filter({ hasText: /^Planned Finish$/ }).first();
-    this.earlyStartLabel     = page.locator('div').filter({ hasText: /^Early Start$/ }).first();
-    this.earlyFinishLabel    = page.locator('div').filter({ hasText: /^Early Finish$/ }).first();
-    this.lateStartLabel      = page.locator('div').filter({ hasText: /^Late Start$/ }).first();
-    this.lateFinishLabel     = page.locator('div').filter({ hasText: /^Late Finish$/ }).first();
-    this.actualStartLabel    = page.locator('div').filter({ hasText: /^Actual Start$/ }).first();
-    this.actualFinishLabel   = page.locator('div').filter({ hasText: /^Actual Finish$/ }).first();
+    this.plannedStartLabel   = page.locator('*').filter({ hasText: /^Planned Start$/ }).first();
+    this.plannedFinishLabel  = page.locator('*').filter({ hasText: /^Planned Finish$/ }).first();
+    this.earlyStartLabel     = page.locator('*').filter({ hasText: /^Early Start$/ }).first();
+    this.earlyFinishLabel    = page.locator('*').filter({ hasText: /^Early Finish$/ }).first();
+    this.lateStartLabel      = page.locator('*').filter({ hasText: /^Late Start$/ }).first();
+    this.lateFinishLabel     = page.locator('*').filter({ hasText: /^Late Finish$/ }).first();
+    this.actualStartLabel    = page.locator('*').filter({ hasText: /^Actual Start$/ }).first();
+    this.actualFinishLabel   = page.locator('*').filter({ hasText: /^Actual Finish$/ }).first();
 
     // Activity detail — Resource Demand section
     this.resourceDemandHeading           = page.getByRole('heading', { name: 'Resource Demand', level: 3 });
@@ -551,6 +553,17 @@ export class ProjectActivitiesPage extends BasePage {
 
   async selectWbsNode(): Promise<void> {
     await this.wbsNodePicker.dispatchEvent('click');
+  }
+
+  async selectFirstAvailableWbsNode(): Promise<void> {
+    await this.wbsNodePicker.dispatchEvent('click');
+    await this.page.waitForTimeout(600);
+    // Dropdown items render as plain divs/li with no consistent ARIA role —
+    // keyboard navigation is the most reliable way to select the first option.
+    await this.page.keyboard.press('ArrowDown');
+    await this.page.waitForTimeout(200);
+    await this.page.keyboard.press('Enter');
+    await this.page.waitForTimeout(400);
   }
 
   async submitNewActivityForm(): Promise<void> {

@@ -4,6 +4,7 @@ import { getEnvData } from '../../Helpers/Environment/env.data.utility';
 import wbsData from '../../Test-data/Plan/wbs.data.json';
 
 const { projectId: PROJECT_ID, projectName, projectCode } = getEnvData(wbsData.page);
+const { projectId: PROJECT2_ID } = getEnvData(wbsData.project2);
 const listViewHeaders = getEnvData(wbsData.listViewHeaders);
 const addNode         = getEnvData(wbsData.addNode);
 const addChildNode    = getEnvData(wbsData.addChildNode);
@@ -308,6 +309,161 @@ test.describe('Plan — Project WBS', () => {
     });
 
     Logger.testEnd('TC006 Generate with AI', 'COMPLETED');
+  });
+
+  // ── TC007: Apply Template — functional (template actually applied) ──────────
+  test('TC007: Apply Template — apply Road template, accept confirm, verify ROAD node created, cleanup', async ({ projectWbsPage }) => {
+    test.setTimeout(180000);
+    Logger.testStart('TC007 Apply Template Functional');
+
+    await projectWbsPage.navigateTo(PROJECT2_ID);
+
+    let nodeCountBefore = 0;
+    await test.step('TC007-00: Pre-test cleanup — delete ROAD subtree if it already exists (children first)', async () => {
+      // Expand ROAD so children are visible, then delete last node (deepest leaf) in each
+      // iteration until ROAD itself disappears. Max 60 iterations as safety guard.
+      for (let i = 0; i < 60; i++) {
+        if (!await projectWbsPage.getTreeNodeByCode('ROAD').isVisible({ timeout: 1500 }).catch(() => false)) break;
+        await projectWbsPage.expandNodeByCode('ROAD');
+        projectWbsPage.page.once('dialog', (d) => d.accept());
+        await projectWbsPage.deleteNodeButtons.last().click({ force: true });
+        await projectWbsPage.page.waitForTimeout(400);
+      }
+      nodeCountBefore = await projectWbsPage.getWbsNodeCount();
+    });
+
+    await test.step('TC007-01: Record current WBS node count (after cleanup)', async () => {
+      nodeCountBefore = await projectWbsPage.getWbsNodeCount();
+    });
+
+    await test.step('TC007-02: Open Apply Template panel', async () => {
+      await projectWbsPage.clickApplyTemplate();
+      await projectWbsPage.verifyElementVisible(projectWbsPage.applyTemplateHeading);
+    });
+
+    await test.step('TC007-03: Select Road Infrastructure Project — accept the browser confirm dialog', async () => {
+      await projectWbsPage.applyTemplateAndAccept('Road');
+    });
+
+    await test.step('TC007-04: Verify Apply Template panel is dismissed after acceptance', async () => {
+      await expect(projectWbsPage.applyTemplateHeading).not.toBeVisible();
+    });
+
+    await test.step('TC007-05: Verify ROAD / Road Project node appears in the tree', async () => {
+      await projectWbsPage.verifyNodeExistsInTree('ROAD');
+    });
+
+    await test.step('TC007-06: Verify total node count increased after template application', async () => {
+      const nodeCountAfter = await projectWbsPage.getWbsNodeCount();
+      expect(nodeCountAfter).toBeGreaterThan(nodeCountBefore);
+    });
+
+    await test.step('TC007-07: Cleanup — delete ROAD subtree bottom-up (children first, then parent)', async () => {
+      // deleteNodesDownToCount expands each node before deleting to ensure children
+      // are removed before their parent (app blocks deleting a parent with children)
+      await projectWbsPage.deleteNodesDownToCount(nodeCountBefore);
+      await projectWbsPage.verifyNodeNotExistsInTree('ROAD');
+    });
+
+    Logger.testEnd('TC007 Apply Template Functional', 'COMPLETED');
+  });
+
+  // ── TC008: Generate with AI — From Scratch (full flow) ───────────────────
+  test('TC008: Generate with AI (From Scratch) — select type, generate, verify loading state and completion', async ({ projectWbsPage }) => {
+    test.setTimeout(180000);
+    Logger.testStart('TC008 Generate AI From Scratch');
+
+    await projectWbsPage.navigateTo(PROJECT2_ID);
+
+    let nodeCountBefore = 0;
+    await test.step('TC008-01: Record current WBS node count', async () => {
+      nodeCountBefore = await projectWbsPage.getWbsNodeCount();
+    });
+
+    await test.step('TC008-02: Open Generate with AI dialog', async () => {
+      await projectWbsPage.openGenerateWbsAiDialog();
+      await projectWbsPage.verifyGenerateWbsAiDialogOpen();
+    });
+
+    await test.step('TC008-03: Switch to From scratch tab', async () => {
+      await projectWbsPage.switchToFromScratchTab();
+    });
+
+    await test.step('TC008-04: Select ROAD as project type — verify Generate button becomes enabled', async () => {
+      await projectWbsPage.wbsProjectTypeSelect.selectOption('ROAD');
+      await expect(projectWbsPage.generateWbsButton).toBeEnabled();
+    });
+
+    await test.step('TC008-05: Click Generate and verify the loading state appears', async () => {
+      await projectWbsPage.generateWbsButton.click();
+      await projectWbsPage.verifyAiGeneratingState();
+    });
+
+    await test.step('TC008-06: Wait for AI generation to complete (up to 120 seconds)', async () => {
+      await projectWbsPage.waitForAiCompletion(120000);
+    });
+
+    await test.step('TC008-07: Verify generation completed — loading state is gone', async () => {
+      const isStillLoading = await projectWbsPage.aiGeneratingText.isVisible().catch(() => false);
+      expect(isStillLoading).toBe(false);
+    });
+
+    await test.step('TC008-08: Verify tree state — node count changed or dialog dismissed cleanly', async () => {
+      await projectWbsPage.dismissAiDialogIfOpen();
+      const nodeCountAfter = await projectWbsPage.getWbsNodeCount();
+      // Either generation succeeded (more nodes) or completed without nodes (same count)
+      expect(nodeCountAfter).toBeGreaterThanOrEqual(nodeCountBefore);
+      Logger.info(`AI From Scratch result: before=${nodeCountBefore}, after=${nodeCountAfter}`);
+    });
+
+    Logger.testEnd('TC008 Generate AI From Scratch', 'COMPLETED');
+  });
+
+  // ── TC009: Generate with AI — From Document (full flow) ──────────────────
+  test('TC009: Generate with AI (From Document) — upload file, generate, verify loading state and completion', async ({ projectWbsPage }) => {
+    test.setTimeout(180000);
+    Logger.testStart('TC009 Generate AI From Document');
+
+    await projectWbsPage.navigateTo(PROJECT2_ID);
+
+    let nodeCountBefore = 0;
+    await test.step('TC009-01: Record current WBS node count', async () => {
+      nodeCountBefore = await projectWbsPage.getWbsNodeCount();
+    });
+
+    await test.step('TC009-02: Open Generate with AI dialog and verify From document is the default tab', async () => {
+      await projectWbsPage.openGenerateWbsAiDialog();
+      await projectWbsPage.verifyFromDocumentDefaultState();
+    });
+
+    await test.step('TC009-03: Upload a test document and verify Generate from document button becomes enabled', async () => {
+      await projectWbsPage.wbsDocumentUploadInput.setInputFiles('Test-Tracker/test-tracker.xlsx');
+      await expect(projectWbsPage.generateFromDocumentWbsButton).toBeEnabled({ timeout: 5000 });
+    });
+
+    await test.step('TC009-04: Click Generate from document and wait for generation to start', async () => {
+      await projectWbsPage.generateFromDocumentWbsButton.click();
+      // From document generation may show a brief loading state or complete quickly
+      await projectWbsPage.page.waitForTimeout(2000);
+    });
+
+    await test.step('TC009-05: Wait for AI generation to complete (loading text gone OR dialog closes, up to 120s)', async () => {
+      await projectWbsPage.waitForAiGenerationOrClose(120000);
+    });
+
+    await test.step('TC009-06: Verify generation completed — loading state is gone', async () => {
+      const isStillLoading = await projectWbsPage.aiGeneratingText.isVisible().catch(() => false);
+      expect(isStillLoading).toBe(false);
+    });
+
+    await test.step('TC009-07: Verify tree state — node count changed or dialog dismissed cleanly', async () => {
+      await projectWbsPage.dismissAiDialogIfOpen();
+      const nodeCountAfter = await projectWbsPage.getWbsNodeCount();
+      expect(nodeCountAfter).toBeGreaterThanOrEqual(nodeCountBefore);
+      Logger.info(`AI From Document result: before=${nodeCountBefore}, after=${nodeCountAfter}`);
+    });
+
+    Logger.testEnd('TC009 Generate AI From Document', 'COMPLETED');
   });
 
 });

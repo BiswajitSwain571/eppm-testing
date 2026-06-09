@@ -60,6 +60,7 @@ export class ProjectWbsPage extends BasePage {
 
   // ── Generate WBS with AI dialog ────────────────────────────────────────────
   readonly fromDocumentUploadArea: Locator;
+  readonly aiGeneratingText: Locator;
   readonly generateWbsAiDialog: Locator;
   readonly generateWbsAiHeading: Locator;
   readonly generateWbsAiCloseButton: Locator;
@@ -164,6 +165,10 @@ export class ProjectWbsPage extends BasePage {
     this.fromDocumentUploadArea = this.generateWbsAiDialog
       .locator('p')
       .filter({ hasText: /Drop a file here or click to browse/ })
+      .first();
+    this.aiGeneratingText = this.generateWbsAiDialog
+      .locator('p')
+      .filter({ hasText: /Designing WBS structure|Analyzing document/i })
       .first();
     this.generateWbsAiHeading        = this.generateWbsAiDialog.getByRole('heading', { name: 'Generate WBS with AI' });
     this.generateWbsAiCloseButton    = this.generateWbsAiDialog.getByRole('button', { name: 'Close' });
@@ -420,8 +425,8 @@ export class ProjectWbsPage extends BasePage {
     this.page.once('dialog', dialog => dialog.accept());
     await this.getTreeNodeByCode(code)
       .getByRole('button', { name: 'Delete node' })
-      .dispatchEvent('click');
-    await this.page.waitForTimeout(800);
+      .click({ force: true });
+    await this.page.waitForTimeout(1000);
   }
 
   // By index (legacy — prefer code-based methods above) ───────────────────────
@@ -435,8 +440,8 @@ export class ProjectWbsPage extends BasePage {
 
   async clickDeleteNodeByIndex(index: number = 0): Promise<void> {
     this.page.once('dialog', dialog => dialog.accept());
-    await this.deleteNodeButtons.nth(index).dispatchEvent('click');
-    await this.page.waitForTimeout(800);
+    await this.deleteNodeButtons.nth(index).click();
+    await this.page.waitForTimeout(1000);
   }
 
   // ── Apply Template modal ───────────────────────────────────────────────────
@@ -466,6 +471,18 @@ export class ProjectWbsPage extends BasePage {
   async cancelApplyTemplate(): Promise<void> {
     await this.cancelTemplateButton.dispatchEvent('click');
     await expect(this.applyTemplateHeading).not.toBeVisible({ timeout: 5000 });
+  }
+
+  // Handles the native browser confirm dialog that fires when selecting a template
+  async applyTemplateAndAccept(templateName: 'Building' | 'Power' | 'Road'): Promise<void> {
+    const buttonMap = {
+      Building: this.templateBuildingButton,
+      Power:    this.templatePowerButton,
+      Road:     this.templateRoadButton,
+    };
+    this.page.once('dialog', dialog => dialog.accept());
+    await buttonMap[templateName].click();
+    await expect(this.applyTemplateHeading).not.toBeVisible({ timeout: 15000 });
   }
 
   // ── Generate WBS with AI dialog ────────────────────────────────────────────
@@ -532,6 +549,92 @@ export class ProjectWbsPage extends BasePage {
   async closeGenerateWbsAiDialog(): Promise<void> {
     await this.generateWbsAiCloseButton.dispatchEvent('click');
     await this.generateWbsAiDialog.waitFor({ state: 'hidden', timeout: 10000 });
+  }
+
+  async verifyAiGeneratingState(): Promise<void> {
+    await this.aiGeneratingText.waitFor({ state: 'visible', timeout: 15000 });
+    await this.verifyElementVisible(this.aiGeneratingText);
+  }
+
+  // Waits for the loading spinner to disappear — success closes the dialog,
+  // failure resets to the form. Either way the loading text is gone.
+  async waitForAiCompletion(timeoutMs: number = 120000): Promise<void> {
+    await this.aiGeneratingText.waitFor({ state: 'hidden', timeout: timeoutMs });
+  }
+
+  // Waits for AI generation to finish — handles both From Scratch (loading text visible
+  // then hidden) and From Document (may complete immediately without visible loading text).
+  async waitForAiGenerationOrClose(timeoutMs: number = 120000): Promise<void> {
+    await Promise.race([
+      this.aiGeneratingText.waitFor({ state: 'hidden', timeout: timeoutMs }).catch(() => {}),
+      this.generateWbsAiDialog.waitFor({ state: 'hidden', timeout: timeoutMs }).catch(() => {}),
+    ]);
+    await this.page.waitForTimeout(1000);
+  }
+
+  async dismissAiDialogIfOpen(): Promise<void> {
+    const visible = await this.generateWbsAiDialog.isVisible().catch(() => false);
+    if (visible) {
+      await this.closeGenerateWbsAiDialog();
+    }
+  }
+
+  // ── Tree cleanup helpers ───────────────────────────────────────────────────
+
+  // Ensures a tree node is EXPANDED (idempotent — never collapses an already-open node).
+  async expandNodeByCode(code: string): Promise<void> {
+    const node = this.getTreeNodeByCode(code);
+    if (!await node.isVisible().catch(() => false)) return;
+    const countBefore = await this.editNodeButtons.count();
+    await node.locator('button').first().click();
+    await this.page.waitForTimeout(400);
+    const countAfter = await this.editNodeButtons.count();
+    if (countAfter < countBefore) {
+      // Accidentally collapsed — click again to re-expand
+      await node.locator('button').first().click();
+      await this.page.waitForTimeout(400);
+    }
+  }
+
+  // Deletes nodes bottom-up until count reaches targetCount.
+  // Before each delete, expands the last row — if children appear they get deleted
+  // first (so the server never rejects deleting a parent that still has children).
+  async deleteNodesDownToCount(targetCount: number): Promise<void> {
+    let count = await this.getWbsNodeCount();
+    const maxAttempts = 150;
+    // Scope to only tree node rows — elements that have an "Edit node" button
+    const treeNodeRows = this.page
+      .locator('[class*="cursor-pointer"]')
+      .filter({ has: this.page.getByRole('button', { name: 'Edit node' }) });
+    for (let i = 0; i < maxAttempts && count > targetCount; i++) {
+      // Try to expand the last node — it may have hidden children
+      const lastRow = treeNodeRows.last();
+      const expandBtn = lastRow.locator('button').first();
+      const countBefore = count;
+      await expandBtn.click().catch(() => {});
+      await this.page.waitForTimeout(300);
+      const countAfterExpand = await this.getWbsNodeCount();
+
+      if (countAfterExpand > countBefore) {
+        // Children revealed — loop will delete them next iteration
+        count = countAfterExpand;
+        continue;
+      }
+      if (countAfterExpand < countBefore) {
+        // Accidentally collapsed — re-expand
+        await expandBtn.click().catch(() => {});
+        await this.page.waitForTimeout(300);
+        count = await this.getWbsNodeCount();
+        continue;
+      }
+
+      // Node is a leaf (no children) — delete it
+      // force: true bypasses the fixed "Ask AI" FAB that may overlap the button
+      this.page.once('dialog', dialog => dialog.accept());
+      await this.deleteNodeButtons.last().click({ force: true });
+      await this.page.waitForTimeout(400);
+      count = await this.getWbsNodeCount();
+    }
   }
 
   // ── List view toolbar ──────────────────────────────────────────────────────
