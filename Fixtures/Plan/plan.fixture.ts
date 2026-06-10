@@ -7,6 +7,7 @@ import { test as obsTest } from './obs.fixture';
 import { test as dashboardsTest } from './dashboards.fixture';
 import { test as programmeDashboardTest } from './programme-dashboard.fixture';
 import { test as projectTabsTest } from './project-tabs.fixture';
+import { test as qcTest } from './qc.fixture';
 
 export const test = mergeTests(
   dashboardTest,
@@ -17,6 +18,7 @@ export const test = mergeTests(
   dashboardsTest,
   programmeDashboardTest,
   projectTabsTest,
+  qcTest,
 );
 
 export { expect };

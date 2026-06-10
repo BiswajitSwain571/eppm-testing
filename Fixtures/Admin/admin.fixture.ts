@@ -13,6 +13,7 @@ import { test as unitRateMasterTest } from './unit-rate-master.fixture';
 import { test as integrationsTest } from './integrations.fixture';
 import { test as udfTest } from './udf.fixture';
 import { test as settingsTest } from './settings.fixture';
+import { test as hdsLibraryTest } from './hds-library.fixture';
 
 export const test = mergeTests(
   usersTest,
@@ -29,6 +30,7 @@ export const test = mergeTests(
   integrationsTest,
   udfTest,
   settingsTest,
+  hdsLibraryTest,
 );
 
 export { expect };
