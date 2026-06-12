@@ -4,21 +4,32 @@ import { getEnvData } from '../../Helpers/Environment/env.data.utility';
 import productivityNormsData from '../../Test-data/MasterData/productivity-norms.data.json';
 
 test.describe('Master Data — Productivity Norms', () => {
-  // Shared across both tests — Test 1 sets these, Test 2 uses them for cleanup
-  let createdWorkActivityCode = '';
-  let createdWorkActivityName = '';
+  // Shared state — set by Test 1, consumed by cleanup
+  let mpWorkActivityCode = '';
+  let mpWorkActivityName = '';
+  let eqWorkActivityCode = '';
+  let eqWorkActivityName = '';
 
-  // ── Test 1: Full flow ───────────────────────────────────────────────────────
+  // ── Test 1: Full flow — elements, add and edit ───────────────────────────────
   test('Productivity Norms: navigation, elements, add, edit', async ({ productivityNormsPage, workActivitiesPage, page }) => {
     Logger.testStart('Productivity Norms Test');
 
-    const { tableHeaders, newNorm } = getEnvData(productivityNormsData);
+    const { manpowerTableHeaders, equipmentTableHeaders, manpowerNorm, equipmentNorm } = getEnvData(productivityNormsData) as {
+      manpowerTableHeaders: string[];
+      equipmentTableHeaders: string[];
+      manpowerNorm: { workActivityName: string; unit: string; outputPerManDay: number; crewSize: number; updatedCrewSize: number };
+      equipmentNorm: { workActivityName: string; unit: string; outputPerDay: number; workingHrsPerDay: number; updatedOutputPerDay: number };
+    };
+
     const suffix = Date.now().toString().slice(-6);
-    // Unique work activity for this run — code uses underscores to match server normalisation
-    const workActivityCode = `AUTO_WA_${suffix}`;
-    const workActivityName = `${newNorm.workActivityName} ${suffix}`;
-    createdWorkActivityCode = workActivityCode;
-    createdWorkActivityName = workActivityName;
+    const mpWaCode = `AUTO_WA_MP_${suffix}`;
+    const mpWaName = `${manpowerNorm.workActivityName} ${suffix}`;
+    const eqWaCode = `AUTO_WA_EQ_${suffix}`;
+    const eqWaName = `${equipmentNorm.workActivityName} ${suffix}`;
+    mpWorkActivityCode = mpWaCode;
+    mpWorkActivityName = mpWaName;
+    eqWorkActivityCode = eqWaCode;
+    eqWorkActivityName = eqWaName;
 
     // ── TC001: Navigate and verify URL ─────────────────────────────────────
     await test.step('TC001: Navigate to Productivity Norms page and verify URL', async () => {
@@ -31,75 +42,132 @@ test.describe('Master Data — Productivity Norms', () => {
       await productivityNormsPage.verifyPageHeading();
     });
 
-    // ── TC003: All page elements ────────────────────────────────────────────
-    await test.step('TC003: Verify heading, tip banner, add button, filter buttons and breadcrumbs', async () => {
+    // ── TC003: Common page elements ────────────────────────────────────────
+    await test.step('TC003: Verify tip banner, Add Norm button, tab filter buttons and breadcrumbs', async () => {
       await productivityNormsPage.verifyAllPageElements();
     });
 
-    // ── TC004: Filter buttons visible ──────────────────────────────────────
-    await test.step('TC004: Verify Manpower and Equipment filter buttons are visible', async () => {
-      await productivityNormsPage.verifyElementVisible(productivityNormsPage.manpowerFilterButton);
-      await productivityNormsPage.verifyElementVisible(productivityNormsPage.equipmentFilterButton);
+    // ── TC004: Manpower tab — all columns + search ──────────────────────────
+    await test.step('TC004: Switch to Manpower tab and verify all column headers and search input', async () => {
+      await productivityNormsPage.clickManpowerTab();
+      await productivityNormsPage.verifyTableHeaders(manpowerTableHeaders);
+      await productivityNormsPage.verifySearchVisible();
     });
 
-    // ── TC005: Add form opens and can be cancelled ──────────────────────────
-    await test.step('TC005: Open Add form and cancel it', async () => {
+    // ── TC005: Equipment tab — all columns + search ─────────────────────────
+    await test.step('TC005: Switch to Equipment tab and verify all column headers and search input', async () => {
+      await productivityNormsPage.clickEquipmentTab();
+      await productivityNormsPage.verifyTableHeaders(equipmentTableHeaders);
+      await productivityNormsPage.verifySearchVisible();
+    });
+
+    // ── TC006: Add form opens and can be cancelled ──────────────────────────
+    await test.step('TC006: Open Add form and cancel it', async () => {
       await productivityNormsPage.clickAddNorm();
       await productivityNormsPage.verifyAddFormVisible();
       await productivityNormsPage.cancelForm();
     });
 
-    // ── TC006: Create prerequisite work activity then add a productivity norm
-    await test.step('TC006: Create work activity then add a productivity norm and verify it appears in the table', async () => {
-      // Create the work activity the norm will reference
+    // ── TC007: Create work activity then add a Manpower norm ───────────────
+    await test.step('TC007: Create prerequisite work activity, switch to Manpower tab, add norm and verify row', async () => {
       await workActivitiesPage.navigateToWorkActivities();
       await workActivitiesPage.clickAddActivity();
-      await workActivitiesPage.fillAddForm({ code: workActivityCode, name: workActivityName });
+      await workActivitiesPage.fillAddForm({ code: mpWaCode, name: mpWaName });
       await workActivitiesPage.submitAddForm();
 
-      // Add the productivity norm using that activity
       await productivityNormsPage.navigateToProductivityNorms();
+      await productivityNormsPage.clickManpowerTab();
       await productivityNormsPage.clickAddNorm();
       await productivityNormsPage.fillAddForm({
-        workActivityName,
-        unit: newNorm.unit,
-        outputPerManDay: newNorm.outputPerManDay,
-        crewSize: newNorm.crewSize,
+        workActivityName: mpWaName,
+        normType: 'manpower',
+        unit: manpowerNorm.unit,
+        outputPerManDay: manpowerNorm.outputPerManDay,
+        crewSize: manpowerNorm.crewSize,
       });
       await productivityNormsPage.submitAddForm();
-      await productivityNormsPage.verifyRowExists(workActivityName);
+      await productivityNormsPage.verifyRowExists(mpWaName);
     });
 
-    // ── TC007: Edit the norm ────────────────────────────────────────────────
-    await test.step('TC007: Edit the productivity norm crew size and verify update', async () => {
-      await productivityNormsPage.clickEditByActivity(workActivityName);
+    // ── TC008: Edit the Manpower norm ──────────────────────────────────────
+    await test.step('TC008: Edit the Manpower norm crew size and verify update', async () => {
+      await productivityNormsPage.clickEditByActivity(mpWaName);
       await productivityNormsPage.verifyEditFormVisible();
       await productivityNormsPage.crewSizeInput.clear();
-      await productivityNormsPage.fill(productivityNormsPage.crewSizeInput, String(newNorm.updatedCrewSize));
+      await productivityNormsPage.fill(productivityNormsPage.crewSizeInput, String(manpowerNorm.updatedCrewSize));
       await productivityNormsPage.submitEditForm();
-      await productivityNormsPage.verifyRowExists(workActivityName);
+      await productivityNormsPage.verifyRowExists(mpWaName);
+    });
+
+    // ── TC009: Create work activity then add an Equipment norm ─────────────
+    await test.step('TC009: Create prerequisite work activity, switch to Equipment tab, add norm and verify row', async () => {
+      await workActivitiesPage.navigateToWorkActivities();
+      await workActivitiesPage.clickAddActivity();
+      await workActivitiesPage.fillAddForm({ code: eqWaCode, name: eqWaName });
+      await workActivitiesPage.submitAddForm();
+
+      await productivityNormsPage.navigateToProductivityNorms();
+      await productivityNormsPage.clickEquipmentTab();
+      await productivityNormsPage.clickAddNorm();
+      await productivityNormsPage.fillAddForm({
+        workActivityName: eqWaName,
+        normType: 'equipment',
+        unit: equipmentNorm.unit,
+        outputPerDay: equipmentNorm.outputPerDay,
+        workingHrsPerDay: equipmentNorm.workingHrsPerDay,
+      });
+      await productivityNormsPage.submitAddForm();
+      await productivityNormsPage.verifyRowExists(eqWaName);
+    });
+
+    // ── TC010: Edit the Equipment norm ─────────────────────────────────────
+    await test.step('TC010: Edit the Equipment norm output per day and verify update', async () => {
+      await productivityNormsPage.clickEditByActivity(eqWaName);
+      await productivityNormsPage.verifyEditFormVisible();
+      await productivityNormsPage.outputPerDayInput.clear();
+      await productivityNormsPage.fill(productivityNormsPage.outputPerDayInput, String(equipmentNorm.updatedOutputPerDay));
+      await productivityNormsPage.submitEditForm();
+      await productivityNormsPage.verifyRowExists(eqWaName);
     });
 
     Logger.testEnd('Productivity Norms Test', 'COMPLETED');
   });
 
-  // ── Test 2: Cleanup ─────────────────────────────────────────────────────────
-  test('Productivity Norms: Cleanup — delete norm and work activity created in Test 1', async ({ productivityNormsPage, workActivitiesPage }) => {
+  // ── Test 2: Cleanup ──────────────────────────────────────────────────────────
+  test('Productivity Norms: Cleanup — delete all created norms and work activities', async ({ productivityNormsPage, workActivitiesPage }) => {
     Logger.testStart('Productivity Norms Cleanup');
 
-    await test.step('Delete the created productivity norm', async () => {
+    // ── TC011: Delete Manpower norm ────────────────────────────────────────
+    await test.step('TC011: Delete the Manpower norm and verify removal', async () => {
       await productivityNormsPage.navigateToProductivityNorms();
-      if (createdWorkActivityName && (await productivityNormsPage.getRowByActivity(createdWorkActivityName).count()) > 0) {
-        await productivityNormsPage.deleteByActivity(createdWorkActivityName);
-        await productivityNormsPage.verifyRowNotExists(createdWorkActivityName);
+      await productivityNormsPage.clickManpowerTab();
+      if (mpWorkActivityName && (await productivityNormsPage.getRowByActivity(mpWorkActivityName).count()) > 0) {
+        await productivityNormsPage.deleteByActivity(mpWorkActivityName);
+        await productivityNormsPage.verifyRowNotExists(mpWorkActivityName);
       }
     });
 
-    await test.step('Delete the prerequisite work activity', async () => {
+    // ── TC012: Delete Equipment norm ───────────────────────────────────────
+    await test.step('TC012: Delete the Equipment norm and verify removal', async () => {
+      await productivityNormsPage.clickEquipmentTab();
+      if (eqWorkActivityName && (await productivityNormsPage.getRowByActivity(eqWorkActivityName).count()) > 0) {
+        await productivityNormsPage.deleteByActivity(eqWorkActivityName);
+        await productivityNormsPage.verifyRowNotExists(eqWorkActivityName);
+      }
+    });
+
+    await test.step('Delete the Manpower prerequisite work activity', async () => {
       await workActivitiesPage.navigateToWorkActivities();
-      if (createdWorkActivityCode && (await workActivitiesPage.getRowByCode(createdWorkActivityCode).count()) > 0) {
-        await workActivitiesPage.clickDeleteByCode(createdWorkActivityCode);
-        await workActivitiesPage.verifyRowNotExists(createdWorkActivityCode);
+      if (mpWorkActivityCode && (await workActivitiesPage.getRowByCode(mpWorkActivityCode).count()) > 0) {
+        await workActivitiesPage.clickDeleteByCode(mpWorkActivityCode);
+        await workActivitiesPage.verifyRowNotExists(mpWorkActivityCode);
+      }
+    });
+
+    await test.step('Delete the Equipment prerequisite work activity', async () => {
+      if (eqWorkActivityCode && (await workActivitiesPage.getRowByCode(eqWorkActivityCode).count()) > 0) {
+        await workActivitiesPage.clickDeleteByCode(eqWorkActivityCode);
+        await workActivitiesPage.verifyRowNotExists(eqWorkActivityCode);
       }
     });
 

@@ -1,6 +1,21 @@
 {
   "local": {
-    "tableHeaders": ["Activity", "Scope", "Unit", "Output / Man / Day", "Crew Size", "Gang Output / Day", "Remarks", "Actions"],
+    "manpowerTableHeaders": ["Activity", "Scope", "Unit", "Output / Man / Day", "Crew Size", "Gang Output / Day", "Remarks", "Actions"],
+    "equipmentTableHeaders": ["Equipment Spec", "Activity", "Scope", "Unit", "Output / Hour", "Working Hrs / Day", "Output / Day", "Fuel L/Hr", "Remarks", "Actions"],
+    "manpowerNorm": {
+      "workActivityName": "Auto WA MP",
+      "unit": "Sqm",
+      "outputPerManDay": 5,
+      "crewSize": 2,
+      "updatedCrewSize": 3
+    },
+    "equipmentNorm": {
+      "workActivityName": "Auto WA EQ",
+      "unit": "Sqm",
+      "outputPerDay": 100,
+      "workingHrsPerDay": 8,
+      "updatedOutputPerDay": 150
+    },
     "newNorm": {
       "workActivityName": "Auto WA",
       "unit": "Sqm",
@@ -10,7 +25,22 @@
     }
   },
   "staging": {
-    "tableHeaders": ["Activity", "Scope", "Unit", "Output / Man / Day", "Crew Size", "Gang Output / Day", "Remarks", "Actions"],
+    "manpowerTableHeaders": ["Activity", "Scope", "Unit", "Output / Man / Day", "Crew Size", "Gang Output / Day", "Remarks", "Actions"],
+    "equipmentTableHeaders": ["Equipment Spec", "Activity", "Scope", "Unit", "Output / Hour", "Working Hrs / Day", "Output / Day", "Fuel L/Hr", "Remarks", "Actions"],
+    "manpowerNorm": {
+      "workActivityName": "Auto WA MP",
+      "unit": "Sqm",
+      "outputPerManDay": 5,
+      "crewSize": 2,
+      "updatedCrewSize": 3
+    },
+    "equipmentNorm": {
+      "workActivityName": "Auto WA EQ",
+      "unit": "Sqm",
+      "outputPerDay": 100,
+      "workingHrsPerDay": 8,
+      "updatedOutputPerDay": 150
+    },
     "newNorm": {
       "workActivityName": "Auto WA",
       "unit": "Sqm",
@@ -20,7 +50,22 @@
     }
   },
   "production": {
-    "tableHeaders": ["Activity", "Scope", "Unit", "Output / Man / Day", "Crew Size", "Gang Output / Day", "Remarks", "Actions"],
+    "manpowerTableHeaders": ["Activity", "Scope", "Unit", "Output / Man / Day", "Crew Size", "Gang Output / Day", "Remarks", "Actions"],
+    "equipmentTableHeaders": ["Equipment Spec", "Activity", "Scope", "Unit", "Output / Hour", "Working Hrs / Day", "Output / Day", "Fuel L/Hr", "Remarks", "Actions"],
+    "manpowerNorm": {
+      "workActivityName": "Auto WA MP",
+      "unit": "Sqm",
+      "outputPerManDay": 5,
+      "crewSize": 2,
+      "updatedCrewSize": 3
+    },
+    "equipmentNorm": {
+      "workActivityName": "Auto WA EQ",
+      "unit": "Sqm",
+      "outputPerDay": 100,
+      "workingHrsPerDay": 8,
+      "updatedOutputPerDay": 150
+    },
     "newNorm": {
       "workActivityName": "Auto WA",
       "unit": "Sqm",

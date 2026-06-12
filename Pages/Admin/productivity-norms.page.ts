@@ -26,6 +26,8 @@ export class ProductivityNormsPage extends BasePage {
   async navigateToProductivityNorms(): Promise<void> {
     await this.goto('/admin/productivity-norms');
     await this.page.waitForLoadState('load', { timeout: 30000 });
+    await this.addNormButton.waitFor({ state: 'visible', timeout: 15000 });
+    await this.tableRows.first().waitFor({ state: 'visible', timeout: 15000 });
   }
 
   async verifyPageHeading(): Promise<void> {

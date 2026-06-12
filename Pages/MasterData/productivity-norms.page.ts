@@ -19,17 +19,35 @@ export class ProductivityNormsPage extends BasePage {
   readonly table: Locator;
   readonly tableHeaders: Locator;
   readonly tableRows: Locator;
+  readonly searchInput: Locator;
 
   // ── Add / Edit dialog ──────────────────────────────────────────────────────
   readonly normDialog: Locator;
   readonly addFormHeading: Locator;
   readonly editFormHeading: Locator;
-  // Comboboxes: Work Activity is nth(0), Unit is last() — count changes with scope
+
+  // Scope radios
+  readonly scopeVariantRadio: Locator;
+  readonly scopeRoleOnlyRadio: Locator;
+  readonly scopeUnscopedRadio: Locator;
+
+  // Shared form elements
+  // Work Activity is always nth(0) combobox; Unit is last() when Unscoped (no role dropdown)
   readonly workActivitySelect: Locator;
   readonly unitSelect: Locator;
-  readonly scopeUnscopedRadio: Locator;
+
+  // Manpower-specific form fields
   readonly outputPerManDayInput: Locator;
   readonly crewSizeInput: Locator;
+
+  // Equipment-specific form fields
+  readonly equipmentSpecInput: Locator;
+  readonly outputPerDayInput: Locator;
+  readonly outputPerHourInput: Locator;
+  readonly workingHrsDayInput: Locator;
+  readonly fuelLitresInput: Locator;
+
+  // Dialog actions
   readonly saveNormButton: Locator;
   readonly updateNormButton: Locator;
 
@@ -42,25 +60,37 @@ export class ProductivityNormsPage extends BasePage {
     this.breadcrumbHome  = page.getByRole('navigation', { name: 'Breadcrumbs' }).getByRole('link', { name: 'Home' });
     this.breadcrumbAdmin = page.getByRole('navigation', { name: 'Breadcrumbs' }).getByRole('link', { name: 'Admin' });
 
-    this.addNormButton        = page.getByRole('button', { name: 'Add Norm' });
-    this.manpowerFilterButton = page.getByRole('button', { name: 'Manpower' });
+    this.addNormButton         = page.getByRole('button', { name: 'Add Norm' });
+    this.manpowerFilterButton  = page.getByRole('button', { name: 'Manpower' });
     this.equipmentFilterButton = page.getByRole('button', { name: 'Equipment' });
 
     this.table        = page.getByRole('table');
     this.tableHeaders = page.locator('table thead th');
     this.tableRows    = page.locator('table tbody tr');
+    this.searchInput  = page.getByRole('textbox', { name: 'Search...' });
 
     this.normDialog      = page.getByRole('dialog');
     this.addFormHeading  = page.getByRole('heading', { level: 2, name: 'New Productivity Norm' });
     this.editFormHeading = page.getByRole('heading', { level: 2, name: 'Edit Productivity Norm' });
 
-    // Work Activity is always the first combobox; Unit is always the last.
-    // When scope is "Unscoped", Role/Category/Grade dropdowns disappear so .last() stays Unit.
-    this.workActivitySelect  = this.normDialog.getByRole('combobox').nth(0);
-    this.unitSelect          = this.normDialog.getByRole('combobox').last();
+    this.scopeVariantRadio   = page.getByRole('radio', { name: /Variant/ });
+    this.scopeRoleOnlyRadio  = page.getByRole('radio', { name: /Role only/ });
     this.scopeUnscopedRadio  = page.getByRole('radio', { name: 'Unscoped (any role on this activity)' });
+
+    // Work Activity is always the first combobox; Unit is always the last when Unscoped
+    this.workActivitySelect = this.normDialog.getByRole('combobox').nth(0);
+    this.unitSelect         = this.normDialog.getByRole('combobox').last();
+
+    // Manpower: nth(0)=Output/ManDay, nth(1)=Crew Size
     this.outputPerManDayInput = this.normDialog.getByRole('spinbutton').nth(0);
-    this.crewSizeInput       = this.normDialog.getByRole('spinbutton').nth(1);
+    this.crewSizeInput        = this.normDialog.getByRole('spinbutton').nth(1);
+
+    // Equipment: nth(0)=Output/Day, nth(1)=Output/Hr, nth(2)=Working Hrs, nth(3)=Fuel L/Hr
+    this.equipmentSpecInput = this.normDialog.getByPlaceholder(/JCB 210/);
+    this.outputPerDayInput  = this.normDialog.getByRole('spinbutton').nth(0);
+    this.outputPerHourInput = this.normDialog.getByRole('spinbutton').nth(1);
+    this.workingHrsDayInput = this.normDialog.getByRole('spinbutton').nth(2);
+    this.fuelLitresInput    = this.normDialog.getByRole('spinbutton').nth(3);
 
     this.saveNormButton   = page.getByRole('button', { name: 'Save Norm' });
     this.updateNormButton = page.getByRole('button', { name: 'Update Norm' });
@@ -71,6 +101,17 @@ export class ProductivityNormsPage extends BasePage {
     await this.goto('/admin/productivity-norms');
     await this.page.waitForLoadState('load', { timeout: 30000 });
     await this.addNormButton.waitFor({ state: 'visible', timeout: 15000 });
+  }
+
+  // ── Tab switching ──────────────────────────────────────────────────────────
+  async clickManpowerTab(): Promise<void> {
+    await this.click(this.manpowerFilterButton);
+    await this.table.waitFor({ state: 'visible', timeout: 10000 });
+  }
+
+  async clickEquipmentTab(): Promise<void> {
+    await this.click(this.equipmentFilterButton);
+    await this.table.waitFor({ state: 'visible', timeout: 10000 });
   }
 
   // ── Page verifications ─────────────────────────────────────────────────────
@@ -100,6 +141,10 @@ export class ProductivityNormsPage extends BasePage {
     }
   }
 
+  async verifySearchVisible(): Promise<void> {
+    await this.verifyElementVisible(this.searchInput);
+  }
+
   // ── Table helpers ──────────────────────────────────────────────────────────
   getRowByActivity(activityName: string): Locator {
     return this.tableRows.filter({ hasText: activityName });
@@ -127,21 +172,50 @@ export class ProductivityNormsPage extends BasePage {
 
   async fillAddForm(data: {
     workActivityName: string;
-    unit: string;
+    normType?: 'manpower' | 'equipment';
+    unit?: string;
+    // Manpower
     outputPerManDay?: number;
     crewSize?: number;
+    // Equipment
+    equipmentSpec?: string;
+    outputPerDay?: number;
+    outputPerHour?: number;
+    workingHrsPerDay?: number;
+    fuelLitresPerHour?: number;
   }): Promise<void> {
     await this.workActivitySelect.selectOption({ label: data.workActivityName });
-    // Unscoped scope: removes Role/Category/Grade dropdowns so unitSelect (.last()) stays the Unit select
+    // Unscoped: removes Role/Category/Grade dropdowns so unitSelect (.last()) stays the Unit select
     await this.scopeUnscopedRadio.check();
-    await this.unitSelect.selectOption(data.unit);
-    if (data.outputPerManDay !== undefined) {
-      await this.outputPerManDayInput.clear();
-      await this.fill(this.outputPerManDayInput, String(data.outputPerManDay));
-    }
-    if (data.crewSize !== undefined) {
-      await this.crewSizeInput.clear();
-      await this.fill(this.crewSizeInput, String(data.crewSize));
+    if (data.unit) await this.unitSelect.selectOption(data.unit);
+
+    if (!data.normType || data.normType === 'manpower') {
+      if (data.outputPerManDay !== undefined) {
+        await this.outputPerManDayInput.clear();
+        await this.fill(this.outputPerManDayInput, String(data.outputPerManDay));
+      }
+      if (data.crewSize !== undefined) {
+        await this.crewSizeInput.clear();
+        await this.fill(this.crewSizeInput, String(data.crewSize));
+      }
+    } else {
+      if (data.equipmentSpec) await this.fill(this.equipmentSpecInput, data.equipmentSpec);
+      if (data.outputPerDay !== undefined) {
+        await this.outputPerDayInput.clear();
+        await this.fill(this.outputPerDayInput, String(data.outputPerDay));
+      }
+      if (data.outputPerHour !== undefined) {
+        await this.outputPerHourInput.clear();
+        await this.fill(this.outputPerHourInput, String(data.outputPerHour));
+      }
+      if (data.workingHrsPerDay !== undefined) {
+        await this.workingHrsDayInput.clear();
+        await this.fill(this.workingHrsDayInput, String(data.workingHrsPerDay));
+      }
+      if (data.fuelLitresPerHour !== undefined) {
+        await this.fuelLitresInput.clear();
+        await this.fill(this.fuelLitresInput, String(data.fuelLitresPerHour));
+      }
     }
   }
 

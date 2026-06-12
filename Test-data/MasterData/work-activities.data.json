@@ -5,6 +5,11 @@
       "code": "AUTO_WA",
       "name": "Automation Work Activity",
       "updatedName": "Automation Work Activity (Updated)"
+    },
+    "normActivities": {
+      "series":     { "code": "AUTO_WA_SER", "name": "Automation WA Series" },
+      "parallel":   { "code": "AUTO_WA_PAR", "name": "Automation WA Parallel" },
+      "substitute": { "code": "AUTO_WA_SUB", "name": "Automation WA Substitute" }
     }
   },
   "staging": {
@@ -13,6 +18,11 @@
       "code": "AUTO_WA",
       "name": "Automation Work Activity",
       "updatedName": "Automation Work Activity (Updated)"
+    },
+    "normActivities": {
+      "series":     { "code": "AUTO_WA_SER", "name": "Automation WA Series" },
+      "parallel":   { "code": "AUTO_WA_PAR", "name": "Automation WA Parallel" },
+      "substitute": { "code": "AUTO_WA_SUB", "name": "Automation WA Substitute" }
     }
   },
   "production": {
@@ -21,6 +31,11 @@
       "code": "AUTO_WA",
       "name": "Automation Work Activity",
       "updatedName": "Automation Work Activity (Updated)"
+    },
+    "normActivities": {
+      "series":     { "code": "AUTO_WA_SER", "name": "Automation WA Series" },
+      "parallel":   { "code": "AUTO_WA_PAR", "name": "Automation WA Parallel" },
+      "substitute": { "code": "AUTO_WA_SUB", "name": "Automation WA Substitute" }
     }
   }
 }
