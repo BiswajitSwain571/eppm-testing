@@ -42,6 +42,16 @@ Thumbs.db
 *.tmp
 *.temp
 .cache/
+test-output.txt
+
+# One-off scripts
+capture-users.js
+
+# Empty placeholder dirs
+specs/
+
+# Generated docs (canonical copy lives in KT/)
+docs/
 
 # Logs
 logs/
