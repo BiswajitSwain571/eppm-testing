@@ -1,0 +1,34 @@
+{
+  "createUser": {
+    "local": {
+      "firstName": "API",
+      "lastName": "TestUser",
+      "username": "api.testuser.local",
+      "email": "api.testuser.local@example.com",
+      "password": "TestPass@123",
+      "role": "user"
+    },
+    "staging": {
+      "firstName": "API",
+      "lastName": "TestUser",
+      "username": "api.testuser.stg",
+      "email": "api.testuser.stg@example.com",
+      "password": "TestPass@123",
+      "role": "user"
+    },
+    "production": {
+      "firstName": "API",
+      "lastName": "TestUser",
+      "username": "api.testuser.prod",
+      "email": "api.testuser.prod@example.com",
+      "password": "TestPass@123",
+      "role": "user"
+    }
+  },
+  "updateUser": {
+    "local":      { "firstName": "API-Updated", "lastName": "User-Updated" },
+    "staging":    { "firstName": "API-Updated", "lastName": "User-Updated" },
+    "production": { "firstName": "API-Updated", "lastName": "User-Updated" }
+  },
+  "expectedFields": ["id", "firstName", "lastName", "email", "username"]
+}

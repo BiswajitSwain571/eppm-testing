@@ -1,0 +1,19 @@
+{
+  "validCredentials": {
+    "local":      { "username": "admin", "password": "admin123" },
+    "staging":    { "username": "admin", "password": "admin123" },
+    "production": { "username": "admin", "password": "admin123" }
+  },
+  "invalidCredentials": {
+    "local":      { "username": "wronguser", "password": "wrongpass123" },
+    "staging":    { "username": "wronguser", "password": "wrongpass123" },
+    "production": { "username": "wronguser", "password": "wrongpass123" }
+  },
+  "emptyCredentials": {
+    "username": "",
+    "password": ""
+  },
+  "missingPassword": {
+    "username": "admin"
+  }
+}

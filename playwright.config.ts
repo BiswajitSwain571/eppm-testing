@@ -103,5 +103,14 @@ export default defineConfig({
       testMatch: 'tests/TC/**/*.spec.ts',
       use: chrome,
     },
+
+    // ── API — REST API tests (no browser required) ────────────────────────────
+    {
+      name: 'api',
+      testMatch: 'tests/API/**/*.spec.ts',
+      use: {
+        baseURL: process.env.API_URL || 'https://demo.unitysphere.site:4003/api',
+      },
+    },
   ],
 });

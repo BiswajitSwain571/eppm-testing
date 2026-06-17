@@ -23,6 +23,7 @@
     "test:navigation": "playwright test --project=navigation",
     "test:shared": "playwright test --project=shared",
     "test:tc": "playwright test --project=tc",
+    "test:api": "playwright test --project=api",
     "lint": "eslint .",
     "format": "prettier --write .",
     "codegen": "playwright codegen",
